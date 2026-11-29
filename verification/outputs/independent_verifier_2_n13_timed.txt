@@ -1,0 +1,40 @@
+== python independent/independent_verifier_2.py instance instance_n13.txt --z3 --least
+instance_n13.txt: valid complete instance of size 13; formula A with 507 variables, 10556 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 754 lemmas: ACCEPTED by the checker; z3: unsatisfiable; least number of blocking triples over all matchings: 1 (the matching found has 1 by the direct test: women of the men [3, 0, 11, 8, 5, 6, 4, 9, 10, 1, 2, 7, 12], dogs of the women [0, 1, 9, 2, 4, 3, 7, 8, 6, 5, 11, 10, 12])
+   [time: 35 s]
+== python independent/independent_verifier_2.py instance branch/instance_n14_branch.txt further/instance_n13_second.txt further/instance_n13_third.txt further/instance_n14_second.txt
+branch/instance_n14_branch.txt: valid complete instance of size 14; formula A with 588 variables, 13216 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 675 lemmas: ACCEPTED by the checker
+further/instance_n13_second.txt: valid complete instance of size 13; formula A with 507 variables, 10556 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 641 lemmas: ACCEPTED by the checker
+further/instance_n13_third.txt: valid complete instance of size 13; formula A with 507 variables, 10556 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 635 lemmas: ACCEPTED by the checker
+further/instance_n14_second.txt: valid complete instance of size 14; formula A with 588 variables, 13216 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 585 lemmas: ACCEPTED by the checker
+   [time: 27 s]
+== python independent/independent_verifier_2.py structure structure_n13.txt --z3 --minimal
+structure_n13.txt: size 13, 141 prescribed entries of 507; formula S with 507 variables, 8447 clauses, of which 88 for triples; cadical153: unsatisfiable (no completion has a stable matching); glucose4: unsatisfiable (no completion has a stable matching); minisat22: unsatisfiable (no completion has a stable matching); refutation of 608 lemmas: ACCEPTED by the checker; z3: unsatisfiable
+  one top shortened by its last entry: 39 non-empty tops; in 39 of them a completion with a stable matching exists (each completion and matching re-tested by the direct test)
+   [time: 38 s]
+== python independent/independent_verifier_2.py chain chain/instance_n15.txt branch/instance_n14_branch.txt
+chain/instance_n15.txt (size 15) -> branch/instance_n14_branch.txt (size 14): deleting (man, woman, dog) = (12, 10, 13) gives exactly the smaller instance
+   [time: 12 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_n13.cnf refutations/refutation_n13_glucose4.drat
+formulas/formula_n13.cnf (1014 variables, 11063 clauses), refutations/refutation_n13_glucose4.drat (560 lemmas): ACCEPTED by the checker
+   [time: 20 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_n13.cnf refutations/refutation_n13_lingeling.drat
+formulas/formula_n13.cnf (1014 variables, 11063 clauses), refutations/refutation_n13_lingeling.drat (754 lemmas): ACCEPTED by the checker
+   [time: 19 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_structure_n13.cnf refutations/refutation_structure_n13_glucose4.drat
+formulas/formula_structure_n13.cnf (10140 variables, 46960 clauses), refutations/refutation_structure_n13_glucose4.drat (1181 lemmas): ACCEPTED by the checker
+   [time: 21 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_reduced_n13.cnf refutations/refutation_reduced_n13_glucose4.drat
+formulas/formula_reduced_n13.cnf (180 variables, 1322 clauses), refutations/refutation_reduced_n13_glucose4.drat (271 lemmas): ACCEPTED by the checker
+   [time: 18 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_n14_branch.cnf refutations/refutation_n14_branch_glucose4.drat
+formulas/formula_n14_branch.cnf (1176 variables, 13804 clauses), refutations/refutation_n14_branch_glucose4.drat (929 lemmas): ACCEPTED by the checker
+   [time: 19 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_n13_second.cnf refutations/refutation_n13_second_glucose4.drat
+formulas/formula_n13_second.cnf (1014 variables, 11063 clauses), refutations/refutation_n13_second_glucose4.drat (446 lemmas): ACCEPTED by the checker
+   [time: 25 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_n13_third.cnf refutations/refutation_n13_third_glucose4.drat
+formulas/formula_n13_third.cnf (1014 variables, 11063 clauses), refutations/refutation_n13_third_glucose4.drat (737 lemmas): ACCEPTED by the checker
+   [time: 26 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_n14_second.cnf refutations/refutation_n14_second_glucose4.drat
+formulas/formula_n14_second.cnf (1176 variables, 13804 clauses), refutations/refutation_n14_second_glucose4.drat (481 lemmas): ACCEPTED by the checker
+   [time: 24 s]

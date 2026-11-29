@@ -1,0 +1,80 @@
+# Log of the fourth search step (paper, Section 3, Step 4), saved at the end of the working run; the search
+# program is not part of this package and this file cannot be regenerated from it.
+# Instances with no weakly stable matching stored by the descent: number, size, parent, deleted agents (man,
+# woman, dog; Lerner's notation), whether all deletions of one agent of each side were tested without success.
+# 'refilled' = the three agents were deleted and the ranks below the inherited tops were put in a new order.
+# In the package: instance 23 is chain/instance_n19.txt, 24 to 27 are chain/instance_n18.txt to instance_n15.txt,
+# 28 is instance_n14.txt, 35, 37 and 44 are all branch/instance_n14_branch.txt (the same lists, stored three
+# times: 44 by another route, 37 with the man a4 kept in place of b4), 45 is instance_n13.txt, 32 and 47 are
+# further/instance_n14_second.txt and further/instance_n13_second.txt, 48 is further/instance_n13_third.txt.
+# Instance 36 is not in the package.  The 17 stored instances of size 14 are 14 different instances (39 has
+# the same lists as 34, with a4 in place of b4), and these 14 are pairwise non-isomorphic.
+instance   0  size 20  start (Lerner size 20, rebuilt)                deletions tested     0 of  8000
+instance   1  size 19  found in step 1                                deletions tested     0 of  6859
+instance   2  size 19  found in step 1                                deletions tested     0 of  6859
+instance   3  size 19  found in step 1                                deletions tested     0 of  6859
+instance   4  size 19  found in step 1                                deletions tested     0 of  6859
+instance   5  size 19  found in step 1                                deletions tested     0 of  6859
+instance   6  size 19  found in step 1                                deletions tested     0 of  6859
+instance   7  size 19  found in step 1                                deletions tested     0 of  6859
+instance   8  size 19  found in step 1                                deletions tested     0 of  6859
+instance   9  size 19  found in step 1                                deletions tested     0 of  6859
+instance  10  size 19  found in step 1                                deletions tested     0 of  6859
+instance  11  size 19  found in step 1                                deletions tested     0 of  6859
+instance  12  size 19  found in step 1                                deletions tested     0 of  6859
+instance  13  size 19  found in step 1                                deletions tested     0 of  6859
+instance  14  size 19  found in step 1                                deletions tested     0 of  6859
+instance  15  size 19  found in step 1                                deletions tested     0 of  6859
+instance  16  size 19  found in step 1                                deletions tested     0 of  6859
+instance  17  size 19  found in step 1                                deletions tested     0 of  6859
+instance  18  size 19  found in step 1                                deletions tested     0 of  6859
+instance  19  size 19  found in step 1                                deletions tested     0 of  6859
+instance  20  size 19  found in step 1                                deletions tested     0 of  6859
+instance  21  size 19  found in step 1                                deletions tested     0 of  6859
+instance  22  size 19  found in step 1                                deletions tested     0 of  6859
+instance  23  size 19  found in step 1                                deletions tested    20 of  6859
+instance  24  size 18  parent 23, deleted s0,s4,a0                    deletions tested    10 of  5832
+instance  25  size 17  parent 24, deleted s36,e4,t36                  deletions tested    11 of  4913
+instance  26  size 16  parent 25, deleted a7,a58,a36                  deletions tested   310 of  4096
+instance  27  size 15  parent 26, deleted a4,s7,t0                    deletions tested  3375 of  3375  (none works: deletion-minimal)
+instance  28  size 14  parent 27, deleted e36,e7,c7                   deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  29  size 14  parent 27, deleted e36,e7,f36                  deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  30  size 14  parent 27, deleted e36,t58,f36                 deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  31  size 14  parent 27, deleted e36,t58,c7                  deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  32  size 14  parent 27, deleted e36,t58,s58                 deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  33  size 14  parent 27, deleted e36,e7,s58                  deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  34  size 14  parent 27, deleted e36,t58,e58                 deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  35  size 14  parent 27, deleted e36,e7,e58                  deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  36  size 15  parent 26, deleted e36,s7,e58                  deletions tested  2055 of  3375
+instance  37  size 14  parent 36, deleted b4,e7,t0                    deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  38  size 14  parent 36, deleted e0,e7,t0                    deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  39  size 14  parent 36, deleted b4,t58,t0                   deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  40  size 14  parent 36, deleted a1,t58,t0                   deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  41  size 14  parent 36, deleted e0,c0,c7                    deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  42  size 14  parent 36, deleted e0,t58,t0                   deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  43  size 14  parent 36, deleted e0,d0,c7                    deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  44  size 14  parent 36, deleted a4,e7,t0                    deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  45  size 13  parent 44, deleted t4,t58,b0, refilled         deletions tested  2197 of  2197  (none works: deletion-minimal)
+instance  46  size 14  parent 36, deleted t1,t58,t0                   deletions tested  2744 of  2744  (none works: deletion-minimal)
+instance  47  size 13  parent 32, deleted e0,d0,b0, refilled          deletions tested  2197 of  2197  (none works: deletion-minimal)
+instance  48  size 13  parent 35, deleted b4,t58,b0, refilled         deletions tested  2197 of  2197  (none works: deletion-minimal)
+# refill attempts made in this step (deletion with the free ranks filled in again, limit 40 rounds), from
+# the log; CAP = stopped at the limit, FOUND = an instance without weakly stable matching, EXHAUSTED or
+# ROBUST = every order of the free ranks gives an instance with a weakly stable matching:
+# refill attempts on instance 28: {'CAP': 25}
+# refill attempts on instance 29: {'CAP': 24, 'EXHAUSTED': 1}
+# refill attempts on instance 30: {'CAP': 23, 'ROBUST': 2}
+# refill attempts on instance 31: {'CAP': 25}
+# refill attempts on instance 32: {'CAP': 22, 'ROBUST': 3}
+# refill attempts on instance 33: {'CAP': 24, 'EXHAUSTED': 1}
+# refill attempts on instance 34: {'CAP': 25}
+# refill attempts on instance 35: {'CAP': 25}
+# refill attempts on instance 37: {'CAP': 25}
+# refill attempts on instance 38: {'CAP': 25}
+# refill attempts on instance 39: {'CAP': 25}
+# refill attempts on instance 40: {'CAP': 25}
+# refill attempts on instance 41: {'CAP': 25}
+# refill attempts on instance 42: {'CAP': 25}
+# refill attempts on instance 43: {'CAP': 25}
+# refill attempts on instance 44: {'CAP': 16, 'FOUND': 1}
+# refill attempts on instance 45: {'CAP': 25}

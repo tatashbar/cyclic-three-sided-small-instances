@@ -1,0 +1,40 @@
+Build report for Cyc3N13 (written by the kit, pipeline.py build), 29 November 2026 03:59 UTC
+
+lean --version: Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+
+lake clean; lake build: exit code 0, 145 seconds, peak memory of the process tree 2671 MB (sampled twice a second)
+output:
+✔ [2/11] Built Cyc3N13.Data (17s)
+✔ [3/11] Built Cyc3N13.Tops (17s)
+✔ [4/11] Built Cyc3N13.Checker (17s)
+✔ [5/11] Built Cyc3N13.Certificate (17s)
+✔ [6/11] Built Cyc3N13.Statement (12s)
+✔ [7/11] Built Cyc3N13.Structure (6.8s)
+✔ [8/11] Built Cyc3N13.Encoding (10s)
+ℹ [9/11] Built Cyc3N13.Main (93s)
+info: Cyc3N13/Main.lean:62:0: 'Cyc3N13.no_weakly_stable_matching' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cyc3N13/Main.lean:63:0: 'Cyc3N13.no_weakly_stable_matching_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cyc3N13/Main.lean:64:0: 'Cyc3N13.no_weakly_stable_matching_structure' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Cyc3N13/Main.lean:65:0: 'Cyc3N13.definitely_blocked' depends on axioms: [propext, Classical.choice, Quot.sound]
+✔ [10/11] Built Cyc3N13 (4.0s)
+Build completed successfully (11 jobs).
+
+lake env leanchecker Cyc3N13: exit code 0, 150 seconds, peak memory 2880 MB
+output: (none)
+
+SHA-256 of the sources:
+43d13b4a04a33134a3bf2a2a061844d4acb1ef92efd050b9a26e8e851ec50ee3  Cyc3N13/Certificate.lean
+2602a8e01a0cd4f997a9ce29e665677f70016be5e0bf5a0293c1ea347c5ef0a0  Cyc3N13/Checker.lean
+325fba845830e6ac1fc4240235608a2560ec2ad9ec734c53bbb25a8602da4e71  Cyc3N13/Data.lean
+f4b7525d84f6aa94d35b4501940f112f4e029062ca18401cdf548710bf041324  Cyc3N13/Encoding.lean
+d0df3a3fa794806b100d04f9fc2c072bf674344c3e182809ed06a08dbf8c8fe2  Cyc3N13/Main.lean
+15247656ac26ecd52907b651e7ea9c478df3481c3cdbb537a91202ab43518d9f  Cyc3N13/Statement.lean
+3ae7fbdffe6d7a06a35bf65cfe9e05150175467ffe47d10ced6bca6fe8f54f38  Cyc3N13/Structure.lean
+d8419de4b42f627d552afdff6b0956b0c061225893ee9f451a436bbf4305ceb2  Cyc3N13/Tops.lean
+e6b158c9892bc4a81158533ffc4c6de7f26d88f22940673b583f1500315f5a76  Cyc3N13.lean
+05a6e2e9802db1b92a317b807c08fcf214435b1a67d1f2eacf065e4da7c2fa9f  lakefile.toml
+3aac669c7a910ec2389f4e4f921b605adf6ebf2d1e0c9b9cd0be4d33f3f5db71  lean-toolchain
+673bfd40c734c2850040456513dcd04c126f357b6358f9bffc8864b3cb7e93ef  tools/Dump.lean
+9132f61edcfbdc8aa5c1ea5358615fec720d668703ce920a1ed3fde6e2d39e0a  tools/check_data.py
+
+words sorry / native_decide / axiom / ofReduceBool / implemented_by / extern / unsafe outside block comments: none in any source file

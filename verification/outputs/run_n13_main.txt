@@ -1,0 +1,52 @@
+== python check_instance.py instance_n13.txt formulas/formula_n13.cnf
+instance_n13.txt: size 13, 1014 variables, 11063 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n13.cnf refutations/refutation_n13_glucose4.drat glucose4
+formulas/formula_n13.cnf: refutation by glucose4 written to refutations/refutation_n13_glucose4.drat (645 lines)
+   [time: 18 s]
+== python rup_check.py formulas/formula_n13.cnf refutations/refutation_n13_glucose4.drat
+formulas/formula_n13.cnf (11063 clauses), refutations/refutation_n13_glucose4.drat (560 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (25 s)
+   [time: 45 s]
+== python make_refutation.py formulas/formula_n13.cnf refutations/refutation_n13_lingeling.drat lingeling
+formulas/formula_n13.cnf: refutation by lingeling written to refutations/refutation_n13_lingeling.drat (757 lines)
+   [time: 17 s]
+== python rup_check.py formulas/formula_n13.cnf refutations/refutation_n13_lingeling.drat
+formulas/formula_n13.cnf (11063 clauses), refutations/refutation_n13_lingeling.drat (754 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (15 s)
+   [time: 31 s]
+== python check_structure.py structure_n13.txt formulas/formula_structure_n13.cnf
+structure_n13.txt: size 13, 141 prescribed entries of 507; formula with 10140 variables, 46960 clauses
+  cadical153: NO completion has a weakly stable matching (formula unsatisfiable)
+  glucose4: NO completion has a weakly stable matching (formula unsatisfiable)
+  minisat22: NO completion has a weakly stable matching (formula unsatisfiable)
+   [time: 3 s]
+== python make_refutation.py formulas/formula_structure_n13.cnf refutations/refutation_structure_n13_glucose4.drat glucose4
+formulas/formula_structure_n13.cnf: refutation by glucose4 written to refutations/refutation_structure_n13_glucose4.drat (17666 lines)
+   [time: 15 s]
+== python rup_check.py formulas/formula_structure_n13.cnf refutations/refutation_structure_n13_glucose4.drat
+formulas/formula_structure_n13.cnf (46960 clauses), refutations/refutation_structure_n13_glucose4.drat (1181 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (31 s)
+   [time: 46 s]
+== python check_reduced.py structure_n13.txt formulas/formula_reduced_n13.cnf
+structure_n13.txt: size 13; 180 values, 1322 clauses, 88 triples in condition (III)
+  cadical153: the system has NO solution
+  glucose4: the system has NO solution
+  minisat22: the system has NO solution
+   [time: 2 s]
+== python make_refutation.py formulas/formula_reduced_n13.cnf refutations/refutation_reduced_n13_glucose4.drat glucose4
+formulas/formula_reduced_n13.cnf: refutation by glucose4 written to refutations/refutation_reduced_n13_glucose4.drat (362 lines)
+   [time: 14 s]
+== python rup_check.py formulas/formula_reduced_n13.cnf refutations/refutation_reduced_n13_glucose4.drat
+formulas/formula_reduced_n13.cnf (1322 clauses), refutations/refutation_reduced_n13_glucose4.drat (271 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (13 s)
+   [time: 28 s]
+== python check_structure.py structure_n13.txt --minimal
+structure_n13.txt: 39 lists have a nonempty top; shortened by the last entry, 39 of them admit a completion with a weakly stable matching (each checked from the definition)
+   [time: 43 s]
+== python case_count.py structure_n13.txt
+index order            closed cases: more than 3000 (stopped)
+core agents first      closed cases: more than 3000 (stopped)
+pseudo-random order 0  closed cases: more than 3000 (stopped)
+pseudo-random order 1  closed cases: more than 3000 (stopped)
+pseudo-random order 2  closed cases: more than 3000 (stopped)
+   [time: 6 s]

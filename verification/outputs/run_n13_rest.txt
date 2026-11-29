@@ -1,0 +1,73 @@
+== python check_instance.py branch/instance_n14_branch.txt formulas/formula_n14_branch.cnf
+branch/instance_n14_branch.txt: size 14, 1176 variables, 13804 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n14_branch.cnf refutations/refutation_n14_branch_glucose4.drat glucose4
+formulas/formula_n14_branch.cnf: refutation by glucose4 written to refutations/refutation_n14_branch_glucose4.drat (1696 lines)
+   [time: 13 s]
+== python rup_check.py formulas/formula_n14_branch.cnf refutations/refutation_n14_branch_glucose4.drat
+formulas/formula_n14_branch.cnf (13804 clauses), refutations/refutation_n14_branch_glucose4.drat (929 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (13 s)
+   [time: 26 s]
+== python check_instance.py further/instance_n13_second.txt formulas/formula_n13_second.cnf
+further/instance_n13_second.txt: size 13, 1014 variables, 11063 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n13_second.cnf refutations/refutation_n13_second_glucose4.drat glucose4
+formulas/formula_n13_second.cnf: refutation by glucose4 written to refutations/refutation_n13_second_glucose4.drat (1363 lines)
+   [time: 11 s]
+== python rup_check.py formulas/formula_n13_second.cnf refutations/refutation_n13_second_glucose4.drat
+formulas/formula_n13_second.cnf (11063 clauses), refutations/refutation_n13_second_glucose4.drat (446 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (10 s)
+   [time: 21 s]
+== python check_instance.py further/instance_n13_third.txt formulas/formula_n13_third.cnf
+further/instance_n13_third.txt: size 13, 1014 variables, 11063 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n13_third.cnf refutations/refutation_n13_third_glucose4.drat glucose4
+formulas/formula_n13_third.cnf: refutation by glucose4 written to refutations/refutation_n13_third_glucose4.drat (843 lines)
+   [time: 12 s]
+== python rup_check.py formulas/formula_n13_third.cnf refutations/refutation_n13_third_glucose4.drat
+formulas/formula_n13_third.cnf (11063 clauses), refutations/refutation_n13_third_glucose4.drat (737 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (12 s)
+   [time: 24 s]
+== python check_instance.py further/instance_n14_second.txt formulas/formula_n14_second.cnf
+further/instance_n14_second.txt: size 14, 1176 variables, 13804 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n14_second.cnf refutations/refutation_n14_second_glucose4.drat glucose4
+formulas/formula_n14_second.cnf: refutation by glucose4 written to refutations/refutation_n14_second_glucose4.drat (481 lines)
+   [time: 12 s]
+== python rup_check.py formulas/formula_n14_second.cnf refutations/refutation_n14_second_glucose4.drat
+formulas/formula_n14_second.cnf (13804 clauses), refutations/refutation_n14_second_glucose4.drat (481 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (12 s)
+   [time: 25 s]
+== python check_origin.py chain/instance_n15.txt branch/instance_n14_branch.txt
+size 15 -> 14: the smaller instance has the agents of the larger one without man e36, woman e7, dog e58
+  every list of both instances begins with the top inherited from Lerner's structure
+  PLAIN DELETION: all 42 lists of the smaller instance are the lists of the larger one with the deleted agent taken out
+   [time: 1 s]
+== python check_origin.py branch/instance_n14_branch.txt instance_n13.txt
+size 14 -> 13: the smaller instance has the agents of the larger one without man t4, woman t58, dog b0
+  every list of both instances begins with the top inherited from Lerner's structure
+  NOT a plain deletion: 30 of the 39 lists of the smaller instance are the lists of the larger one with the deleted agent taken out; 9 differ (below the inherited top)
+   [time: 1 s]
+== python check_origin.py branch/instance_n14_branch.txt further/instance_n13_third.txt
+size 14 -> 13: the smaller instance has the agents of the larger one without man b4, woman t58, dog b0
+  every list of both instances begins with the top inherited from Lerner's structure
+  NOT a plain deletion: 28 of the 39 lists of the smaller instance are the lists of the larger one with the deleted agent taken out; 11 differ (below the inherited top)
+   [time: 3 s]
+== python check_origin.py chain/instance_n15.txt further/instance_n14_second.txt
+size 15 -> 14: the smaller instance has the agents of the larger one without man e36, woman t58, dog s58
+  every list of both instances begins with the top inherited from Lerner's structure
+  PLAIN DELETION: all 42 lists of the smaller instance are the lists of the larger one with the deleted agent taken out
+   [time: 1 s]
+== python check_origin.py further/instance_n14_second.txt further/instance_n13_second.txt
+size 14 -> 13: the smaller instance has the agents of the larger one without man e0, woman d0, dog b0
+  every list of both instances begins with the top inherited from Lerner's structure
+  NOT a plain deletion: 25 of the 39 lists of the smaller instance are the lists of the larger one with the deleted agent taken out; 14 differ (below the inherited top)
+   [time: 0 s]

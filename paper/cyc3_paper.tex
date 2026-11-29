@@ -12,19 +12,22 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{propositionC}{Proposition C}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother
 \emergencystretch=3em
 
-\title{An instance of size 14 with no weakly stable matching\\
+\title{An instance of size 13 with no weakly stable matching\\
 for three-sided matching with cyclic preferences}
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
 \date{Version v1, 29 November 2026}
 \hypersetup{pdfauthor={Tohid Atashbar},
-  pdftitle={An instance of size 14 with no weakly stable matching for three-sided matching with cyclic preferences}}
+  pdftitle={An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences}}
 
 \begin{document}
 \maketitle
@@ -35,15 +38,20 @@ rank women, women rank dogs, dogs rank men, with complete strict lists. A matchi
 weakly stable if no man, woman and dog all strictly prefer each other to their partners. A weakly
 stable matching exists whenever $n\le 5$; instances without one were known for sizes $90$ and $45$ (from a reduction of
 Lam and Plaxton), $24$ and $20$ (Lerner), and Lerner states that the least such size is not less than
-$6$ and not greater than $20$. We give an explicit instance of size $14$ with no weakly stable
-matching (Table~\ref{tab:inst}). A stronger form holds: $171$ of its $588$ list entries, the tops
-of the lists, already force the conclusion, whatever the order of the remaining entries. The
-instance is the end of a chain of instances of sizes $19,18,\dots,14$ without weakly stable
-matching, each obtained from the previous one by deleting one agent of each side, and every such
-deletion from it gives an instance that has a weakly stable matching. The statements are certified by exact Boolean computation with
-checked refutations and were reproduced by separately written programs; the first two (the
-instance and the stronger form) are in addition machine-checked in Lean~4. There is no proof that
-a person can follow by hand. Sizes $6$ to $13$ remain open. The results have not yet been peer
+$6$ and not greater than $20$. We give an explicit instance of size $13$ with no weakly stable
+matching (Table~\ref{tab:inst13}). A stronger form holds: $141$ of its $507$ list entries, the tops
+of the lists, already force the conclusion, whatever the order of the remaining entries. We also
+give an instance of size $14$ (Table~\ref{tab:inst}) with the same two properties ($171$ of $588$
+entries), which is the end of a chain of instances of sizes $19,18,\dots,14$ without weakly stable
+matching, each obtained from the previous one by deleting one agent of each side. The instance of
+size $13$ is not obtained from it by deleting agents: it comes from a second
+instance of size $14$, obtained from the same instance of size $15$ as the first, by deleting one
+agent of each side and then reordering ranks that Lerner's construction leaves free. Every deletion of one agent of each side from either
+printed instance gives an instance that has a weakly stable matching. The statements are certified
+by exact Boolean computation with checked refutations and were reproduced by separately written
+programs; the four statements about the two printed instances are in addition machine-checked in
+Lean~4. There is no proof that a person can follow by hand. A search aimed at size $12$ found
+nothing and establishes nothing; sizes $6$ to $12$ remain open. The results have not yet been peer
 reviewed.
 \end{abstract}
 
@@ -79,8 +87,23 @@ and the sentences quoted next are the same there. His paper states: ``the minimu
 with no stable matching is not less than 6 and not greater than 20. Its exact value is not known
 yet'' \cite[Section 6]{Lerner20}. The revised version continues: ``Possibly, the construction,
 which would allow us to build counterexamples of a small size, principally differs from that used
-in this paper and in [12]'', where [12] is \cite{LP}. The instance $I_{14}$ below is obtained from
-the construction of that paper by deleting agents.
+in this paper and in [12]'', where [12] is \cite{LP}. The instances below are obtained from the
+construction of that paper by deleting agents and, for size $13$, by reordering ranks that the
+construction leaves free.
+
+\begin{theoremA}[computer-assisted]
+The instance $I_{13}$ of size $13$ printed in Table~\ref{tab:inst13} has no weakly stable matching.
+\end{theoremA}
+
+\begin{theoremB}[computer-assisted]
+In Table~\ref{tab:inst13} every list is divided by a bar into a top and a rest; the tops contain
+$141$ of the $507$ entries. Every instance of size $13$ in which each list begins with the
+printed top, the remaining agents of the next side following in any order, has no weakly stable
+matching.
+\end{theoremB}
+
+Theorem~A is the case of Theorem~B in which the rest of each list is as printed. The same two
+statements hold for an instance of size $14$:
 
 \begin{theorem}[computer-assisted]\label{thm:inst}
 The instance $I_{14}$ of size $14$ printed in Table~\ref{tab:inst} has no weakly stable matching.
@@ -93,12 +116,11 @@ printed top, the remaining agents of the next side following in any order, has n
 matching.
 \end{theorem}
 
-Theorem~\ref{thm:inst} is the case of Theorem~\ref{thm:struct} in which the rest of each list is
-as printed. Together with the results for $n\le5$ quoted above:
+Theorem~A, together with the results for $n\le5$ quoted above, gives:
 
 \begin{corollary}
 The least $n$ for which some instance of size $n$ has no weakly stable matching satisfies
-$6\le n\le 14$.
+$6\le n\le 13$.
 \end{corollary}
 
 \begin{proposition}[computer-assisted]\label{prop:chain}
@@ -112,40 +134,80 @@ woman and one dog, all lists keeping their order.
 obtained from $I_{14}$ by deleting these three agents has a weakly stable matching. (b) For each of
 the $41$ lists of Table~\ref{tab:inst} with a nonempty top, if the last entry of that top is moved
 to the rest, some instance beginning with the new tops has a weakly stable matching.
+(c) For each of the $13^3=2197$ choices of a man, a woman and a dog, the instance of size $12$
+obtained from $I_{13}$ by deleting these three agents has a weakly stable matching. (d) For each of
+the $39$ lists of Table~\ref{tab:inst13}, if the last entry of its top is moved to the rest, some
+instance beginning with the new tops has a weakly stable matching.
 \end{proposition}
 
-Proposition~\ref{prop:min} says that $I_{14}$ is the end of this particular descent and that no
-single top of Theorem~\ref{thm:struct} can be shortened. It does not say more. It does not exclude
-instances of size $13$ or less without weakly stable matching, nor instances of size $14$ with
-fewer prescribed entries; deleting agents and then changing lists is not covered, and neither is
-any instance unrelated to $I_{14}$. Deletion is not monotone: of the $15^3=3375$ instances obtained
-from $I_{15}$ by deleting one agent of each side, $3367$ have a weakly stable matching (explicit
-matchings, checked from the definition), and for eight, pairwise different, of which $I_{14}$ is one,
-three solvers find none.
+\paragraph{How $I_{13}$ is related to $I_{14}$.} $I_{13}$ is not obtained from $I_{14}$: by
+Proposition~\ref{prop:min}(a) no deletion from $I_{14}$ gives an instance without weakly stable
+matching, and $I_{13}$ contains an agent (the dog named $c7$ in Table~\ref{tab:inst13}) that
+$I_{14}$ does not contain. It comes from a second instance of size $14$:
 
-\paragraph{Status of the statements.} Theorems~\ref{thm:inst} and \ref{thm:struct} and
-Proposition~\ref{prop:chain} are certified by exact Boolean computation with checked refutations
-(Sections~\ref{sec:enc} and \ref{sec:ver}) and were reproduced by separately written programs.
-Proposition~\ref{prop:min} rests on explicit matchings, each checked directly from the definition.
-Theorems~\ref{thm:inst} and \ref{thm:struct} are in addition machine-checked in Lean~4 (checked by
-the kernel, no \texttt{native\_decide}, axioms \texttt{propext}, \texttt{Classical.choice},
-\texttt{Quot.sound}); the statement files were audited against the definition and the build was
-repeated from a clean copy by a separate AI-assisted check (Section~\ref{sec:lean}, with the limits
-of these checks). Propositions~\ref{prop:chain} and \ref{prop:min} are not in Lean. None of this
-has been peer reviewed, and there is no proof by cases for a human reader.
+\begin{propositionC}[computer-assisted; the origin of $I_{13}$]
+There is an instance $J_{14}$ of size $14$ with no weakly stable matching, different from $I_{14}$
+and not isomorphic to it, that is also obtained from $I_{15}$ by deleting one man, one woman and
+one dog, all lists keeping their order. The agents of $I_{13}$ are those of $J_{14}$
+without one man, one woman and one dog. Of the $39$ lists of $I_{13}$, $30$ are the lists of
+$J_{14}$ with the deleted agent taken out, and $9$ differ from them, only in the order of the entries below the inherited top (the top
+prescribed by Lerner's construction; see Section~2). For each of the $2744$ choices of a man, a woman and a dog, the instance obtained from
+$J_{14}$ by deleting these three agents, all lists keeping their order, has a weakly stable
+matching.
+\end{propositionC}
+
+So $I_{13}$ is the result of a deletion \emph{and} a reordering of ranks that Lerner's construction
+leaves free. In this search no chain of deletions alone leads to an instance of size $13$: every
+deletion from $I_{14}$ and from $J_{14}$ gives an instance with a weakly stable matching, and
+according to the solver the same holds for the twelve other instances of size $14$ that the
+search reached (Section~3). In Lerner's names (Section~2), $I_{14}$ and $J_{14}$ are $I_{15}$
+without the man $e36$, the woman $e7$ and one dog: $c7$ for $I_{14}$, $e58$ for $J_{14}$.
+
+Proposition~\ref{prop:min} says that $I_{14}$ and $I_{13}$ cannot be made smaller by deleting
+agents and that no single top of Theorems~B and~\ref{thm:struct} can be shortened. It does not say
+more. It does not exclude instances of size $12$ or less without weakly stable matching, nor
+instances of size $13$ or $14$ with fewer prescribed entries; deleting agents and then changing
+lists is not covered by it (this is how $I_{13}$ was obtained), and neither is any instance
+unrelated to these. Deletion is not monotone: of the $15^3=3375$ instances obtained from $I_{15}$
+by deleting one agent of each side, $3367$ have a weakly stable matching (explicit matchings,
+checked from the definition), and for eight, pairwise non-isomorphic, of which $I_{14}$ and
+$J_{14}$ are two, three solvers find none.
+
+\paragraph{Status of the statements.} Theorems~A, B, \ref{thm:inst} and \ref{thm:struct},
+Proposition~\ref{prop:chain} and the first part of Proposition~C are certified by exact Boolean
+computation with checked refutations (Sections~\ref{sec:enc} and \ref{sec:ver}) and were reproduced
+by separately written programs, to the extent stated in Section~\ref{sec:ver}.
+Proposition~\ref{prop:min} and the last sentence of Proposition~C rest on explicit matchings, each
+checked directly from the definition; the comparison of lists in Proposition~C is made by a program
+without solver. Theorems~A, B, \ref{thm:inst} and \ref{thm:struct} are in addition machine-checked
+in Lean~4 (checked by the kernel, no \texttt{native\_decide}, axioms \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}); for both sizes the
+statement files were audited against the definition and the build was repeated from a clean copy
+by a separate AI-assisted check (Section~\ref{sec:lean}, with the limits of these checks).
+Propositions~\ref{prop:chain}, \ref{prop:min} and~C are not in Lean. None of this has been peer
+reviewed, and there is no proof by cases for a human reader.
 
 
-\section{The instance}
+\section{The instances}
+
+\begin{table}[!htbp]
+\centering
+{\footnotesize\ttfamily
+\input{instance_table_n13}
+}
+\caption{The instance $I_{13}$. Agents of each side are numbered from $0$; lists are best first.
+The second column gives the name of the agent in Lerner's construction \cite{Lerner20}: $0,\dots,8$
+are the agents of his core, and a letter followed by digits is an agent of the gadget attached to
+the core agent(s) with these digits. The entries before the bar are the tops of
+Theorem~B.}\label{tab:inst13}
+\end{table}
 
 \begin{table}[!htbp]
 \centering
 {\footnotesize\ttfamily
 \input{instance_table}
 }
-\caption{The instance $I_{14}$. Agents of each side are numbered from $0$; lists are best first.
-The second column gives the name of the agent in Lerner's construction \cite{Lerner20}: $0,\dots,8$
-are the agents of his core, and a letter followed by digits is an agent of the gadget attached to
-the core agent(s) with these digits. The entries before the bar are the tops of
+\caption{The instance $I_{14}$, in the same notation. The entries before the bar are the tops of
 Theorem~\ref{thm:struct}.}\label{tab:inst}
 \end{table}
 
@@ -153,28 +215,55 @@ Lerner's instance of size $20$ consists of a core of nine agents (three of each 
 mutual ranks form an instance with incomplete lists and no stable matching, and of seven gadgets:
 a gadget of seven agents attached to each of the core agents $0,1,2,4,7$ and a gadget of eight
 agents shared by the core agents $3,6$ and another shared by $5,8$ \cite[Theorem 2]{Lerner20}. Each
-agent has a prescribed top of its list; the ranks below it are arbitrary.
+agent has a prescribed top of its list; the ranks below it are arbitrary. When agents are deleted,
+we call the prescribed top of a remaining agent, with the deleted agents taken out, its
+\emph{inherited top}.
 
-$I_{14}$ keeps all nine core agents, with their core lists at the top followed by those of their
+\paragraph{Size 14.} $I_{14}$ keeps all nine core agents, with their core lists at the top followed by those of their
 gadget entries that remain, as in Lerner's construction. Of the gadgets it keeps: all seven agents of the
 gadgets on $1$ and on $2$; four of seven on $0$ and on $4$; one of seven on $7$; four of eight of
-the gadget on $(3,6)$; six of eight of the gadget on $(5,8)$. Below the prescribed tops inherited
-from the construction, the lists of $I_{14}$ rank the remaining agents in one common order
+the gadget on $(3,6)$; six of eight of the gadget on $(5,8)$. Below the inherited tops, the lists
+of $I_{14}$ rank the remaining agents in one common order
 (decreasing index). Of the $42$ tops of Theorem~\ref{thm:struct}, $19$ are exactly the inherited
 ones (among them those of seven of the nine core agents); $20$ are longer and reach into this
 common order (among them those of the core agents $7$ and $8$, woman $2$ and dog $2$ of the table);
 and $3$ are shorter: woman $7$ and dog $3$ need only the first entry of their inherited top, and
 man $3$ needs nothing.
 
+\paragraph{Size 13.} $I_{13}$ also keeps all nine core agents. Of the gadgets it keeps: all seven
+agents of the gadgets on $1$ and on $2$; three of seven on $0$ and on $4$; two of seven on $7$;
+four of eight of the gadget on $(3,6)$ and four of eight of the gadget on $(5,8)$. Every list
+begins with its inherited top. Below it, $30$ lists rank the remaining agents by decreasing index,
+as in $I_{14}$; the other nine (men $0,3,4,5,6$, women $2,3$, dogs $5,10$ of the table) do not:
+their order below the inherited top was chosen by the search of Section~3. Of the $39$ tops of
+Theorem~B, $20$ are exactly the inherited ones, $18$ are longer, and one is shorter: man $3$ needs
+only the first entry of its inherited top. No top is empty.
+
 Lerner's proof uses two lemmas saying that a core agent with a complete gadget behaves as if its
 list were incomplete. With incomplete gadgets these lemmas do not apply as stated, and we have no
-replacement: we do not know a structural reason why $I_{14}$ has no weakly stable matching. It is
-close to having one: there is a matching with exactly one blocking triple (given in the package).
+replacement: we do not know a structural reason why $I_{14}$ or $I_{13}$ has no weakly stable
+matching. Each is close to having one: there is a matching with exactly one blocking triple (given
+in the package for both).
 
-\section{How the instance was found}
+\paragraph{Two further instances of size 13.} The search of Section~3 produced two more instances
+of size $13$ with no weakly stable matching, in the same way as $I_{13}$ (a deletion and a
+reordering below the inherited tops): one from $J_{14}$ again, by another deletion, and one
+from another of the eight deletions from $I_{15}$ mentioned after
+Proposition~\ref{prop:min}. They are not isomorphic to $I_{13}$ or to each other: for each pair,
+an exact test over all renamings of the agents within the sides combined with the three cyclic
+rotations of the sides finds no isomorphism (with complete lists an isomorphism is determined by
+the image of one man, so there are $39$ candidate maps for each pair). They are not unrelated: the
+three come from the same search and share lists.
+They are in the package (folder \texttt{verification/further}), with the instance of size $14$
+from which the second of them comes, and are certified in the same way as $I_{13}$: three solvers, a checked refutation,
+and for each of their $2197$ deletions of one agent of each side a weakly stable matching of the
+smaller instance, checked from the definition. They are not printed here, are not
+in Lean, and no system of tops was computed for them.
+
+\section{How the instances were found}
 
 We rebuilt Lerner's structure of size $20$ from the figures of \cite{Lerner20}. The rebuild is
-ours; it was not compared with files of the author, and Theorems~\ref{thm:inst} and
+ours; it was not compared with files of the author, and Theorems~A, B, \ref{thm:inst} and
 \ref{thm:struct} do not depend on it, since they are checked directly on the printed lists. (As a
 control, the formula of Proposition~\ref{prop:G} for the rebuilt structure, which prescribes $147$
 of $1200$ entries, is unsatisfiable according to three solvers, in agreement with Lerner's
@@ -197,9 +286,51 @@ top at a time, as long as a formula with the meaning of $G(T)$ in Proposition~\r
 unsatisfiable, in one pseudo-random order of the agents. The result depends on that order; it is locally minimal
 (Proposition~\ref{prop:min}(b)), not shown to be smallest.
 
+Step 4. The descent of Step 2 kept every instance without weakly stable matching that it met and
+went on with them: the seven other instances of size $14$ obtained from $I_{15}$, one of which is
+$J_{14}$, then another
+instance of size $15$ obtained from $I_{16}$, and nine instances of size $14$ obtained from
+it ($2055$ of its $3375$ deletions were tested). Two of these nine are $J_{14}$ again: one with the same six agents deleted from $I_{16}$ in
+another order, and one in which the man $a4$ is kept in place of $b4$, the lists being the same
+entry by entry. Another of the nine has, in the same way, the same lists as one of the instances
+obtained from $I_{15}$. The search did not notice this. So $17$ instances of size $14$ were
+stored; they are $14$ different instances ($J_{14}$ three times, one other twice), and these $14$
+are pairwise non-isomorphic. For each of the $17$ all $2744$ deletions were tested, and
+none gave an
+instance without weakly stable matching (solver answers; with matchings checked from the
+definition for $I_{14}$ and $J_{14}$ only). Then, as for $I_{14}$, up to $25$ deletions were tried
+again as in Step 1: the three agents are deleted, the inherited tops are kept, and the order of the
+other ranks is left to the solver. On the fifteen stored instances of size $14$ treated first, among them $I_{14}$ and, twice, $J_{14}$, this gave
+nothing ($375$ attempts: $368$ stopped at the limit of $40$ rounds; in $7$ the search showed that
+every order of the free ranks gives an instance with a weakly stable matching). On the sixteenth,
+which is $J_{14}$ stored the third time and tried with another pseudo-random choice of
+deletions, the seventeenth
+attempt, the deletion of the man $t4$, the woman $t58$ and the dog $b0$,
+gave $I_{13}$ at round $20$.
+
+Step 5. A search aimed at size $12$ was then run for about eight hours on one processor core,
+with the step just described (delete one agent of each side, keep the inherited tops, at most $40$
+rounds), applied in turn to the instances of size $13$ and of size $14$ at hand. From the $17$
+stored instances of size $14$ ($J_{14}$ three times, one other twice): $620$ attempts, of which $2$ gave the two further instances of size $13$ of
+Section~2, $598$ were stopped at the limit, and in $20$ every order of the free ranks was
+excluded. From the three instances of size $13$: $1241$ attempts ($414$, $414$ and $413$ different
+deletions of the $2197$ possible for each), of which none gave an instance of size $12$ without
+weakly stable matching, $1218$ were stopped at the limit, and in $23$ every order of the free
+ranks was excluded; $25$ earlier attempts on $I_{13}$ were also stopped at the limit. A run stopped
+at the limit establishes nothing. The search therefore says nothing about size $12$, beyond the
+$23$ excluded cases and Proposition~\ref{prop:min}(c).
+
+Step 6. The tops of Theorem~B were obtained from $I_{13}$ by shortening one list after the other
+(men, women, dogs, in the order of the table), each to the shortest beginning for which a solver
+still found unsatisfiable the formula used in the Lean development (Section~\ref{sec:lean}; it has
+the meaning of the reduced system of Proposition~\ref{prop:red}). The result depends on that
+order; it is locally minimal (Proposition~\ref{prop:min}(d)), not shown to be smallest. These tops
+are the outcome of this procedure; they are not the tops of Lerner's construction (Section~2
+compares the two).
+
 The search is a heuristic and plays no role in the correctness of the statements. The search
-programs are not part of the package; logs of Steps 1 and 2, saved from the runs, are in its folder
-\texttt{verification/outputs}.
+programs are not part of the package; logs of Steps 1, 2, 4 and 5, saved from the runs, are in its
+folder \texttt{verification/outputs}.
 
 \section{The formulas}\label{sec:enc}
 
@@ -303,38 +434,46 @@ For a matching, the triples of (III) are exactly those that block in every compl
 separately written reproduction (Section~\ref{sec:ver}) observed that, conversely, a matching with
 no such triple is weakly stable in the completion that puts each agent's partner first among its
 unlisted agents. We only use the direction of Proposition~\ref{prop:red}. For the tops of
-Table~\ref{tab:inst} the system is small: $213$ values and $125$ triples in (III).
+Table~\ref{tab:inst} the system is small: $213$ values and $125$ triples in (III); for those of
+Table~\ref{tab:inst13}, $180$ values and $88$ triples.
 
 \section{Verification}\label{sec:ver}
 
 All files and programs are in the folder \texttt{verification} of the accompanying package, whose
 \texttt{README} gives one command per statement, with running times.
 
-\paragraph{Refutations.} For $F(I_{14})$ ($1176$ variables, $13{,}804$ clauses) three solvers,
+\paragraph{Refutations.} For $F(I_{13})$ ($1014$ variables, $11{,}063$ clauses) and $F(I_{14})$
+($1176$ variables, $13{,}804$ \mbox{clauses}) three solvers,
 CaDiCaL~1.5.3, Glucose~4.1 and MiniSat~2.2 as shipped with python-sat~\cite{pysat}, answer
 ``unsatisfiable''. Glucose and Lingeling were run with proof logging; each proof is a list of
-clauses ending with the empty clause, $578$ and $889$ clauses respectively. A proof is accepted
+clauses ending with the empty clause: $560$ and $754$ clauses for $I_{13}$, $578$ and $889$ for
+$I_{14}$. A proof is accepted
 when every clause of the list follows from the formula and the earlier clauses by unit propagation
 alone (assume its literals false, propagate, reach a conflict); the formula is then unsatisfiable.
 We check this with a small checker of our own, which contains no solver and propagates by repeated
-passes over the clause list; it accepts both proofs, and it rejects the second half of a proof
+passes over the clause list; it accepts the four proofs, and it rejects the second half of a proof
 taken alone and a proof used against a satisfiable formula. The proofs are in the standard DRAT text format. The standard
 checker for this format, drat-trim \cite{DRAT}, was \emph{not} run: it was not available on the
-machine used. With Proposition~\ref{prop:F} this gives Theorem~\ref{thm:inst}.
+machine used. With Proposition~\ref{prop:F} this gives Theorems~A and~\ref{thm:inst}.
 
-For $G(T)$ with the tops of Table~\ref{tab:inst} ($12{,}642$ variables, $61{,}480$ clauses) the
-three solvers answer ``unsatisfiable'' and the proof of Glucose ($769$ clauses) is accepted by the
-checker; with Proposition~\ref{prop:G} this gives Theorem~\ref{thm:struct}. For
-$F(I_{15}),\dots,F(I_{19})$ the three solvers answer ``unsatisfiable'' and the proofs of Glucose are
-accepted (Table~\ref{tab:ver}); a program without solver confirms that each instance of the chain
-is the previous one with one agent of each side deleted. This gives
-Proposition~\ref{prop:chain}.
+For $G(T)$ with the tops of Table~\ref{tab:inst13} and with those of Table~\ref{tab:inst} the
+three solvers answer ``unsatisfiable'' and the proofs of Glucose are accepted by the checker
+(sizes in Table~\ref{tab:ver}); with Proposition~\ref{prop:G} this gives Theorems~B
+and~\ref{thm:struct}. For
+$F(I_{15}),\dots,F(I_{19})$ and $F(J_{14})$ the three solvers answer ``unsatisfiable''
+and the proofs of Glucose are
+accepted (Table~\ref{tab:ver}); programs without solver confirm that each instance of the chain
+is the previous one with one agent of each side deleted, and the comparisons of lists stated in
+Proposition~C. This gives Proposition~\ref{prop:chain} and Proposition~C, except its last
+sentence.
 
-Theorem~\ref{thm:struct} has a second certificate that does not use $G(T)$. Written as clauses over
-the $213$ values, the system of Proposition~\ref{prop:red} for the tops of Table~\ref{tab:inst} has
-$1897$ clauses, of which $125$ come from (III); three solvers find it unsatisfiable, and the proof
-of Glucose, $383$ clauses, is accepted by the checker. (The same system for our rebuild of
-Lerner's structure of size $20$, with $207$ values and $94$ triples, is also unsatisfiable.)
+Theorems~B and~\ref{thm:struct} have a second certificate that does not use $G(T)$. Written as
+clauses over its values, the system of Proposition~\ref{prop:red} has $1897$ clauses for the tops
+of Table~\ref{tab:inst}, of which $125$ come from (III), and $1322$ clauses for those of
+Table~\ref{tab:inst13}, of which $88$ come from (III); three solvers find both unsatisfiable, and
+the proofs of Glucose are accepted by the checker (Table~\ref{tab:ver}). (The same system for our
+rebuild of Lerner's structure of size $20$, with $207$ values and $94$ triples, is also
+unsatisfiable.)
 
 \begin{table}[!htb]
 \centering\small
@@ -349,8 +488,10 @@ formula & variables & clauses & proof clauses (Glucose 4) & checker\\
 and MiniSat~2.2.}\label{tab:ver}
 \end{table}
 
-\paragraph{Witnesses.} For Proposition~\ref{prop:min} a solver is used only to find, for each of
-the $2744$ smaller instances and each of the $41$ shortened systems of tops, a matching (and a
+\paragraph{Witnesses.} For Proposition~\ref{prop:min} and the last sentence of Proposition~C a
+solver is used only to find, for each of the $2744+2197+2744$ smaller instances (and the
+$2197+2197$ obtained from the two further instances of Section~2) and each of the
+$41+39$ shortened systems of tops, a matching (and a
 completion); each matching is then tested against the definition by three strict comparisons per
 triple. These statements do not depend on a solver or on the formulas.
 
@@ -370,9 +511,26 @@ enumeration on small instances. The second of them, written from the definition 
 three agents deleted, and it reproduced Theorem~\ref{thm:struct} and
 Proposition~\ref{prop:min}(b), with its own formula for systems of tops and its own refutation
 checker, using the solver Z3 in addition; its checker also accepts the nine refutation files of
-the package. For Theorem~\ref{thm:struct} it does not use order
+the package for sizes $14$ to $19$. For Theorem~\ref{thm:struct} it does not use order
 variables: it keeps the full matching constraints and adds one clause for each of the $125$
-triples of condition (III); this formulation and ours were written separately and agree. Both
+triples of condition (III); this formulation and ours were written separately and agree.
+For size $13$: both programs reproduced Theorem~A, the second with two formulas, its own checked
+refutation and Z3, and it reproduced Proposition~\ref{prop:min}(c) with its own program for
+deletions. The second also reproduced Theorem~B and Proposition~\ref{prop:min}(d), with its own
+formula for the tops of Table~\ref{tab:inst13} ($507$ variables, $8447$ clauses, of which $88$ for
+triples), three solvers and Z3, and a refutation of its own accepted by its own checker; and both
+programs find no weakly stable matching for the two further instances of Section~2; the
+isomorphism test reported there was made in the same separate check, by a program written for that
+purpose. For $J_{14}$ of Proposition~C the second program was run in the separate check: no weakly stable
+matching (three solvers, its own checked refutation, Z3); $J_{14}$ is $I_{15}$ with three agents
+deleted; the comparison of the lists of $I_{13}$ with those of $J_{14}$ ($30$ and $9$, the
+differences below the inherited tops, from its own reading of Lerner's figures); no isomorphism
+with $I_{14}$; and a weakly stable matching for each of the $2744$ deletions. In addition, both
+programs were run on the files added to the package for size $13$, for $J_{14}$ and for the
+further instances while the package was put together; in these runs the checker of the second
+program accepted the eight added refutation files. The isomorphism tests were repeated with a program of the package
+(\texttt{check\_isomorphism.py}), with the same results.
+Both
 programs agree with the results above and are in the package (folder
 \texttt{verification/independent}): the first as it was run, the second in a single-file form in
 which it was run again on the files of the package. These reproductions were made with the same AI
@@ -380,8 +538,9 @@ system (see the last section) and may share blind spots with the original comput
 
 \section{Machine-checked proof}\label{sec:lean}
 
-The package contains a Lean~4 development (folder \texttt{lean}; core Lean, toolchain v4.33.1, no
-library) whose main theorem is Theorem~\ref{thm:inst}:
+The package contains two Lean~4 developments, one for each printed instance (folders
+\texttt{lean} for size $14$ and \texttt{lean\_n13} for size $13$; core Lean, toolchain v4.33.1, no
+library). The main theorem of the first is Theorem~\ref{thm:inst}:
 \begin{quote}\small
 \texttt{theorem no\_weakly\_stable\_matching ($\sigma$ $\tau$ : Fin 14 $\to$ Fin 14)}\\
 \texttt{\ \ \ \ (h$\sigma$ : Bijective $\sigma$) (h$\tau$ : Bijective $\tau$) : $\exists$ m w d, Blocks $\sigma$ $\tau$ m w d}
@@ -390,43 +549,58 @@ Here $\sigma(m)$ is the woman of man $m$, $\tau(w)$ the dog of woman $w$, the tr
 are $(m,\sigma(m),\tau(\sigma(m)))$, and \texttt{Blocks} states the three strict preferences, the
 rank of an agent in a list being its position. The same development proves
 Theorem~\ref{thm:struct} in the form: for any three families of lists that begin with the tops of
-Table~\ref{tab:inst}, every pair of bijections has a blocking triple. The chain
-(Proposition~\ref{prop:chain}) and local minimality (Proposition~\ref{prop:min}) are not formalised.
+Table~\ref{tab:inst}, every pair of bijections has a blocking triple. The second development
+proves Theorems~A and~B in the same two forms, with \texttt{Fin 13}, the lists of $I_{13}$ and the
+tops of Table~\ref{tab:inst13}; its statement file is that of the first with $14$ replaced by $13$
+and the name of the namespace changed. The chain
+(Proposition~\ref{prop:chain}), local minimality (Proposition~\ref{prop:min}) and Proposition~C
+are not formalised.
 
 \emph{How it is proved.} A formula is computed inside Lean from the tops: the matching
-constraints and one clause for each of the $125$ triples of condition (III), $588$ variables and
-$10{,}597$ clauses. Lean proves that every matching in which no triple is as in condition (III)
+constraints and one clause for each triple of condition (III); $588$ variables and
+$10{,}597$ clauses with $125$ triples for size $14$, $507$ variables and $8447$ clauses with $88$
+triples for size $13$. Lean proves that every matching in which no triple is as in condition (III)
 satisfies it (the analogue of Proposition~\ref{prop:red}), and proves sound a checker of
-refutations by unit propagation. A refutation with $385$ steps, found outside Lean by a solver, is
+refutations by unit propagation. A refutation ($385$ steps for size $14$, $327$ for size $13$),
+found outside Lean by a solver, is
 then checked by evaluating that checker in the Lean kernel (\texttt{decide +kernel}); compiled
 evaluation (\texttt{native\_decide}) is not used. The axioms reported are \texttt{propext},
 \texttt{Classical.choice} and \texttt{Quot.sound}.
 
 \emph{What a reader must trust.} The Lean kernel, including its arithmetic on large natural
 numbers; the statement file (48 lines: the definitions of \texttt{rank}, \texttt{Bijective} and
-\texttt{Blocks}); and the $42$ lists of the data file, which a script compares with
-Table~\ref{tab:inst}'s source file. For the form with tops, also the file of the tops and the
-statement of ``begins with''. The solver, the formula and the refutation need not be trusted.
+\texttt{Blocks}); and the lists of the data file ($42$ for size $14$, $39$ for size $13$), which a
+script compares with the source file of the table. For the form with tops, also the file of the
+tops and the statement of ``begins with''. The solver, the formula and the refutation need not be
+trusted.
 
-\emph{Checks made.} The development was built on the machine where it was written
+\emph{Checks made.} Each development was built on the machine where it was written
 (\texttt{lake build} after \texttt{lake clean}, about three minutes; the kernel check needs about
 3~GB of memory for a few minutes). The checker shipped with the toolchain (\texttt{leanchecker},
 the former \texttt{lean4checker}) was run on the compiled modules (\texttt{lake env leanchecker
-Cyc3}): exit code $0$. It replays every declaration through the kernel from the compiled files.
-In a separate AI-assisted check, made without reading our programs, the statement files (the
+Cyc3} and \texttt{lake env leanchecker Cyc3N13}): exit code $0$. It replays every declaration
+through the kernel from the compiled files.
+For size $14$, in a separate AI-assisted check, made without reading our programs, the statement files (the
 definitions, the $42$ lists, the tops, the two theorems) were compared with
 \cite[formula (1)]{Lerner20} and, by readers written for that purpose, with the instance and
 structure files, and found faithful; the sources were copied without the build directory and
 built again from scratch, with the same axioms reported for all four theorems; a search of the
-sources found no \texttt{sorry}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe},
+sources found, outside comments, no \texttt{sorry}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe},
 \texttt{implemented\_by} or \texttt{extern}; and \texttt{leanchecker} accepted all eight modules
-of that build.
+of that build. For size $13$ the same check was made, without reading or running the scripts
+that wrote the Lean sources: the statement file is, after the replacement of $13$ by $14$ and of
+the name of the namespace, identical byte for byte to the one audited for size $14$; the $39$ lists
+equal the instance file; the tops have $141$ entries, none is empty, each is a beginning of its
+list, and they give $88$ triples; the build from a clean copy ended with exit code $0$ and the same
+axioms for all four theorems; the same search of the sources found none of these words outside comments; and
+\texttt{leanchecker} accepted the eight modules of that build.
 
-\emph{Limits of these checks.} Both builds were made on the same machine with the same toolchain.
+\emph{Limits of these checks.} All builds were made on the same machine with the same toolchain.
 \texttt{leanchecker} is the same kernel code and was run without the option \texttt{-{}-fresh}; no
 independent kernel was run. The audit of the statement files was AI-assisted, with the same AI system as
-the rest of this work, and the audit of the statement for tops had less time than that of the
-statement for the instance. Not yet peer reviewed.
+the rest of this work; for size $14$ the audit of the statement for tops had less time than that
+of the statement for the instance. The tops of Theorem~B were chosen by a script; the Lean theorem
+does not say that they are the only or the smallest such system. Not yet peer reviewed.
 
 \section{What is not established}
 
@@ -435,19 +609,23 @@ statement for the instance. Not yet peer reviewed.
 their correctness proofs are short (Section~\ref{sec:enc}); the refutations have several hundred
 steps and were checked by programs only. The reduced system of Proposition~\ref{prop:red} is
 small, but simple case analyses of it (fix the value of one agent, draw the forced consequences,
-repeat) had more than $3000$ cases for each of five orders of the agents that we tried (program
+repeat) had more than $3000$ cases for each of five orders of the agents that we tried, for the
+tops of either table (program
 \texttt{case\_count.py} of the package); we did not find a short one.
 \item \emph{A standard proof checker.} Outside Lean, the refutations were checked by our own
 checker and by a second, separately written one, not by drat-trim. Inside Lean
 (Section~\ref{sec:lean}) the checker is proved sound and run by the kernel, for
-Theorems~\ref{thm:inst} and \ref{thm:struct} only; both builds of that development were made on
+Theorems~A, B, \ref{thm:inst} and \ref{thm:struct} only; all builds of these developments were made on
 one machine with one toolchain, and no independent kernel was run.
-\item \emph{Lean proofs of the other statements.} The chain (Proposition~\ref{prop:chain}) and
-local minimality (Proposition~\ref{prop:min}) are not formalised; they rest on the computations of
-Section~\ref{sec:ver}.
-\item \emph{Sizes $6$ to $13$.} Nothing is shown about them. Proposition~\ref{prop:min} is a
-statement about deletions from $I_{14}$ only.
-\item \emph{The smallest system of tops.} The $171$ entries are locally minimal for the order used.
+\item \emph{Lean proofs of the other statements.} The chain (Proposition~\ref{prop:chain}),
+local minimality (Proposition~\ref{prop:min}) and Proposition~C are not formalised; they rest on
+the computations of Section~\ref{sec:ver}. The two further instances of size $13$ are not in Lean.
+\item \emph{Sizes $6$ to $12$.} Nothing is shown about them. Proposition~\ref{prop:min} is a
+statement about deletions from $I_{14}$ and $I_{13}$ only. The search of Step~5 was stopped at a
+limit in $1218$ of its $1241$ attempts towards size $12$ and excluded $23$ particular cases; it
+gives no reason to think that size $12$ is possible, and none to think that it is not.
+\item \emph{The smallest system of tops.} The $141$ and the $171$ entries are locally minimal for
+the order used.
 \item \emph{Novelty beyond a bounded search.} We found no instance of size below $20$ in:
 \cite{Lerner20}, in its arXiv version (no version after January 2022) and in an author's revised
 version of its journal article, where Theorem~2 and the sentence on sizes $6$ to $20$ are
@@ -458,12 +636,15 @@ and no instance without weakly stable matching; \cite{CEQ} states that the small
 without weakly stable matching has size $90$ (pp.~141 and 150) and for that reason takes all its
 unsatisfiable test instances from strong stability; web searches; and code and repository searches
 on GitHub. Not searched: Google Scholar, MathSciNet, zbMATH, and the full texts of the citing
-works. The texts of \cite{Knuth,NH,BGJK,ESS,BM,Lerner24} and the publisher's file of the journal
+works. This search was made for sizes below $20$ when the instance of size $14$ was found; nothing
+further was searched after the instance of size $13$ was found. The texts of
+\cite{Knuth,NH,BGJK,ESS,BM,Lerner24} and the publisher's file of the journal
 version of \cite{Lerner20} were not read: what is said about them in Section~1 is taken from
 \cite{CEGQ,Lerner20,PP}, as indicated there, and their bibliographic data from the reference lists
 of \cite{CEGQ} and of the revised version of \cite{Lerner20} and from Crossref.
 \item \emph{The rebuild of Lerner's structure} was not compared with the author's own data. The
-statements of this paper do not depend on it.
+theorems of this paper do not depend on it; the statement of Proposition~C that the lists begin
+with inherited tops, and the description of the instances in Section~2, refer to the rebuild.
 \end{itemize}
 
 \section{How this work was carried out}
@@ -509,7 +690,10 @@ prototyping with SAT oracles, in \emph{SAT 2018}, Lecture Notes in Computer Scie
 Springer, 2018.
 
 \bibitem{Knuth} D.~E.~Knuth, \emph{Mariages stables et leurs relations avec d'autres probl\`emes
-combinatoires}, Les Presses de l'Universit\'e de Montr\'eal, 1976.
+combinatoires}, Les Presses de l'Universit\'e de Montr\'eal, 1976. English translation:
+\emph{Stable Marriage and its Relation to Other Combinatorial Problems}, CRM Proceedings and
+Lecture Notes 10, American Mathematical Society, 1997; the quotation in Section~1 is from the
+translation (p.~64, as cited in the revised version of \cite{Lerner20}).
 
 \bibitem{LP} C.-K.~Lam and C.~G.~Plaxton, On the existence of three-dimensional stable matchings
 with cyclic preferences, in \emph{SAGT 2019}, Lecture Notes in Computer Science 11801, Springer,

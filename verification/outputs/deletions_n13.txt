@@ -1,0 +1,2 @@
+== python check_deletions.py instance_n13.txt
+instance_n13.txt: 2197 deletions of one agent of each side; 2197 give an instance WITH a weakly stable matching (each matching checked from the definition); 0 give an instance for which the solver finds none  (319 s)

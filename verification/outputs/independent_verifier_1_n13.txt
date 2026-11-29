@@ -1,0 +1,8 @@
+== python independent/independent_verifier_1.py instance_n13.txt branch/instance_n14_branch.txt further/instance_n13_second.txt further/instance_n13_third.txt further/instance_n14_second.txt
+selftest: number of weakly stable matchings, encoding = brute force on 76 random instances (n = 2, 3, 4)
+instance_n13.txt n = 13 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 55
+instance_n14_branch.txt n = 14 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 109
+instance_n13_second.txt n = 13 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 66
+instance_n13_third.txt n = 13 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 59
+instance_n14_second.txt n = 14 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 102
+   [time: 25 s]

@@ -1,0 +1,19 @@
+== python check_isomorphism.py selftest
+selftest: 200 of 200 renamed and rotated copies recognised; 200 of 200 copies with two entries of one list exchanged rejected
+   [time: 1 s]
+== python check_isomorphism.py instance_n13.txt further/instance_n13_second.txt further/instance_n13_third.txt
+instance_n13.txt and further/instance_n13_second.txt: NOT isomorphic: none of the 39 candidate maps works
+instance_n13.txt and further/instance_n13_third.txt: NOT isomorphic: none of the 39 candidate maps works
+further/instance_n13_second.txt and further/instance_n13_third.txt: NOT isomorphic: none of the 39 candidate maps works
+instance_n13.txt onto itself: 1 isomorphism(s) (the identity is one)
+further/instance_n13_second.txt onto itself: 1 isomorphism(s) (the identity is one)
+further/instance_n13_third.txt onto itself: 1 isomorphism(s) (the identity is one)
+   [time: 1 s]
+== python check_isomorphism.py instance_n14.txt branch/instance_n14_branch.txt further/instance_n14_second.txt
+instance_n14.txt and branch/instance_n14_branch.txt: NOT isomorphic: none of the 42 candidate maps works
+instance_n14.txt and further/instance_n14_second.txt: NOT isomorphic: none of the 42 candidate maps works
+branch/instance_n14_branch.txt and further/instance_n14_second.txt: NOT isomorphic: none of the 42 candidate maps works
+instance_n14.txt onto itself: 1 isomorphism(s) (the identity is one)
+branch/instance_n14_branch.txt onto itself: 1 isomorphism(s) (the identity is one)
+further/instance_n14_second.txt onto itself: 1 isomorphism(s) (the identity is one)
+   [time: 0 s]
