@@ -1,0 +1,5 @@
+== python check_structure.py controls/lerner_n20_structure.txt
+controls/lerner_n20_structure.txt: size 20, 147 prescribed entries of 1200; formula with 36600 variables, 225180 clauses
+  cadical153: NO completion has a weakly stable matching (formula unsatisfiable)
+  glucose4: NO completion has a weakly stable matching (formula unsatisfiable)
+  minisat22: NO completion has a weakly stable matching (formula unsatisfiable)

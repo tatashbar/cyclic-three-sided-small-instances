@@ -1,0 +1,6 @@
+== python case_count.py structure_n14.txt
+index order            closed cases: more than 3000 (stopped)
+core agents first      closed cases: more than 3000 (stopped)
+pseudo-random order 0  closed cases: more than 3000 (stopped)
+pseudo-random order 1  closed cases: more than 3000 (stopped)
+pseudo-random order 2  closed cases: more than 3000 (stopped)

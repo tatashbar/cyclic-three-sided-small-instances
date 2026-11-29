@@ -1,0 +1,542 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+% Fonts: Latin Modern with T1 encoding if the package is installed; otherwise the default Computer Modern
+% fonts. Either way the fonts are scalable and embedded. Build with: pdflatex --disable-installer (twice).
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{%
+  \DeclareTextCommandDefault{\textasteriskcentered}{\ensuremath{*}}%
+  \DeclareTextCommandDefault{\textbullet}{\ensuremath{\bullet}}}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother
+\emergencystretch=3em
+
+\title{An instance of size 14 with no weakly stable matching\\
+for three-sided matching with cyclic preferences}
+\author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
+those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
+IMF management.}}
+\date{Version v1, 29 November 2026}
+\hypersetup{pdfauthor={Tohid Atashbar},
+  pdftitle={An instance of size 14 with no weakly stable matching for three-sided matching with cyclic preferences}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In three-sided matching with cyclic preferences there are $n$ men, $n$ women and $n$ dogs; men
+rank women, women rank dogs, dogs rank men, with complete strict lists. A matching into triples is
+weakly stable if no man, woman and dog all strictly prefer each other to their partners. A weakly
+stable matching exists whenever $n\le 5$; instances without one were known for sizes $90$ and $45$ (from a reduction of
+Lam and Plaxton), $24$ and $20$ (Lerner), and Lerner states that the least such size is not less than
+$6$ and not greater than $20$. We give an explicit instance of size $14$ with no weakly stable
+matching (Table~\ref{tab:inst}). A stronger form holds: $171$ of its $588$ list entries, the tops
+of the lists, already force the conclusion, whatever the order of the remaining entries. The
+instance is the end of a chain of instances of sizes $19,18,\dots,14$ without weakly stable
+matching, each obtained from the previous one by deleting one agent of each side, and every such
+deletion from it gives an instance that has a weakly stable matching. The statements are certified by exact Boolean computation with
+checked refutations and were reproduced by separately written programs; the first two (the
+instance and the stronger form) are in addition machine-checked in Lean~4. There is no proof that
+a person can follow by hand. Sizes $6$ to $13$ remain open. The results have not yet been peer
+reviewed.
+\end{abstract}
+
+\section{The problem and the result}
+
+Knuth's Problem 11 asks: ``Can the stable-matching problem be generalized to three sets of
+objects (for example men, women, and dogs)?'' (\cite{Knuth}, as quoted in the revised version of
+\cite{Lerner20}). According to \cite{CEGQ}, the form with cyclic preferences studied here is from
+Ng and Hirschberg \cite{NH}. The model is as follows. There are $n$ men, $n$ women and $n$ dogs.
+Every man has a strict preference list of all women, every woman of all dogs, every dog of all
+men. A \emph{matching} is a partition of the $3n$ agents into $n$ triples (man, woman, dog). A
+triple $(m,w,d)$ \emph{blocks} a matching if $m$ prefers $w$ to the woman of his triple, $w$
+prefers $d$ to the dog of her triple, and $d$ prefers $m$ to the man of its triple, all three
+strictly. A matching without blocking triple is \emph{weakly stable}; this is the notion of
+\cite[formula (1)]{Lerner20} (there called stable) and of \cite{LP,CEGQ}. The three agents of a
+blocking triple necessarily lie in three different triples of the matching. (Under the more
+demanding notion of strong stability, where a triple also blocks if some of its agents are merely
+not worse off, the situation is different and is not our subject.)
+
+Boros, Gurvich, Jaslar and Krasner proved that a weakly stable matching exists for $n\le 3$
+\cite{BGJK}, and Eriksson, Sj\"ostrand and Strimling for $n=4$, conjecturing existence for all $n$
+\cite{ESS} (both as reported in \cite{CEGQ,Lerner20}); Pashkovich and Poirrier proved it for $n=5$,
+by a computation \cite{PP}. Lam and Plaxton
+disproved the conjecture and showed that deciding existence is NP-complete \cite{LP}. As Lerner
+explains \cite[p.~3]{Lerner20}, their reduction multiplies the size of an instance with
+incomplete lists and no stable matching by $15$: applied to the instance of size $6$ of Bir\'o and
+McDermid \cite{BM} it gives size $90$, and applied to the instance of size $3$ of \cite{LL} it
+gives size $45$. Lerner reduced the size to $24$ and then to $20$ \cite[Theorems 1 and 2]{Lerner20}, by
+hand, attaching gadgets to an instance with incomplete lists that has no stable matching \cite{LL};
+the size-$24$ theorem appeared in \cite{Lerner24} and the size-$20$ theorem in the journal article
+listed with \cite{Lerner20}, of which we read an author's revised version; Theorem~2, its figures
+and the sentences quoted next are the same there. His paper states: ``the minimum size of 3DSM
+with no stable matching is not less than 6 and not greater than 20. Its exact value is not known
+yet'' \cite[Section 6]{Lerner20}. The revised version continues: ``Possibly, the construction,
+which would allow us to build counterexamples of a small size, principally differs from that used
+in this paper and in [12]'', where [12] is \cite{LP}. The instance $I_{14}$ below is obtained from
+the construction of that paper by deleting agents.
+
+\begin{theorem}[computer-assisted]\label{thm:inst}
+The instance $I_{14}$ of size $14$ printed in Table~\ref{tab:inst} has no weakly stable matching.
+\end{theorem}
+
+\begin{theorem}[computer-assisted]\label{thm:struct}
+In Table~\ref{tab:inst} every list is divided by a bar into a top and a rest; the tops contain
+$171$ of the $588$ entries. Every instance of size $14$ in which each list begins with the
+printed top, the remaining agents of the next side following in any order, has no weakly stable
+matching.
+\end{theorem}
+
+Theorem~\ref{thm:inst} is the case of Theorem~\ref{thm:struct} in which the rest of each list is
+as printed. Together with the results for $n\le5$ quoted above:
+
+\begin{corollary}
+The least $n$ for which some instance of size $n$ has no weakly stable matching satisfies
+$6\le n\le 14$.
+\end{corollary}
+
+\begin{proposition}[computer-assisted]\label{prop:chain}
+There are instances $I_{19},I_{18},\dots,I_{15}$ of sizes $19,\dots,15$ with no weakly stable
+matching such that, for $15\le k\le 19$, $I_{k-1}$ is obtained from $I_k$ by deleting one man, one
+woman and one dog, all lists keeping their order.
+\end{proposition}
+
+\begin{proposition}[local minimality; explicit witnesses]\label{prop:min}
+(a) For each of the $14^3=2744$ choices of a man, a woman and a dog, the instance of size $13$
+obtained from $I_{14}$ by deleting these three agents has a weakly stable matching. (b) For each of
+the $41$ lists of Table~\ref{tab:inst} with a nonempty top, if the last entry of that top is moved
+to the rest, some instance beginning with the new tops has a weakly stable matching.
+\end{proposition}
+
+Proposition~\ref{prop:min} says that $I_{14}$ is the end of this particular descent and that no
+single top of Theorem~\ref{thm:struct} can be shortened. It does not say more. It does not exclude
+instances of size $13$ or less without weakly stable matching, nor instances of size $14$ with
+fewer prescribed entries; deleting agents and then changing lists is not covered, and neither is
+any instance unrelated to $I_{14}$. Deletion is not monotone: of the $15^3=3375$ instances obtained
+from $I_{15}$ by deleting one agent of each side, $3367$ have a weakly stable matching (explicit
+matchings, checked from the definition), and for eight, pairwise different, of which $I_{14}$ is one,
+three solvers find none.
+
+\paragraph{Status of the statements.} Theorems~\ref{thm:inst} and \ref{thm:struct} and
+Proposition~\ref{prop:chain} are certified by exact Boolean computation with checked refutations
+(Sections~\ref{sec:enc} and \ref{sec:ver}) and were reproduced by separately written programs.
+Proposition~\ref{prop:min} rests on explicit matchings, each checked directly from the definition.
+Theorems~\ref{thm:inst} and \ref{thm:struct} are in addition machine-checked in Lean~4 (checked by
+the kernel, no \texttt{native\_decide}, axioms \texttt{propext}, \texttt{Classical.choice},
+\texttt{Quot.sound}); the statement files were audited against the definition and the build was
+repeated from a clean copy by a separate AI-assisted check (Section~\ref{sec:lean}, with the limits
+of these checks). Propositions~\ref{prop:chain} and \ref{prop:min} are not in Lean. None of this
+has been peer reviewed, and there is no proof by cases for a human reader.
+
+
+\section{The instance}
+
+\begin{table}[!htbp]
+\centering
+{\footnotesize\ttfamily
+\input{instance_table}
+}
+\caption{The instance $I_{14}$. Agents of each side are numbered from $0$; lists are best first.
+The second column gives the name of the agent in Lerner's construction \cite{Lerner20}: $0,\dots,8$
+are the agents of his core, and a letter followed by digits is an agent of the gadget attached to
+the core agent(s) with these digits. The entries before the bar are the tops of
+Theorem~\ref{thm:struct}.}\label{tab:inst}
+\end{table}
+
+Lerner's instance of size $20$ consists of a core of nine agents (three of each side), whose
+mutual ranks form an instance with incomplete lists and no stable matching, and of seven gadgets:
+a gadget of seven agents attached to each of the core agents $0,1,2,4,7$ and a gadget of eight
+agents shared by the core agents $3,6$ and another shared by $5,8$ \cite[Theorem 2]{Lerner20}. Each
+agent has a prescribed top of its list; the ranks below it are arbitrary.
+
+$I_{14}$ keeps all nine core agents, with their core lists at the top followed by those of their
+gadget entries that remain, as in Lerner's construction. Of the gadgets it keeps: all seven agents of the
+gadgets on $1$ and on $2$; four of seven on $0$ and on $4$; one of seven on $7$; four of eight of
+the gadget on $(3,6)$; six of eight of the gadget on $(5,8)$. Below the prescribed tops inherited
+from the construction, the lists of $I_{14}$ rank the remaining agents in one common order
+(decreasing index). Of the $42$ tops of Theorem~\ref{thm:struct}, $19$ are exactly the inherited
+ones (among them those of seven of the nine core agents); $20$ are longer and reach into this
+common order (among them those of the core agents $7$ and $8$, woman $2$ and dog $2$ of the table);
+and $3$ are shorter: woman $7$ and dog $3$ need only the first entry of their inherited top, and
+man $3$ needs nothing.
+
+Lerner's proof uses two lemmas saying that a core agent with a complete gadget behaves as if its
+list were incomplete. With incomplete gadgets these lemmas do not apply as stated, and we have no
+replacement: we do not know a structural reason why $I_{14}$ has no weakly stable matching. It is
+close to having one: there is a matching with exactly one blocking triple (given in the package).
+
+\section{How the instance was found}
+
+We rebuilt Lerner's structure of size $20$ from the figures of \cite{Lerner20}. The rebuild is
+ours; it was not compared with files of the author, and Theorems~\ref{thm:inst} and
+\ref{thm:struct} do not depend on it, since they are checked directly on the printed lists. (As a
+control, the formula of Proposition~\ref{prop:G} for the rebuilt structure, which prescribes $147$
+of $1200$ entries, is unsatisfiable according to three solvers, in agreement with Lerner's
+theorem.)
+
+Step 1. One agent of each side was deleted from the structure, the prescribed tops being kept; a
+solver proposed an order for the free ranks, a second formula returned the weakly stable matchings
+of the resulting instance, these were added as constraints, and so on. In $86$ deletions tried,
+$23$ gave an instance of size $19$ with no weakly stable matching, $14$ of them at the first
+order proposed; the other $63$ runs were stopped at a limit of $40$ rounds and establish nothing.
+
+Step 2. Starting from one of these instances, one agent of each side was deleted and the smaller
+complete instance tested, depth first. A chain $19\to18\to17\to16\to15\to14$ was found within
+minutes. All $2744$ deletions from $I_{14}$ give a weakly stable matching
+(Proposition~\ref{prop:min}); $25$ further attempts in which the free ranks were refilled after a
+deletion were stopped at the same limit.
+
+Step 3. The tops of Theorem~\ref{thm:struct} were obtained from $I_{14}$ by shortening one list
+top at a time, as long as a formula with the meaning of $G(T)$ in Proposition~\ref{prop:G} stayed
+unsatisfiable, in one pseudo-random order of the agents. The result depends on that order; it is locally minimal
+(Proposition~\ref{prop:min}(b)), not shown to be smallest.
+
+The search is a heuristic and plays no role in the correctness of the statements. The search
+programs are not part of the package; logs of Steps 1 and 2, saved from the runs, are in its folder
+\texttt{verification/outputs}.
+
+\section{The formulas}\label{sec:enc}
+
+Sides are numbered $0$ (men), $1$ (women), $2$ (dogs); side $s$ ranks side $s+1$ modulo $3$.
+
+\paragraph{Formula $F(I)$ for a complete instance $I$.} Variables: $x^s_{ij}$ (agent $i$ of side
+$s$ is matched to agent $j$ of the next side) and $g^s_{ij}$, for $s\in\{0,1,2\}$ and
+$i,j\in\{0,\dots,n-1\}$. Clauses:
+\begin{itemize}
+\item[(P)] for each $s$, the matrix $(x^s_{ij})$ is a permutation matrix: every row and every
+column contains at least one true entry and no two;
+\item[(C)] $\lnot x^0_{mw}\lor\lnot x^1_{wd}\lor x^2_{dm}$ for all $m,w,d$;
+\item[(G)] $\lnot g^s_{ij}\lor\bigvee\{x^s_{ij'} : j'=j \text{ or } i \text{ ranks } j'
+\text{ above } j\}$ for all $s,i,j$;
+\item[(B)] $g^0_{mw}\lor g^1_{wd}\lor g^2_{dm}$ for all $m,w,d$.
+\end{itemize}
+
+\begin{proposition}\label{prop:F}
+$F(I)$ is satisfiable if and only if $I$ has a weakly stable matching.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a weakly stable matching. Put $x^0_{mw}$, $x^1_{wd}$, $x^2_{dm}$ true exactly when
+$(m,w)$, $(w,d)$, $(d,m)$ lie in a common triple of $M$, and $g^s_{ij}$ true exactly when the
+partner of $i$ is $j$ or is ranked by $i$ above $j$. Then (P), (C) and (G) hold. If (B) failed for
+$(m,w,d)$, each of $m$, $w$, $d$ would rank the agent offered by the triple strictly above its
+partner, and the triple would block $M$.
+
+Conversely, take a satisfying assignment. By (P) the matrices are permutations $\sigma$ from men
+to women, $\tau$ from women to dogs and $\rho$ from dogs to men. By (C), $\rho(\tau(\sigma(m)))=m$
+for every $m$, so the triples $(m,\sigma(m),\tau(\sigma(m)))$ form a matching $M$ in which the man
+of dog $d$ is $\rho(d)$. Let $(m,w,d)$ be any triple. By (B) one of $g^0_{mw}$, $g^1_{wd}$,
+$g^2_{dm}$ is true, say the first (the other cases are the same). By (G), $\sigma(m)$ is $w$ or is
+ranked by $m$ above $w$, so $m$ does not strictly prefer $w$ to his partner and the triple does not
+block. Hence $M$ is weakly stable.
+\end{proof}
+
+\paragraph{Formula $G(T)$ for a system of tops $T$.} $T$ gives each agent a list of distinct
+agents of the next side (possibly empty). A \emph{completion} of $T$ is an instance in which each
+list begins with the given top. Variables: those of $F$; for each agent $i$ of side $s$ and each
+pair $a<b$ of agents of the next side, $o^{s}_{i,ab}$ (``$i$ ranks $a$ above $b$''; for $a>b$ we
+read $o^s_{i,ab}$ as $\lnot o^s_{i,ba}$); and $y^s_{i,uw}$ for $u\ne w$. Clauses: (P), (C), (B) as
+before, and
+\begin{itemize}
+\item[(O)] for all $a<b<c$: $\lnot o_{i,ab}\lor\lnot o_{i,bc}\lor o_{i,ac}$ and
+$o_{i,ab}\lor o_{i,bc}\lor\lnot o_{i,ac}$;
+\item[(T)] the unit clause $o_{i,ab}$ whenever $a$ is in the top of $i$ and $b$ is later in the
+top or outside it;
+\item[(G$'$)] $\lnot g_{iu}\lor x_{iu}\lor\bigvee_{w\ne u}y_{i,uw}$, together with
+$\lnot y_{i,uw}\lor x_{iw}$ and $\lnot y_{i,uw}\lor o_{i,wu}$
+\end{itemize}
+(the index $s$ is omitted).
+
+\begin{proposition}\label{prop:G}
+$G(T)$ is satisfiable if and only if some completion of $T$ has a weakly stable matching.
+\end{proposition}
+
+\begin{proof}
+Given a completion $I$ and a weakly stable matching $M$ of it, define $x$ and $g$ as in the proof
+of Proposition~\ref{prop:F}, let $o_{i,ab}$ be true exactly when $i$ ranks $a$ above $b$ in $I$,
+and $y_{i,uw}$ exactly when $w$ is the partner of $i$ and $i$ ranks $w$ above $u$. All clauses
+hold.
+
+Conversely, take a satisfying assignment. For each agent $i$, the variables $o_{i,ab}$ define a
+tournament on the agents of the next side, and the two clauses of (O) exclude both orientations of
+every three-cycle; a tournament without three-cycles is a linear order. By (T) this order begins
+with the top of $i$, in the given order. So the orders form a completion $I$ of $T$. As before,
+(P) and (C) give a matching $M$. For a triple $(m,w,d)$ some $g$ is true by (B), say $g_{mw}$; by
+(G$'$) either $w$ is the partner of $m$, or some $y_{m,ww'}$ is true, and then $w'$ is the partner
+of $m$ and $m$ ranks $w'$ above $w$ in $I$. In both cases the triple does not block. Hence $M$ is
+weakly stable in $I$.
+\end{proof}
+
+\paragraph{A reduced system for tops.} Let $T$ be a system of tops. Given a matching of a
+completion of $T$, let $p(v)$ be the partner of agent $v$ if this partner is in the top of $v$,
+and $p(v)=\mathrm{out}$ otherwise. Consider, for an arbitrary assignment $p$ with $p(v)$ in the
+top of $v$ or equal to $\mathrm{out}$, the conditions
+\begin{itemize}
+\item[(I)] two agents of one side do not have the same value other than $\mathrm{out}$;
+\item[(II)] if $p(v)=u$ and $p(u)=t$ (both different from $\mathrm{out}$), then $p(t)=v$ if $v$ is
+in the top of $t$, and $p(t)=\mathrm{out}$ otherwise;
+\item[(III)] there is no triple $(m,w,d)$, with $w$ in the top of $m$, $d$ in the top of $w$ and
+$m$ in the top of $d$, such that for each of its three agents $v$, offered the agent $u$ by the
+triple, $p(v)=\mathrm{out}$ or $p(v)$ stands below $u$ in the top of $v$.
+\end{itemize}
+
+\begin{proposition}\label{prop:red}
+If no assignment satisfies (I), (II) and (III), then no completion of $T$ has a weakly stable
+matching.
+\end{proposition}
+
+\begin{proof}
+Let $M$ be a matching of a completion and $p$ the assignment defined from it. Distinct agents have
+distinct partners, so (I) holds. If $v$ has partner $u$ and $u$ has partner $t$, then $(v,u,t)$ is
+a triple of $M$ and the partner of $t$ is $v$, so (II) holds. If (III) fails for $(m,w,d)$, each
+of the three agents is offered an agent of its top and has a partner that is lower in the top or
+outside it, hence below the whole top; so all three strictly prefer the triple, and it blocks $M$.
+\end{proof}
+
+For a matching, the triples of (III) are exactly those that block in every completion; a
+separately written reproduction (Section~\ref{sec:ver}) observed that, conversely, a matching with
+no such triple is weakly stable in the completion that puts each agent's partner first among its
+unlisted agents. We only use the direction of Proposition~\ref{prop:red}. For the tops of
+Table~\ref{tab:inst} the system is small: $213$ values and $125$ triples in (III).
+
+\section{Verification}\label{sec:ver}
+
+All files and programs are in the folder \texttt{verification} of the accompanying package, whose
+\texttt{README} gives one command per statement, with running times.
+
+\paragraph{Refutations.} For $F(I_{14})$ ($1176$ variables, $13{,}804$ clauses) three solvers,
+CaDiCaL~1.5.3, Glucose~4.1 and MiniSat~2.2 as shipped with python-sat~\cite{pysat}, answer
+``unsatisfiable''. Glucose and Lingeling were run with proof logging; each proof is a list of
+clauses ending with the empty clause, $578$ and $889$ clauses respectively. A proof is accepted
+when every clause of the list follows from the formula and the earlier clauses by unit propagation
+alone (assume its literals false, propagate, reach a conflict); the formula is then unsatisfiable.
+We check this with a small checker of our own, which contains no solver and propagates by repeated
+passes over the clause list; it accepts both proofs, and it rejects the second half of a proof
+taken alone and a proof used against a satisfiable formula. The proofs are in the standard DRAT text format. The standard
+checker for this format, drat-trim \cite{DRAT}, was \emph{not} run: it was not available on the
+machine used. With Proposition~\ref{prop:F} this gives Theorem~\ref{thm:inst}.
+
+For $G(T)$ with the tops of Table~\ref{tab:inst} ($12{,}642$ variables, $61{,}480$ clauses) the
+three solvers answer ``unsatisfiable'' and the proof of Glucose ($769$ clauses) is accepted by the
+checker; with Proposition~\ref{prop:G} this gives Theorem~\ref{thm:struct}. For
+$F(I_{15}),\dots,F(I_{19})$ the three solvers answer ``unsatisfiable'' and the proofs of Glucose are
+accepted (Table~\ref{tab:ver}); a program without solver confirms that each instance of the chain
+is the previous one with one agent of each side deleted. This gives
+Proposition~\ref{prop:chain}.
+
+Theorem~\ref{thm:struct} has a second certificate that does not use $G(T)$. Written as clauses over
+the $213$ values, the system of Proposition~\ref{prop:red} for the tops of Table~\ref{tab:inst} has
+$1897$ clauses, of which $125$ come from (III); three solvers find it unsatisfiable, and the proof
+of Glucose, $383$ clauses, is accepted by the checker. (The same system for our rebuild of
+Lerner's structure of size $20$, with $207$ values and $94$ triples, is also unsatisfiable.)
+
+\begin{table}[!htb]
+\centering\small
+\begin{tabular}{lrrrl}
+\toprule
+formula & variables & clauses & proof clauses (Glucose 4) & checker\\
+\midrule
+\rawinput{verification_rows}
+\bottomrule
+\end{tabular}
+\caption{Formulas and refutations. Every formula is also unsatisfiable according to CaDiCaL~1.5.3
+and MiniSat~2.2.}\label{tab:ver}
+\end{table}
+
+\paragraph{Witnesses.} For Proposition~\ref{prop:min} a solver is used only to find, for each of
+the $2744$ smaller instances and each of the $41$ shortened systems of tops, a matching (and a
+completion); each matching is then tested against the definition by three strict comparisons per
+triple. These statements do not depend on a solver or on the formulas.
+
+\paragraph{Controls of the formula.} On $55$ pseudo-random instances of sizes $2$ to $5$, the
+number of weakly stable matchings obtained by enumerating all $(n!)^2$ matchings with the
+definition equals the number of models of $F$ restricted to the variables $x$ (and is at least
+$1$, as it must be for $n\le5$). An instance of size $14$ obtained from $I_{15}$ by another
+deletion is found to have a weakly stable matching, checked from the definition; the rebuilt
+instance of Lerner of size $20$ is found to have none.
+
+\paragraph{Reproduction by separately written programs.} Theorem~\ref{thm:inst} and, for each
+instance of Proposition~\ref{prop:chain}, the absence of a weakly stable matching were reproduced
+by two programs written separately from the ones above, starting from the definition, without
+reading our programs; each has its own file reader and its own formula, validated against plain
+enumeration on small instances. The second of them, written from the definition as printed in
+\cite[formula (1)]{Lerner20}, also checks that each instance of the chain is the previous one with
+three agents deleted, and it reproduced Theorem~\ref{thm:struct} and
+Proposition~\ref{prop:min}(b), with its own formula for systems of tops and its own refutation
+checker, using the solver Z3 in addition; its checker also accepts the nine refutation files of
+the package. For Theorem~\ref{thm:struct} it does not use order
+variables: it keeps the full matching constraints and adds one clause for each of the $125$
+triples of condition (III); this formulation and ours were written separately and agree. Both
+programs agree with the results above and are in the package (folder
+\texttt{verification/independent}): the first as it was run, the second in a single-file form in
+which it was run again on the files of the package. These reproductions were made with the same AI
+system (see the last section) and may share blind spots with the original computation.
+
+\section{Machine-checked proof}\label{sec:lean}
+
+The package contains a Lean~4 development (folder \texttt{lean}; core Lean, toolchain v4.33.1, no
+library) whose main theorem is Theorem~\ref{thm:inst}:
+\begin{quote}\small
+\texttt{theorem no\_weakly\_stable\_matching ($\sigma$ $\tau$ : Fin 14 $\to$ Fin 14)}\\
+\texttt{\ \ \ \ (h$\sigma$ : Bijective $\sigma$) (h$\tau$ : Bijective $\tau$) : $\exists$ m w d, Blocks $\sigma$ $\tau$ m w d}
+\end{quote}
+Here $\sigma(m)$ is the woman of man $m$, $\tau(w)$ the dog of woman $w$, the triples of the matching
+are $(m,\sigma(m),\tau(\sigma(m)))$, and \texttt{Blocks} states the three strict preferences, the
+rank of an agent in a list being its position. The same development proves
+Theorem~\ref{thm:struct} in the form: for any three families of lists that begin with the tops of
+Table~\ref{tab:inst}, every pair of bijections has a blocking triple. The chain
+(Proposition~\ref{prop:chain}) and local minimality (Proposition~\ref{prop:min}) are not formalised.
+
+\emph{How it is proved.} A formula is computed inside Lean from the tops: the matching
+constraints and one clause for each of the $125$ triples of condition (III), $588$ variables and
+$10{,}597$ clauses. Lean proves that every matching in which no triple is as in condition (III)
+satisfies it (the analogue of Proposition~\ref{prop:red}), and proves sound a checker of
+refutations by unit propagation. A refutation with $385$ steps, found outside Lean by a solver, is
+then checked by evaluating that checker in the Lean kernel (\texttt{decide +kernel}); compiled
+evaluation (\texttt{native\_decide}) is not used. The axioms reported are \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\emph{What a reader must trust.} The Lean kernel, including its arithmetic on large natural
+numbers; the statement file (48 lines: the definitions of \texttt{rank}, \texttt{Bijective} and
+\texttt{Blocks}); and the $42$ lists of the data file, which a script compares with
+Table~\ref{tab:inst}'s source file. For the form with tops, also the file of the tops and the
+statement of ``begins with''. The solver, the formula and the refutation need not be trusted.
+
+\emph{Checks made.} The development was built on the machine where it was written
+(\texttt{lake build} after \texttt{lake clean}, about three minutes; the kernel check needs about
+3~GB of memory for a few minutes). The checker shipped with the toolchain (\texttt{leanchecker},
+the former \texttt{lean4checker}) was run on the compiled modules (\texttt{lake env leanchecker
+Cyc3}): exit code $0$. It replays every declaration through the kernel from the compiled files.
+In a separate AI-assisted check, made without reading our programs, the statement files (the
+definitions, the $42$ lists, the tops, the two theorems) were compared with
+\cite[formula (1)]{Lerner20} and, by readers written for that purpose, with the instance and
+structure files, and found faithful; the sources were copied without the build directory and
+built again from scratch, with the same axioms reported for all four theorems; a search of the
+sources found no \texttt{sorry}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe},
+\texttt{implemented\_by} or \texttt{extern}; and \texttt{leanchecker} accepted all eight modules
+of that build.
+
+\emph{Limits of these checks.} Both builds were made on the same machine with the same toolchain.
+\texttt{leanchecker} is the same kernel code and was run without the option \texttt{-{}-fresh}; no
+independent kernel was run. The audit of the statement files was AI-assisted, with the same AI system as
+the rest of this work, and the audit of the statement for tops had less time than that of the
+statement for the instance. Not yet peer reviewed.
+
+\section{What is not established}
+
+\begin{itemize}
+\item \emph{A proof for a human reader.} The statements rest on computations. The formulas and
+their correctness proofs are short (Section~\ref{sec:enc}); the refutations have several hundred
+steps and were checked by programs only. The reduced system of Proposition~\ref{prop:red} is
+small, but simple case analyses of it (fix the value of one agent, draw the forced consequences,
+repeat) had more than $3000$ cases for each of five orders of the agents that we tried (program
+\texttt{case\_count.py} of the package); we did not find a short one.
+\item \emph{A standard proof checker.} Outside Lean, the refutations were checked by our own
+checker and by a second, separately written one, not by drat-trim. Inside Lean
+(Section~\ref{sec:lean}) the checker is proved sound and run by the kernel, for
+Theorems~\ref{thm:inst} and \ref{thm:struct} only; both builds of that development were made on
+one machine with one toolchain, and no independent kernel was run.
+\item \emph{Lean proofs of the other statements.} The chain (Proposition~\ref{prop:chain}) and
+local minimality (Proposition~\ref{prop:min}) are not formalised; they rest on the computations of
+Section~\ref{sec:ver}.
+\item \emph{Sizes $6$ to $13$.} Nothing is shown about them. Proposition~\ref{prop:min} is a
+statement about deletions from $I_{14}$ only.
+\item \emph{The smallest system of tops.} The $171$ entries are locally minimal for the order used.
+\item \emph{Novelty beyond a bounded search.} We found no instance of size below $20$ in:
+\cite{Lerner20}, in its arXiv version (no version after January 2022) and in an author's revised
+version of its journal article, where Theorem~2 and the sentence on sizes $6$ to $20$ are
+unchanged; the works citing \cite{Lerner24,Lerner20,LL,LP} listed by OpenAlex on 29 November 2026
+($42$ records, titles and available abstracts); the two papers \cite{CEGQ,CEQ}, read in the
+publisher's version: \cite{CEGQ} reports experiments on generated instances of sizes $4$ to $130$
+and no instance without weakly stable matching; \cite{CEQ} states that the smallest known instance
+without weakly stable matching has size $90$ (pp.~141 and 150) and for that reason takes all its
+unsatisfiable test instances from strong stability; web searches; and code and repository searches
+on GitHub. Not searched: Google Scholar, MathSciNet, zbMATH, and the full texts of the citing
+works. The texts of \cite{Knuth,NH,BGJK,ESS,BM,Lerner24} and the publisher's file of the journal
+version of \cite{Lerner20} were not read: what is said about them in Section~1 is taken from
+\cite{CEGQ,Lerner20,PP}, as indicated there, and their bibliographic data from the reference lists
+of \cite{CEGQ} and of the revised version of \cite{Lerner20} and from Crossref.
+\item \emph{The rebuild of Lerner's structure} was not compared with the author's own data. The
+statements of this paper do not depend on it.
+\end{itemize}
+
+\section{How this work was carried out}
+
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic),
+under the author's direction and step-by-step guidance. The author chose the problem, directed the
+work at each stage, decided which results to pursue, set the standards of verification, and
+required independent re-derivations, exact computations and adversarial readings before a claim
+was kept. Under that direction the AI system was used to derive and check proofs, to write the
+formal (Lean) proofs and the programs, to run the computations and to draft the text. For ideation and for checks the author
+uses Anthropic's Claude models and his own tool, Economic Modeling Studio (``The Studio''),
+\url{https://github.com/tatashbar/Economic-Modeling-Studio}. The statements obtained by
+computation were reproduced by separately written programs; these reproductions relied on the same AI system and
+may therefore share blind spots. The author is responsible for the content and for any errors.
+The results have not yet been peer reviewed.
+
+% Bibliographic data of Lerner24, of the journal version of Lerner20 and of the journal version of LL are from
+% Crossref; those of BGJK, ESS, PP, Knuth, NH, BM as given in the reference list of CEGQ; the pages of LP as given
+% in the reference list of the revised version of Lerner20. Texts of Knuth, NH, BGJK, ESS, BM, Lerner24 and the
+% publisher's file of the journal version of Lerner20 were not read; CEGQ and CEQ were read in the publisher's
+% version, Lerner20 in arXiv v3 and in an author's revised version of the journal article.
+\begin{thebibliography}{99}
+
+\bibitem{BM} P.~Bir\'o and E.~McDermid, Three-sided stable matchings with cyclic preferences,
+\emph{Algorithmica} 58 (2010).
+
+\bibitem{BGJK} E.~Boros, V.~Gurvich, S.~Jaslar and D.~Krasner, Stable matchings in three-sided
+systems with cyclic preferences, \emph{Discrete Mathematics} 289 (2004).
+
+\bibitem{CEGQ} \'A.~Cseh, G.~Escamocher, B.~Gen\c{c} and L.~Quesada, A collection of Constraint
+Programming models for the three-dimensional stable matching problem with cyclic preferences,
+\emph{Constraints} 27 (2022), 249--283; conference version in \emph{CP 2021}, LIPIcs 210.
+
+\bibitem{CEQ} \'A.~Cseh, G.~Escamocher and L.~Quesada, Computing relaxations for the
+three-dimensional stable matching problem with cyclic preferences, \emph{Constraints} 28 (2023),
+138--165.
+
+\bibitem{ESS} K.~Eriksson, J.~Sj\"ostrand and P.~Strimling, Three-dimensional stable matching with
+cyclic preferences, \emph{Mathematical Social Sciences} 52 (2006).
+
+\bibitem{pysat} A.~Ignatiev, A.~Morgado and J.~Marques-Silva, PySAT: a Python toolkit for
+prototyping with SAT oracles, in \emph{SAT 2018}, Lecture Notes in Computer Science 10929,
+Springer, 2018.
+
+\bibitem{Knuth} D.~E.~Knuth, \emph{Mariages stables et leurs relations avec d'autres probl\`emes
+combinatoires}, Les Presses de l'Universit\'e de Montr\'eal, 1976.
+
+\bibitem{LP} C.-K.~Lam and C.~G.~Plaxton, On the existence of three-dimensional stable matchings
+with cyclic preferences, in \emph{SAGT 2019}, Lecture Notes in Computer Science 11801, Springer,
+2019, 329--342; arXiv:1905.02844.
+
+\bibitem{Lerner24} E.~Yu.~Lerner, Counterexamples of small size for three-sided stable matching
+with cyclic preferences, \emph{Russian Mathematics} 66(6) (2022), 20--27.
+
+\bibitem{Lerner20} E.~Yu.~Lerner, Instances of small size with no weakly stable matching for
+three-sided problem with complete cyclic preferences, arXiv:2107.10102v3 (2022). Journal version:
+A counterexample of size 20 for the problem of finding a 3-dimensional stable matching with cyclic
+preferences, \emph{Discrete Applied Mathematics} 333 (2023), 1--12 (read in an author's revised
+version).
+
+\bibitem{LL} E.~Yu.~Lerner and R.~E.~Lerner, Minimal instances with no weakly stable matching for
+three-sided problem with cyclic incomplete preferences, arXiv:2101.08223 (2021); \emph{Discrete
+Mathematics, Algorithms and Applications} 15(3) (2023), 2250095.
+
+\bibitem{NH} C.~Ng and D.~S.~Hirschberg, Three-dimensional stable matching problems, \emph{SIAM
+Journal on Discrete Mathematics} 4(2) (1991), 245--252.
+
+\bibitem{PP} K.~Pashkovich and L.~Poirrier, Three-dimensional stable matching with cyclic
+preferences, \emph{Optimization Letters} 14 (2020); arXiv:1807.05638.
+
+\bibitem{DRAT} N.~Wetzler, M.~J.~H.~Heule and W.~A.~Hunt, DRAT-trim: efficient checking and
+trimming using expressive clausal proofs, in \emph{SAT 2014}, Lecture Notes in Computer Science
+8561, Springer, 2014.
+
+\end{thebibliography}
+\end{document}

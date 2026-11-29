@@ -1,0 +1,78 @@
+== python check_structure.py structure_n14.txt --minimal
+structure_n14.txt: 41 lists have a nonempty top; shortened by the last entry, 41 of them admit a completion with a weakly stable matching (each checked from the definition)
+   [time: 57 s]
+== python controls.py
+(1) 55 random instances of size 2 to 5: plain enumeration and the formula give the same number of weakly stable matchings, always at least one (22 s)
+(2) controls/control_sat_n14.txt, size 14: a weakly stable matching exists (checked from the definition) by three solvers, as expected
+(3) controls/lerner_n20_rebuilt.txt, size 20: no weakly stable matching by three solvers, as expected
+   [time: 28 s]
+== python check_chain.py
+size 19 -> 18: delete man 4 (s0), woman 11 (s4), dog 3 (a0)
+size 18 -> 17: delete man 15 (s36), woman 10 (e4), dog 14 (t36)
+size 17 -> 16: delete man 12 (a7), woman 14 (a58), dog 12 (a36)
+size 16 -> 15: delete man 9 (a4), woman 11 (s7), dog 4 (t0)
+size 15 -> 14: delete man 12 (e36), woman 10 (e7), dog 10 (c7)
+   [time: 2 s]
+== python check_instance.py chain/instance_n15.txt formulas/formula_n15.cnf
+chain/instance_n15.txt: size 15, 1350 variables, 16965 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n15.cnf refutations/refutation_n15_glucose4.drat
+formulas/formula_n15.cnf: refutation by glucose4 written to refutations/refutation_n15_glucose4.drat (518 lines)
+   [time: 18 s]
+== python rup_check.py formulas/formula_n15.cnf refutations/refutation_n15_glucose4.drat
+formulas/formula_n15.cnf (16965 clauses), refutations/refutation_n15_glucose4.drat (518 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (11 s)
+   [time: 26 s]
+== python check_instance.py chain/instance_n16.txt formulas/formula_n16.cnf
+chain/instance_n16.txt: size 16, 1536 variables, 20576 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n16.cnf refutations/refutation_n16_glucose4.drat
+formulas/formula_n16.cnf: refutation by glucose4 written to refutations/refutation_n16_glucose4.drat (2678 lines)
+   [time: 16 s]
+== python rup_check.py formulas/formula_n16.cnf refutations/refutation_n16_glucose4.drat
+formulas/formula_n16.cnf (20576 clauses), refutations/refutation_n16_glucose4.drat (1090 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (16 s)
+   [time: 28 s]
+== python check_instance.py chain/instance_n17.txt formulas/formula_n17.cnf
+chain/instance_n17.txt: size 17, 1734 variables, 24667 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n17.cnf refutations/refutation_n17_glucose4.drat
+formulas/formula_n17.cnf: refutation by glucose4 written to refutations/refutation_n17_glucose4.drat (1215 lines)
+   [time: 11 s]
+== python rup_check.py formulas/formula_n17.cnf refutations/refutation_n17_glucose4.drat
+formulas/formula_n17.cnf (24667 clauses), refutations/refutation_n17_glucose4.drat (1151 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (24 s)
+   [time: 37 s]
+== python check_instance.py chain/instance_n18.txt formulas/formula_n18.cnf
+chain/instance_n18.txt: size 18, 1944 variables, 29268 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 3 s]
+== python make_refutation.py formulas/formula_n18.cnf refutations/refutation_n18_glucose4.drat
+formulas/formula_n18.cnf: refutation by glucose4 written to refutations/refutation_n18_glucose4.drat (10909 lines)
+   [time: 21 s]
+== python rup_check.py formulas/formula_n18.cnf refutations/refutation_n18_glucose4.drat
+formulas/formula_n18.cnf (29268 clauses), refutations/refutation_n18_glucose4.drat (1251 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (30 s)
+   [time: 48 s]
+== python check_instance.py chain/instance_n19.txt formulas/formula_n19.cnf
+chain/instance_n19.txt: size 19, 2166 variables, 34409 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 3 s]
+== python make_refutation.py formulas/formula_n19.cnf refutations/refutation_n19_glucose4.drat
+formulas/formula_n19.cnf: refutation by glucose4 written to refutations/refutation_n19_glucose4.drat (2144 lines)
+   [time: 15 s]
+== python rup_check.py formulas/formula_n19.cnf refutations/refutation_n19_glucose4.drat
+formulas/formula_n19.cnf (34409 clauses), refutations/refutation_n19_glucose4.drat (1849 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (41 s)
+   [time: 61 s]
+== python check_deletions.py instance_n14.txt
+instance_n14.txt: 2744 deletions of one agent of each side; 2744 give an instance WITH a weakly stable matching (each matching checked from the definition); 0 give an instance for which the solver finds none  (407 s)
+   [time: 409 s]

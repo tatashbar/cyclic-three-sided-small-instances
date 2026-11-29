@@ -1,0 +1,57 @@
+# Three-sided stable matching with cyclic preferences, complete lists (men rank women, women rank dogs,
+# dogs rank men).  Lists are best first; the agents of each side are numbered from 0.
+# Size 16.  Statement: this instance has no weakly stable matching.  Deleting one agent of each side gives
+# the next smaller instance of the chain (the lists keep their order).
+# Names of the agents in the notation of Lerner (arXiv 2107.10102): core agents 0..8, gadget agents a..t
+# with the index of the core agent(s) the gadget is attached to.
+# men:   0 3 6 e0 a1 b1 t1 c2 d2 a4 b4 t4 b7 e36 c58 d58
+# women: 1 4 7 c0 d0 e1 s1 a2 b2 t2 e7 s7 c36 d36 b58 t58
+# dogs:  2 5 8 b0 t0 c1 d1 e2 s2 c4 d4 c7 b36 f36 e58 s58
+man 0: 0 2 3 4 15 14 13 12 11 10 9 8 7 6 5 1
+man 1: 1 0 12 13 15 14 11 10 9 8 7 6 5 4 3 2
+man 2: 1 12 13 15 14 11 10 9 8 7 6 5 4 3 2 0
+man 3: 3 4 15 14 13 12 11 10 9 8 7 6 5 2 1 0
+man 4: 0 5 15 14 13 12 11 10 9 8 7 6 4 3 2 1
+man 5: 0 5 6 15 14 13 12 11 10 9 8 7 4 3 2 1
+man 6: 5 6 15 14 13 12 11 10 9 8 7 4 3 2 1 0
+man 7: 7 8 15 14 13 12 11 10 9 6 5 4 3 2 1 0
+man 8: 7 8 9 15 14 13 12 11 10 6 5 4 3 2 1 0
+man 9: 1 15 14 13 12 11 10 9 8 7 6 5 4 3 2 0
+man 10: 1 15 14 13 12 11 10 9 8 7 6 5 4 3 2 0
+man 11: 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+man 12: 2 10 11 15 14 13 12 9 8 7 6 5 4 3 1 0
+man 13: 12 13 15 14 11 10 9 8 7 6 5 4 3 2 1 0
+man 14: 14 15 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+man 15: 14 15 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+woman 0: 0 1 5 6 15 14 13 12 11 10 9 8 7 4 3 2
+woman 1: 1 2 0 9 10 15 14 13 12 11 8 7 6 5 4 3
+woman 2: 2 11 15 14 13 12 10 9 8 7 6 5 4 3 1 0
+woman 3: 3 15 14 13 12 11 10 9 8 7 6 5 4 2 1 0
+woman 4: 3 4 15 14 13 12 11 10 9 8 7 6 5 2 1 0
+woman 5: 5 6 15 14 13 12 11 10 9 8 7 4 3 2 1 0
+woman 6: 6 15 14 13 12 11 10 9 8 7 5 4 3 2 1 0
+woman 7: 0 7 15 14 13 12 11 10 9 8 6 5 4 3 2 1
+woman 8: 0 7 8 15 14 13 12 11 10 9 6 5 4 3 2 1
+woman 9: 7 8 15 14 13 12 11 10 9 6 5 4 3 2 1 0
+woman 10: 11 15 14 13 12 10 9 8 7 6 5 4 3 2 1 0
+woman 11: 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+woman 12: 12 13 15 14 11 10 9 8 7 6 5 4 3 2 1 0
+woman 13: 12 15 14 13 11 10 9 8 7 6 5 4 3 2 1 0
+woman 14: 1 2 14 15 13 12 11 10 9 8 7 6 5 4 3 0
+woman 15: 14 15 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+dog 0: 1 7 8 15 14 13 12 11 10 9 6 5 4 3 2 0
+dog 1: 0 1 14 15 13 12 11 10 9 8 7 6 5 4 3 2
+dog 2: 0 2 14 15 13 12 11 10 9 8 7 6 5 4 3 1
+dog 3: 0 3 15 14 13 12 11 10 9 8 7 6 5 4 2 1
+dog 4: 3 15 14 13 12 11 10 9 8 7 6 5 4 2 1 0
+dog 5: 4 5 15 14 13 12 11 10 9 8 7 6 3 2 1 0
+dog 6: 4 5 6 15 14 13 12 11 10 9 8 7 3 2 1 0
+dog 7: 7 8 15 14 13 12 11 10 9 6 5 4 3 2 1 0
+dog 8: 8 15 14 13 12 11 10 9 7 6 5 4 3 2 1 0
+dog 9: 9 10 15 14 13 12 11 8 7 6 5 4 3 2 1 0
+dog 10: 9 10 11 15 14 13 12 8 7 6 5 4 3 2 1 0
+dog 11: 12 15 14 13 11 10 9 8 7 6 5 4 3 2 1 0
+dog 12: 1 2 13 15 14 12 11 10 9 8 7 6 5 4 3 0
+dog 13: 13 15 14 12 11 10 9 8 7 6 5 4 3 2 1 0
+dog 14: 14 15 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+dog 15: 15 14 13 12 11 10 9 8 7 6 5 4 3 2 1 0

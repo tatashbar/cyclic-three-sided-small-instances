@@ -1,0 +1,51 @@
+# Three-sided stable matching with cyclic preferences, complete lists (men rank women, women rank dogs,
+# dogs rank men).  Lists are best first; the agents of each side are numbered from 0.
+# Size 14.  Statement: this instance has no weakly stable matching (every matching into 14 triples has a triple
+# whose three members all strictly prefer each other to their partners).
+# Names of the agents in the notation of Lerner (arXiv 2107.10102): core agents 0..8, gadget agents a..t
+# with the index of the core agent(s) the gadget is attached to.
+# men:   0 3 6 e0 a1 b1 t1 c2 d2 b4 t4 b7 c58 d58
+# women: 1 4 7 c0 d0 e1 s1 a2 b2 t2 c36 d36 b58 t58
+# dogs:  2 5 8 b0 c1 d1 e2 s2 c4 d4 b36 f36 e58 s58
+man 0: 0 2 3 4 13 12 11 10 9 8 7 6 5 1
+man 1: 1 0 10 11 13 12 9 8 7 6 5 4 3 2
+man 2: 1 10 11 13 12 9 8 7 6 5 4 3 2 0
+man 3: 3 4 13 12 11 10 9 8 7 6 5 2 1 0
+man 4: 0 5 13 12 11 10 9 8 7 6 4 3 2 1
+man 5: 0 5 6 13 12 11 10 9 8 7 4 3 2 1
+man 6: 5 6 13 12 11 10 9 8 7 4 3 2 1 0
+man 7: 7 8 13 12 11 10 9 6 5 4 3 2 1 0
+man 8: 7 8 9 13 12 11 10 6 5 4 3 2 1 0
+man 9: 1 13 12 11 10 9 8 7 6 5 4 3 2 0
+man 10: 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+man 11: 2 13 12 11 10 9 8 7 6 5 4 3 1 0
+man 12: 12 13 11 10 9 8 7 6 5 4 3 2 1 0
+man 13: 12 13 11 10 9 8 7 6 5 4 3 2 1 0
+woman 0: 0 1 4 5 13 12 11 10 9 8 7 6 3 2
+woman 1: 1 2 0 8 9 13 12 11 10 7 6 5 4 3
+woman 2: 2 13 12 11 10 9 8 7 6 5 4 3 1 0
+woman 3: 3 13 12 11 10 9 8 7 6 5 4 2 1 0
+woman 4: 3 13 12 11 10 9 8 7 6 5 4 2 1 0
+woman 5: 4 5 13 12 11 10 9 8 7 6 3 2 1 0
+woman 6: 5 13 12 11 10 9 8 7 6 4 3 2 1 0
+woman 7: 0 6 13 12 11 10 9 8 7 5 4 3 2 1
+woman 8: 0 6 7 13 12 11 10 9 8 5 4 3 2 1
+woman 9: 6 7 13 12 11 10 9 8 5 4 3 2 1 0
+woman 10: 10 11 13 12 9 8 7 6 5 4 3 2 1 0
+woman 11: 10 13 12 11 9 8 7 6 5 4 3 2 1 0
+woman 12: 1 2 12 13 11 10 9 8 7 6 5 4 3 0
+woman 13: 12 13 11 10 9 8 7 6 5 4 3 2 1 0
+dog 0: 1 7 8 13 12 11 10 9 6 5 4 3 2 0
+dog 1: 0 1 12 13 11 10 9 8 7 6 5 4 3 2
+dog 2: 0 2 12 13 11 10 9 8 7 6 5 4 3 1
+dog 3: 0 3 13 12 11 10 9 8 7 6 5 4 2 1
+dog 4: 4 5 13 12 11 10 9 8 7 6 3 2 1 0
+dog 5: 4 5 6 13 12 11 10 9 8 7 3 2 1 0
+dog 6: 7 8 13 12 11 10 9 6 5 4 3 2 1 0
+dog 7: 8 13 12 11 10 9 7 6 5 4 3 2 1 0
+dog 8: 9 13 12 11 10 8 7 6 5 4 3 2 1 0
+dog 9: 9 10 13 12 11 8 7 6 5 4 3 2 1 0
+dog 10: 1 2 13 12 11 10 9 8 7 6 5 4 3 0
+dog 11: 13 12 11 10 9 8 7 6 5 4 3 2 1 0
+dog 12: 12 13 11 10 9 8 7 6 5 4 3 2 1 0
+dog 13: 13 12 11 10 9 8 7 6 5 4 3 2 1 0

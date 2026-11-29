@@ -1,0 +1,30 @@
+== python check_instance.py instance_n14.txt formulas/formula_n14.cnf
+instance_n14.txt: size 14, 1176 variables, 13804 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)
+   [time: 2 s]
+== python make_refutation.py formulas/formula_n14.cnf refutations/refutation_n14_glucose4.drat glucose4
+formulas/formula_n14.cnf: refutation by glucose4 written to refutations/refutation_n14_glucose4.drat (1878 lines)
+   [time: 12 s]
+== python rup_check.py formulas/formula_n14.cnf refutations/refutation_n14_glucose4.drat
+formulas/formula_n14.cnf (13804 clauses), refutations/refutation_n14_glucose4.drat (578 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (28 s)
+   [time: 46 s]
+== python make_refutation.py formulas/formula_n14.cnf refutations/refutation_n14_lingeling.drat lingeling
+formulas/formula_n14.cnf: refutation by lingeling written to refutations/refutation_n14_lingeling.drat (893 lines)
+   [time: 16 s]
+== python rup_check.py formulas/formula_n14.cnf refutations/refutation_n14_lingeling.drat
+formulas/formula_n14.cnf (13804 clauses), refutations/refutation_n14_lingeling.drat (889 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (22 s)
+   [time: 39 s]
+== python check_structure.py structure_n14.txt formulas/formula_structure_n14.cnf
+structure_n14.txt: size 14, 171 prescribed entries of 588; formula with 12642 variables, 61480 clauses
+  cadical153: NO completion has a weakly stable matching (formula unsatisfiable)
+  glucose4: NO completion has a weakly stable matching (formula unsatisfiable)
+  minisat22: NO completion has a weakly stable matching (formula unsatisfiable)
+   [time: 4 s]
+== python make_refutation.py formulas/formula_structure_n14.cnf refutations/refutation_structure_n14_glucose4.drat
+formulas/formula_structure_n14.cnf: refutation by glucose4 written to refutations/refutation_structure_n14_glucose4.drat (21109 lines)
+   [time: 17 s]
+== python rup_check.py formulas/formula_structure_n14.cnf refutations/refutation_structure_n14_glucose4.drat
+formulas/formula_structure_n14.cnf (61480 clauses), refutations/refutation_structure_n14_glucose4.drat (769 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (34 s)
+   [time: 51 s]

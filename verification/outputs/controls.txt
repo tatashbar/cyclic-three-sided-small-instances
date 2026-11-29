@@ -1,0 +1,4 @@
+(1) 55 random instances of size 2 to 5: plain enumeration and the formula give the same number of weakly stable matchings, always at least one (27 s)
+(2) controls/control_sat_n14.txt, size 14: a weakly stable matching exists (checked from the definition) by three solvers, as expected
+(3) controls/lerner_n20_rebuilt.txt, size 20: no weakly stable matching by three solvers, as expected
+(4) refutation checker: accepts the refutation of the size-14 formula; rejects its second half alone, the bare empty clause, and the same refutation used against the formula of the satisfiable control

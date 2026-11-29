@@ -1,0 +1,2 @@
+== python check_deletions.py chain/instance_n15.txt
+chain/instance_n15.txt: 3375 deletions of one agent of each side; 3367 give an instance WITH a weakly stable matching (each matching checked from the definition); 8 give an instance for which the solver finds none [(12, 10, 10), (12, 10, 12), (12, 10, 13), (12, 10, 14), (12, 14, 10), (12, 14, 12), (12, 14, 13), (12, 14, 14)] (478 s)

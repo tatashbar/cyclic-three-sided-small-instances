@@ -1,0 +1,14 @@
+== python check_reduced.py structure_n14.txt formulas/formula_reduced_n14.cnf
+structure_n14.txt: size 14; 213 values, 1897 clauses, 125 triples in condition (III)
+  cadical153: the system has NO solution
+  glucose4: the system has NO solution
+  minisat22: the system has NO solution
+== python make_refutation.py formulas/formula_reduced_n14.cnf refutations/refutation_reduced_n14_glucose4.drat
+formulas/formula_reduced_n14.cnf: refutation by glucose4 written to refutations/refutation_reduced_n14_glucose4.drat (584 lines)
+== python rup_check.py formulas/formula_reduced_n14.cnf refutations/refutation_reduced_n14_glucose4.drat
+formulas/formula_reduced_n14.cnf (1897 clauses), refutations/refutation_reduced_n14_glucose4.drat (383 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (9 s)
+== python check_reduced.py controls/lerner_n20_structure.txt
+controls/lerner_n20_structure.txt: size 20; 207 values, 959 clauses, 94 triples in condition (III)
+  cadical153: the system has NO solution
+  glucose4: the system has NO solution
+  minisat22: the system has NO solution

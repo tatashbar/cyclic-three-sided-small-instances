@@ -1,0 +1,66 @@
+# CONTROL, size 20: the structure of E. Yu. Lerner (arXiv 2107.10102v3, Theorem 2), rebuilt by us from the figures
+# of that paper: only the prescribed top of each list; the ranks below are arbitrary.  Lerner's theorem: no
+# completion has a weakly stable matching.  The instance controls/lerner_n20_rebuilt.txt is one completion.
+# men:   0 3 6 e0 s0 a1 b1 t1 c2 d2 a4 b4 t4 a7 b7 t7 e36 s36 c58 d58
+# women: 1 4 7 c0 d0 e1 s1 a2 b2 t2 e4 s4 e7 s7 c36 d36 a58 b58 t58 f58
+# dogs:  2 5 8 a0 b0 t0 c1 d1 e2 s2 c4 d4 c7 d7 a36 b36 t36 f36 e58 s58
+man 0: 0 2 3 4
+man 1: 1 0 14 15
+man 2: 1 14 15
+man 3: 3 4
+man 4: 4
+man 5: 0 5
+man 6: 0 5 6
+man 7: 5 6
+man 8: 7 8
+man 9: 7 8 9
+man 10: 1 10
+man 11: 1 10 11
+man 12: 10 11
+man 13: 2 12
+man 14: 2 12 13
+man 15: 12 13
+man 16: 14 15
+man 17: 15
+man 18: 16 17 19
+man 19: 16 17 18
+woman 0: 0 1 6 7
+woman 1: 1 2 0 10 11
+woman 2: 2 12 13
+woman 3: 3 4
+woman 4: 3 4 5
+woman 5: 6 7
+woman 6: 7
+woman 7: 0 8
+woman 8: 0 8 9
+woman 9: 8 9
+woman 10: 10 11
+woman 11: 11
+woman 12: 12 13
+woman 13: 13
+woman 14: 14 15 17
+woman 15: 14 15 16
+woman 16: 1 2 18
+woman 17: 1 2 18 19
+woman 18: 18 19
+woman 19: 18
+dog 0: 1 8 9
+dog 1: 0 1 18 19
+dog 2: 0 2 18 19
+dog 3: 0 3
+dog 4: 0 3 4
+dog 5: 3 4
+dog 6: 5 6
+dog 7: 5 6 7
+dog 8: 8 9
+dog 9: 9
+dog 10: 10 11
+dog 11: 10 11 12
+dog 12: 13 14
+dog 13: 13 14 15
+dog 14: 1 2 16
+dog 15: 1 2 16 17
+dog 16: 16 17
+dog 17: 16
+dog 18: 18 19
+dog 19: 19

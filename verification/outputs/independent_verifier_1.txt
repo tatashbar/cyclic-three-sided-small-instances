@@ -1,0 +1,9 @@
+selftest: number of weakly stable matchings, encoding = brute force on 76 random instances (n = 2, 3, 4)
+instance_n14.txt n = 14 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 108
+instance_n15.txt n = 15 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 114
+instance_n16.txt n = 16 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 169
+instance_n17.txt n = 17 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 189
+instance_n18.txt n = 18 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 253
+instance_n19.txt n = 19 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 308
+control_sat_n14.txt n = 14 | Cadical153: SAT, blocking triples of returned matching = 0 ; Glucose4: SAT, blocking triples of returned matching = 0 ; Minisat22: SAT, blocking triples of returned matching = 0 | least blocking count over 2000 random matchings: 91
+lerner_n20_rebuilt.txt n = 20 | Cadical153: UNSAT ; Glucose4: UNSAT ; Minisat22: UNSAT | least blocking count over 2000 random matchings: 330

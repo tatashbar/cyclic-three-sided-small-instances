@@ -1,0 +1,34 @@
+== python independent/independent_verifier_2.py selftest
+selftest 1: formula A, 808 cases of sizes 2 to 4 (half with forbidden pairs): the set of models equals the set of stable matchings found by plain enumeration in every case; 147 cases with none; 10122 matchings in all
+selftest 2: formula S, 100 systems of tops of size 3 (half with forbidden pairs): the set of models equals the set of matchings stable for at least one completion (plain enumeration of all completions) in every case; 18 cases with none; 1636 matchings in all
+selftest 3: refutation checker: 8 real refutations accepted; 16 corrupted inputs rejected (truncated proofs, and proofs used against a satisfiable formula)
+   [exit 0, 92 s]
+== python independent/independent_verifier_2.py instance instance_n14.txt --z3 --least
+instance_n14.txt: valid complete instance of size 14; formula A with 588 variables, 13216 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 760 lemmas: ACCEPTED by the checker; z3: unsatisfiable; least number of blocking triples over all matchings: 1 (the matching found has 1 by the direct test: women of the men [3, 1, 2, 4, 5, 0, 9, 7, 8, 10, 6, 13, 12, 11], dogs of the women [4, 10, 2, 1, 3, 5, 9, 0, 6, 7, 8, 11, 12, 13])
+   [exit 0, 47 s]
+== python independent/independent_verifier_2.py instance chain/instance_n15.txt chain/instance_n16.txt chain/instance_n17.txt chain/instance_n18.txt chain/instance_n19.txt controls/control_sat_n14.txt controls/lerner_n20_rebuilt.txt
+chain/instance_n15.txt: valid complete instance of size 15; formula A with 675 variables, 16290 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 728 lemmas: ACCEPTED by the checker
+chain/instance_n16.txt: valid complete instance of size 16; formula A with 768 variables, 19808 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 872 lemmas: ACCEPTED by the checker
+chain/instance_n17.txt: valid complete instance of size 17; formula A with 867 variables, 23800 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 1166 lemmas: ACCEPTED by the checker
+chain/instance_n18.txt: valid complete instance of size 18; formula A with 972 variables, 28296 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 1045 lemmas: ACCEPTED by the checker
+chain/instance_n19.txt: valid complete instance of size 19; formula A with 1083 variables, 33326 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 1192 lemmas: ACCEPTED by the checker
+controls/control_sat_n14.txt: valid complete instance of size 14; formula A with 588 variables, 13216 clauses; cadical153: STABLE MATCHING, blocking triples by the direct test: 0; glucose4: STABLE MATCHING, blocking triples by the direct test: 0; minisat22: STABLE MATCHING, blocking triples by the direct test: 0
+controls/lerner_n20_rebuilt.txt: valid complete instance of size 20; formula A with 1200 variables, 38920 clauses; cadical153: unsatisfiable; glucose4: unsatisfiable; minisat22: unsatisfiable; refutation of 194 lemmas: ACCEPTED by the checker
+   [exit 0, 49 s]
+== python independent/independent_verifier_2.py structure structure_n14.txt --z3 --minimal
+structure_n14.txt: size 14, 171 prescribed entries of 588; formula S with 588 variables, 10597 clauses, of which 125 for triples; cadical153: unsatisfiable (no completion has a stable matching); glucose4: unsatisfiable (no completion has a stable matching); minisat22: unsatisfiable (no completion has a stable matching); refutation of 848 lemmas: ACCEPTED by the checker; z3: unsatisfiable
+  one top shortened by its last entry: 41 non-empty tops; in 41 of them a completion with a stable matching exists (each completion and matching re-tested by the direct test)
+   [exit 0, 45 s]
+== python independent/independent_verifier_2.py chain chain/instance_n19.txt chain/instance_n18.txt chain/instance_n17.txt chain/instance_n16.txt chain/instance_n15.txt instance_n14.txt
+chain/instance_n19.txt (size 19) -> chain/instance_n18.txt (size 18): deleting (man, woman, dog) = (4, 11, 3) or (4, 11, 4) gives exactly the smaller instance
+chain/instance_n18.txt (size 18) -> chain/instance_n17.txt (size 17): deleting (man, woman, dog) = (15, 10, 14) gives exactly the smaller instance
+chain/instance_n17.txt (size 17) -> chain/instance_n16.txt (size 16): deleting (man, woman, dog) = (12, 14, 12) or (12, 14, 13) or (12, 15, 12) or (12, 15, 13) gives exactly the smaller instance
+chain/instance_n16.txt (size 16) -> chain/instance_n15.txt (size 15): deleting (man, woman, dog) = (9, 11, 4) or (10, 11, 4) gives exactly the smaller instance
+chain/instance_n15.txt (size 15) -> instance_n14.txt (size 14): deleting (man, woman, dog) = (12, 10, 10) gives exactly the smaller instance
+   [exit 0, 20 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_n14.cnf refutations/refutation_n14_glucose4.drat
+formulas/formula_n14.cnf (1176 variables, 13804 clauses), refutations/refutation_n14_glucose4.drat (578 lemmas): ACCEPTED by the checker
+   [exit 0, 22 s]
+== python independent/independent_verifier_2.py refutation formulas/formula_reduced_n14.cnf refutations/refutation_reduced_n14_glucose4.drat
+formulas/formula_reduced_n14.cnf (213 variables, 1897 clauses), refutations/refutation_reduced_n14_glucose4.drat (383 lemmas): ACCEPTED by the checker
+   [exit 0, 23 s]
