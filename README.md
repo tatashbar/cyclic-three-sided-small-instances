@@ -1,8 +1,10 @@
 # An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences
 
-Tohid Atashbar. Version 1.0, November 2026. Preliminary draft; not yet peer reviewed.
+Tohid Atashbar. Version 1.1, November 2026. Preliminary draft; not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
+
+Version 1.1 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
 ## Contents
 
@@ -59,7 +61,7 @@ The two separately written programs are in `verification/independent/`: the firs
 
 ## How this work was carried out
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic), under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the formal (Lean) proofs and the programs, to run the computations and to draft the text. For ideation and for checks the author uses Anthropic's Claude models and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
+This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio ("The Studio"), https://github.com/tatashbar/Economic-Modeling-Studio, under the author's direction and step-by-step guidance. The author chose the problem, directed the work at each stage, decided which results to pursue, set the standards of verification, and required independent re-derivations, exact computations and adversarial readings before a claim was kept. Under that direction the AI system was used to derive and check proofs, to write the formal (Lean) proofs and the programs, to run the computations and to draft the text. The author is responsible for the content and for any errors. The results have not yet been peer reviewed.
 
 The views expressed are those of the author and do not necessarily represent the views of the IMF, its Executive Board, or IMF management.
 
@@ -69,4 +71,4 @@ The paper, the instances, formulas, refutations and the other data and text are 
 
 ## How to cite
 
-Tohid Atashbar, "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences", version 1.0, November 2026.
+Tohid Atashbar, "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences", version 1.1, November 2026.
