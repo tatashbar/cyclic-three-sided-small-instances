@@ -2,7 +2,7 @@
 
 Tohid Atashbar. Version 1.1, November 2026. Preliminary draft; not yet peer reviewed.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.24671959 . Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
 
 Version 1.1 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
