@@ -2,7 +2,7 @@
 
 Tohid Atashbar. Version 1.2, December 2026. Preliminary draft; not yet peer reviewed.
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.24671959 . Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 1.2: https://doi.org/10.5281/zenodo.24728072 . Version 1.1: https://doi.org/10.5281/zenodo.24671959 . Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
 
 Version 1.2 (1 December 2026) adds, in the list of what is not established, an unpublished result of E. Lerner on sizes 6 and 7, which he communicated to the author, and an acknowledgement. No statement, proof, number, certificate or program has changed.
 
