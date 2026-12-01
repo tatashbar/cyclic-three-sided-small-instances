@@ -25,7 +25,7 @@ for three-sided matching with cyclic preferences}
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
-\date{Version v1.1, 30 November 2026}
+\date{Version v1.2, 1 December 2026}
 \hypersetup{pdfauthor={Tohid Atashbar},
   pdftitle={An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences}}
 
@@ -624,6 +624,14 @@ the computations of Section~\ref{sec:ver}. The two further instances of size $13
 statement about deletions from $I_{14}$ and $I_{13}$ only. The search of Step~5 was stopped at a
 limit in $1218$ of its $1241$ attempts towards size $12$ and excluded $23$ particular cases; it
 gives no reason to think that size $12$ is possible, and none to think that it is not.
+E.~Lerner informed us (personal communication, December 2026) of an unpublished result from a
+draft of his paper: for sizes $6$ and $7$ every instance that contains two disjoint gadgets
+of size $3$, each of which is an unsolvable instance with incomplete preference lists (two disjoint
+cores, in the terms of Section~2, each with its lists at the top), has a weakly stable matching.
+This rules out
+one natural way of combining the known small unsolvable instances at these sizes; it does not
+decide whether an instance of size $6$ or $7$ without a weakly stable matching exists. The proof
+is his and is not reproduced or checked here.
 \item \emph{The smallest system of tops.} The $141$ and the $171$ entries are locally minimal for
 the order used.
 \item \emph{Novelty beyond a bounded search.} We found no instance of size below $20$ in:
@@ -657,6 +665,15 @@ formal (Lean) proofs and the programs, to run the computations and to draft the 
 computation were reproduced by separately written programs; these reproductions relied on the same AI system and
 may therefore share blind spots. The author is responsible for the content and for any errors.
 The results have not yet been peer reviewed.
+
+\paragraph{Acknowledgement.} The author thanks Eduard Lerner for reading the note, for
+confirming that Sections~1 and~2 describe his construction accurately, and for communicating the
+unpublished result quoted in the list of what is not established.
+
+\paragraph{Changes in version 1.2 (1 December 2026).} The item on sizes $6$ to $12$ in the list
+of what is not established reports an unpublished result of E.~Lerner, and the acknowledgement is
+new. No statement, proof, number, certificate or program has changed. Version~1.1 (30 November
+2026) had changed only the wording of the section ``How this work was carried out''.
 
 % Bibliographic data of Lerner24, of the journal version of Lerner20 and of the journal version of LL are from
 % Crossref; those of BGJK, ESS, PP, Knuth, NH, BM as given in the reference list of CEGQ; the pages of LP as given

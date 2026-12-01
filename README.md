@@ -1,8 +1,10 @@
 # An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences
 
-Tohid Atashbar. Version 1.1, November 2026. Preliminary draft; not yet peer reviewed.
+Tohid Atashbar. Version 1.2, December 2026. Preliminary draft; not yet peer reviewed.
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 1.1: https://doi.org/10.5281/zenodo.24671959 . Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
+
+Version 1.2 (1 December 2026) adds, in the list of what is not established, an unpublished result of E. Lerner on sizes 6 and 7, which he communicated to the author, and an acknowledgement. No statement, proof, number, certificate or program has changed.
 
 Version 1.1 (30 November 2026) changes only the wording of the section "How this work was carried out": The Studio is now named in its first sentence. No statement, proof, number, certificate or program has changed.
 
@@ -10,7 +12,7 @@ Version 1.1 (30 November 2026) changes only the wording of the section "How this
 
 | Path | Content |
 |---|---|
-| `paper/cyc3_paper.pdf` | The paper (14 pages). |
+| `paper/cyc3_paper.pdf` | The paper (15 pages). |
 | `paper/cyc3_paper.tex`, `paper/instance_table_n13.tex`, `paper/instance_table.tex`, `paper/verification_rows.tex` | LaTeX source. The three tables are generated from the files in `verification/` by `paper/make_tables.py` and `paper/make_rows.py`. Build with `pdflatex cyc3_paper.tex`, run twice (with MiKTeX add `--disable-installer`). |
 | `verification/` | The two instances of the paper, the chain of larger instances, the second instance of size 14 from which the instance of size 13 comes, two further instances of size 13, the formulas, the refutations, the checkers, the controls, saved outputs, and a README with one command per statement. |
 | `lean_n13/` | A Lean 4 development (core Lean, no library) that proves statements 1 and 2 below (size 13); its README says what is proved, what must be trusted and how to build it (`lake build` in that folder, about 3 minutes; the kernel check needs about 3 GB of memory). The build directory is not included. |
@@ -71,4 +73,4 @@ The paper, the instances, formulas, refutations and the other data and text are 
 
 ## How to cite
 
-Tohid Atashbar, "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences", version 1.1, November 2026.
+Tohid Atashbar, "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences", version 1.2, December 2026.
