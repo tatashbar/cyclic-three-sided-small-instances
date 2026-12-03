@@ -1,0 +1,1 @@
+size 5: open classes isomorphic to their own rotation: 8 of 2029; so classes without rotation: 6071 (notes: 6,071)

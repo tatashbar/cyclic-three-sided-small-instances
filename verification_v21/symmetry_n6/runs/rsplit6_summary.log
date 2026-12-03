@@ -1,0 +1,26 @@
+class 0 [1,0,0,0,0,0] UNSAT class=R n=6 rounds=1026 matchings=3060 time=368.2s vars=26526 clauses=83118
+class 1 [1,0,0,0,0,1] UNSAT class=R n=6 rounds=1639 matchings=4903 time=1656.8s vars=26900 clauses=86083
+class 2 [1,0,0,0,0,2] UNSAT class=R n=6 rounds=1085 matchings=3251 time=461.9s vars=26574 clauses=83453
+class 3 [1,0,0,0,1,1] UNSAT class=R n=6 rounds=1693 matchings=5069 time=1721.8s vars=26898 clauses=86243
+class 4 [1,0,0,0,1,2] UNSAT class=R n=6 rounds=1604 matchings=4804 time=926.2s vars=26817 clauses=85735
+class 5 [1,0,0,0,1,4] UNSAT class=R n=6 rounds=1489 matchings=4459 time=836.7s vars=26796 clauses=85327
+class 6 [1,0,0,0,2,2] UNSAT class=R n=6 rounds=1258 matchings=3766 time=773.8s vars=26605 clauses=84061
+class 7 [1,0,0,0,2,3] UNSAT class=R n=6 rounds=942 matchings=2820 time=278.7s vars=26440 clauses=82620
+class 8 [1,0,0,0,2,4] UNSAT class=R n=6 rounds=726 matchings=2172 time=116.0s vars=25682 clauses=79698
+class 9 [1,0,0,0,5,4] UNSAT class=R n=6 rounds=461 matchings=1379 time=30.3s vars=24438 clauses=75173
+class 10 [1,0,0,1,2,2] UNSAT class=R n=6 rounds=1452 matchings=4352 time=689.9s vars=26796 clauses=85220
+class 11 [1,0,0,1,2,3] UNSAT class=R n=6 rounds=1246 matchings=3724 time=410.3s vars=26654 clauses=84166
+class 12 [1,0,0,1,2,4] UNSAT class=R n=6 rounds=972 matchings=2904 time=179.6s vars=26396 clauses=82572
+class 13 [1,0,0,1,5,4] UNSAT class=R n=6 rounds=507 matchings=1511 time=34.8s vars=24948 clauses=76835
+class 14 [1,0,0,2,2,2] UNSAT class=R n=6 rounds=1312 matchings=3930 time=800.3s vars=26678 clauses=84444
+class 15 [1,0,0,2,2,3] UNSAT class=R n=6 rounds=937 matchings=2807 time=254.5s vars=26240 clauses=82007
+class 16 [1,0,0,2,3,3] UNSAT class=R n=6 rounds=597 matchings=1791 time=65.1s vars=24996 clauses=77259
+class 17 [1,0,0,2,3,4] UNSAT class=R n=6 rounds=334 matchings=1002 time=8.7s vars=22058 clauses=67656
+class 18 [1,0,0,2,5,4] UNSAT class=R n=6 rounds=279 matchings=835 time=6.9s vars=21468 clauses=65719
+class 19 [1,0,0,4,3,3] UNSAT class=R n=6 rounds=490 matchings=1464 time=23.0s vars=24447 clauses=75285
+class 20 [1,2,3,0,0,0] UNSAT class=R n=6 rounds=576 matchings=1724 time=37.9s vars=24656 clauses=76172
+class 21 [1,2,3,0,0,1] UNSAT class=R n=6 rounds=597 matchings=1789 time=40.5s vars=25120 clauses=77629
+class 22 [1,2,3,0,0,2] UNSAT class=R n=6 rounds=522 matchings=1562 time=35.9s vars=24618 clauses=75896
+class 23 [1,2,3,0,0,4] UNSAT class=R n=6 rounds=307 matchings=921 time=8.3s vars=21546 clauses=66039
+class 24 [1,2,3,4,0,0] c found falsified original clause
+class 24 [1,2,3,4,0,0] UNSAT class=R n=6 rounds=42 matchings=124 time=0.7s vars=8773 clauses=26923

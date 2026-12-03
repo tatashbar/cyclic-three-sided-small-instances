@@ -1,0 +1,13 @@
+class R, tops [1, 2, 3, 4, 0, 0], 124 recorded matchings
+Test 1 (class part of the formula, 4326 clauses):
+   class instances in normal form: satisfiable in 300 of 300 (must be 300)
+   symmetric, not in the class: satisfiable in 0 of 0 (must be 0)
+   random instances: satisfiable in 0 of 300 (must be 0)
+   class instances with one adjacent swap, no longer in the class: satisfiable in 0 of 300 (must be 0)
+Test 2 (matching part):
+   first    1 matchings: formula and definition agree on 200 of 200 class instances (153 of them block all 1)
+   first    3 matchings: formula and definition agree on 200 of 200 class instances (152 of them block all 3)
+   first   10 matchings: formula and definition agree on 200 of 200 class instances (98 of them block all 10)
+   first   30 matchings: formula and definition agree on 200 of 200 class instances (57 of them block all 30)
+   first  100 matchings: formula and definition agree on 200 of 200 class instances (1 of them block all 100)
+   first  124 matchings: formula and definition agree on 200 of 200 class instances (0 of them block all 124)

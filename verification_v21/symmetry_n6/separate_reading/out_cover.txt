@@ -1,0 +1,3 @@
+functions that are not permutations and have no i with t(t(t(i))) = i: 10440; conjugacy classes: 25
+listed: 25; all among them: True; in pairwise different classes: True; every class has a listed one: True
+cycle lengths of the functional graphs of the listed t: {(2,): 16, (2, 2): 4, (4,): 4, (5,): 1}

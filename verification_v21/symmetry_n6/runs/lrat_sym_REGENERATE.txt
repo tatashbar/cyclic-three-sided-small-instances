@@ -1,0 +1,15 @@
+How to regenerate the 27 Lean-checked formulas and proofs (symmetric classes at size 6), 3 Dec 2026.
+No proof or formula file is kept: run_lrat_sym.sh wrote each CNF and LRAT proof into a temporary folder and
+deleted both right after Lean's checker ACCEPTED (acceptance log: runs/lrat_sym.log). Total proof size was
+about 2.4 GB (largest 376 MB, R3); the CNFs were a few MB each.
+The formula is a deterministic function of the recorded matchings (kept in runs/):
+  C3:  python check_sym_sat.py C3 runs/n6_C3.matchings.json cnf=OUT.cnf
+  C2:  python check_sym_sat.py C2 runs/n6_C2.matchings.json cnf=OUT.cnf
+  Ri (i = 0..24, t = entry i of runs/r_tops6.json, e.g. R0 t=[1,0,0,0,0,0]):
+       python check_sym_sat.py R runs/rsplit6_i.matchings.json tops=t cnf=OUT.cnf
+Proof and check (Lean 4 v4.33.1; T = its bin folder, which holds lean and CaDiCaL 2.1.2):
+  $T/cadical -q --lrat=true --binary=false OUT.cnf OUT.lrat      (exit 20 = UNSAT)
+  $T/lean --run CheckLRAT.lean OUT.cnf OUT.lrat           (prints ACCEPTED)
+or all at once: LEAN_BIN=T bash run_lrat_sym.sh C3 C2 R0 R1 ... R24  (temporary folder S, default lrat_tmp,
+on a disk with at least 0.5 GB free; it keeps one proof at a time; log lrat_sym_rerun.log). Times on 3 Dec: 1 s to 7.5 min per proof, 8 s to
+106 s per Lean check.

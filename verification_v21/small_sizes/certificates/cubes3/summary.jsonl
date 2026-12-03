@@ -1,0 +1,2 @@
+{"i": 0, "T": [[0, 0, 1], [0, 1, 0], [2, 0, 0]], "status": "UNSAT", "matchings": 8, "nodes": 1, "time": 1.2, "engine_time": 0.004995822906494141}
+{"i": 1, "T": [[0, 0, 1], [0, 1, 1], [2, 0, 2]], "status": "UNSAT", "matchings": 8, "nodes": 1, "time": 1.4, "engine_time": 0.013554573059082031}

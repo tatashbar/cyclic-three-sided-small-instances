@@ -1,0 +1,2 @@
+class C3 tops None: 59 matchings, 5736 variables, 17733 clauses, maplechrono -> UNSAT (0.1 s)
+class R tops [1, 2, 3, 4, 0, 0]: 124 matchings, 8773 variables, 26923 clauses, maplechrono -> UNSAT (0.1 s)

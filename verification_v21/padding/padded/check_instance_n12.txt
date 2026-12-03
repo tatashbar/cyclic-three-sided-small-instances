@@ -1,0 +1,4 @@
+padded/pad_n12.txt: size 12, 864 variables, 8712 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)

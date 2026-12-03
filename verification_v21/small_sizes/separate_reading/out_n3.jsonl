@@ -1,0 +1,2 @@
+{"file": "c0.cert.json", "n": 3, "T": [[0, 0, 1], [0, 1, 0], [2, 0, 0]], "matchings": 8, "vars": 116, "clauses": 220, "result": "UNSAT", "seconds": 0.0, "instance": null}
+{"file": "c1.cert.json", "n": 3, "T": [[0, 0, 1], [0, 1, 1], [2, 0, 2]], "matchings": 8, "vars": 116, "clauses": 220, "result": "UNSAT", "seconds": 0.0, "instance": null}

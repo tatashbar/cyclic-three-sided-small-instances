@@ -1,0 +1,50 @@
+core 0 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 208 s
+core 0 engine formula: cadical exit 20 (127 s, LRAT 127258729 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (34 s)
+core 1 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 844 s
+core 1 engine formula: cadical exit 20 (171 s, LRAT 205354294 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (36 s)
+core 2 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 1156 s
+core 3 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 423 s
+core 2 engine formula: cadical exit 20 (557 s, LRAT 474445926 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (87 s)
+core 3 engine formula: cadical exit 20 (297 s, LRAT 275337803 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (51 s)
+core 4 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 355 s
+core 5 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 237 s
+core 5 engine formula: cadical exit 20 (95 s, LRAT 113970116 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (24 s)
+core 4 engine formula: cadical exit 20 (190 s, LRAT 209358760 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (42 s)
+core 6 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 228 s
+core 6 engine formula: cadical exit 20 (111 s, LRAT 133137861 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (31 s)
+core 7 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 297 s
+core 7 engine formula: cadical exit 20 (130 s, LRAT 168258095 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (36 s)
+core 8 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 189 s
+core 9 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 115 s
+core 8 engine formula: cadical exit 20 (110 s, LRAT 143986470 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (31 s)
+core 9 engine formula: cadical exit 20 (86 s, LRAT 107205709 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (23 s)
+core 10 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 248 s
+core 11 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 301 s
+core 10 engine formula: cadical exit 20 (125 s, LRAT 161519499 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (33 s)
+core 11 engine formula: cadical exit 20 (183 s, LRAT 237489874 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (47 s)
+core 12 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 232 s
+core 12 engine formula: cadical exit 20 (131 s, LRAT 153026342 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (32 s)
+core 13 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 339 s
+core 14 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 229 s
+core 14 engine formula: cadical exit 20 (93 s, LRAT 110886348 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (24 s)
+core 13 engine formula: cadical exit 20 (210 s, LRAT 233209877 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (44 s)
+core 15 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 270 s
+core 15 engine formula: cadical exit 20 (152 s, LRAT 165799545 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (37 s)
+core 17 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 339 s
+core 16 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 862 s
+core 17 engine formula: cadical exit 20 (104 s, LRAT 134282862 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (27 s)
+core 18 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 186 s
+core 16 engine formula: cadical exit 20 (206 s, LRAT 220231986 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (40 s)
+core 19 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 64 s
+core 18 engine formula: cadical exit 20 (139 s, LRAT 200274337 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (38 s)
+core 19 engine formula: cadical exit 20 (62 s, LRAT 86397674 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (20 s)
+core 20 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 188 s
+core 21 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 187 s
+core 20 engine formula: cadical exit 20 (108 s, LRAT 137642419 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (26 s)
+core 21 engine formula: cadical exit 20 (120 s, LRAT 156161519 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (29 s)
+core 23 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 138 s
+core 22 independent encoding: cadical-2.1.2 exit 20 (20 = UNSAT) 260 s
+core 23 engine formula: cadical exit 20 (96 s, LRAT 144311634 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (28 s)
+DONE
+core 22 engine formula: cadical exit 20 (169 s, LRAT 161049352 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (37 s)
+DONE

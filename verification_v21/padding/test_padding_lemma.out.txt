@@ -1,0 +1,2 @@
+instance_n7.txt : lemma case, solvable in 0 of 30 (expected 0); control, solvable in 30 of 30
+instance_n7_core5.txt : lemma case, solvable in 0 of 30 (expected 0); control, solvable in 30 of 30

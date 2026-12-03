@@ -1,0 +1,2 @@
+size 4, 74 classes: 35515264 instances tested from the definition (random and exhaustive boxes); instances in which no listed matching is weakly stable: 0
+control (first 3 listed matchings only): such instances found in 65 of 74 classes (79 s)

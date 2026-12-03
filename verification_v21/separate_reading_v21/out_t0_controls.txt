@@ -1,0 +1,4 @@
+random instances of sizes 2, 3, 4: all methods agree on 92 instances (numbers of weakly stable matchings equal a count made from the definition)
+random instances of sizes 5, 6, 7: search and formula agree on 60 (enumeration too for sizes 5, 6)
+published I_7: enumeration (25401600, 0, 4334) ; search (0, 1658607) ; formula cadical195 UNSAT
+the 126 exchanges of adjacent entries of I_7: unsolvable 35 , solvable 91 (search and formula agree on all)

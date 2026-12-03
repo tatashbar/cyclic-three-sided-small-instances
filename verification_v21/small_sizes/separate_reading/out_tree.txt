@@ -1,0 +1,3 @@
+../t1runs/cubes3: 2 certificates, all structurally sound; 16 matchings, 0 split nodes, 2 leaves, at most 0 extra entries fixed in a leaf; certificates with symmetry breaking inside the class: 0
+../t1runs/cubes4c: 74 certificates, all structurally sound; 2024 matchings, 0 split nodes, 74 leaves, at most 0 extra entries fixed in a leaf; certificates with symmetry breaking inside the class: 0
+../t1runs/cubes5: 2029 certificates, all structurally sound; 841272 matchings, 1073 split nodes, 5248 leaves, at most 3 extra entries fixed in a leaf; certificates with symmetry breaking inside the class: 0

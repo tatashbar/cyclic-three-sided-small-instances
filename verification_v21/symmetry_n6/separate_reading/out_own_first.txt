@@ -1,0 +1,2 @@
+R24: class R tops [1, 2, 3, 4, 0, 0]: 124 matchings, 8773 variables, 26923 clauses, maplechrono -> UNSAT (0.1 s)
+R18: class R tops [1, 0, 0, 2, 5, 4]: 835 matchings, 21468 variables, 65719 clauses, maplechrono -> UNSAT (38.2 s)

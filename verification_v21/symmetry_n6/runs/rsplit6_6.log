@@ -1,0 +1,26 @@
+  it=50 matchings=150 t=1s vars=10975
+  it=100 matchings=300 t=2s vars=15992
+  it=150 matchings=448 t=4s vars=19172
+  it=200 matchings=598 t=6s vars=21004
+  it=250 matchings=748 t=8s vars=22312
+  it=300 matchings=898 t=10s vars=23293
+  it=350 matchings=1048 t=12s vars=23884
+  it=400 matchings=1198 t=14s vars=24307
+  it=450 matchings=1348 t=16s vars=24691
+  it=500 matchings=1498 t=18s vars=24938
+  it=550 matchings=1648 t=21s vars=25274
+  it=600 matchings=1798 t=24s vars=25526
+  it=650 matchings=1948 t=27s vars=25622
+  it=700 matchings=2096 t=48s vars=25749
+  it=750 matchings=2244 t=63s vars=25883
+  it=800 matchings=2394 t=76s vars=25937
+  it=850 matchings=2544 t=110s vars=26034
+  it=900 matchings=2694 t=148s vars=26107
+  it=950 matchings=2844 t=201s vars=26194
+  it=1000 matchings=2994 t=254s vars=26275
+  it=1050 matchings=3142 t=342s vars=26374
+  it=1100 matchings=3292 t=400s vars=26434
+  it=1150 matchings=3442 t=476s vars=26497
+  it=1200 matchings=3592 t=582s vars=26569
+  it=1250 matchings=3742 t=756s vars=26605
+UNSAT class=R n=6 rounds=1258 matchings=3766 time=773.8s vars=26605 clauses=84061

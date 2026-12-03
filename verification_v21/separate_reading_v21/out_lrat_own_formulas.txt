@@ -1,0 +1,17 @@
+Reader's own formulas: CaDiCaL 2.1.2 writes an LRAT refutation; Lean's LRAT checker checks it against the formula.
+own_formulas/core5_n7.cnf 147 variables 1449 clauses
+   core5_n7: cadical exit 20 (20 = unsatisfiable), LRAT 362297 bytes; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+own_formulas/pad_n8.cnf 192 variables 2176 clauses
+   pad_n8: cadical exit 20 (20 = unsatisfiable), LRAT 776996 bytes; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+own_formulas/pad_n9.cnf 243 variables 3114 clauses
+   pad_n9: cadical exit 20 (20 = unsatisfiable), LRAT 896639 bytes; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+own_formulas/pad_n10.cnf 300 variables 4290 clauses
+   pad_n10: cadical exit 20 (20 = unsatisfiable), LRAT 1522306 bytes; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+own_formulas/pad_n11.cnf 363 variables 5731 clauses
+   pad_n11: cadical exit 20 (20 = unsatisfiable), LRAT 1740366 bytes; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+own_formulas/pad_n12.cnf 432 variables 7464 clauses
+   pad_n12: cadical exit 20 (20 = unsatisfiable), LRAT 1993604 bytes; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+own_formulas/pad5_n8.cnf 192 variables 2176 clauses
+   pad5_n8: cadical exit 20 (20 = unsatisfiable), LRAT 632001 bytes; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+control: the refutation of pad_n8 cut to its first 200 lines:
+Lean verified LRAT checker: REJECTED

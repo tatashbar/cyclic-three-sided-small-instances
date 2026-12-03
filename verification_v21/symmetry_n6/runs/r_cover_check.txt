@@ -1,0 +1,1 @@
+functions surviving L1, L2: 10440  conjugacy classes: 25  listed: 25  listed pairwise non-conjugate: True  listed all survive L1, L2: True  cover: True

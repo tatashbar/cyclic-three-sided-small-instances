@@ -1,0 +1,9 @@
+CheckLRAT.lean:20:18: warning: `String.trim` has been deprecated: Use `String.trimAscii` instead
+
+Note: The updated constant has a different type:
+  String → String.Slice
+instead of
+  String → String
+formulas/F_n7_core5.cnf: 294 variables, 1757 clauses; proof refutations/core5.lrat: 1132 LRAT actions
+Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+lean exit 0

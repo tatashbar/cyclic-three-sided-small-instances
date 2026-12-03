@@ -123,12 +123,16 @@ Lean.
 - Size 6. Whether some instance of size 6 has no weakly stable matching is open; it is the only open size. The
   343 deletions of command 7 are deletions from this one instance. The paper reports, without claiming it, a
   computation on the instances of size 6 that have an unsolvable instance of size 3 at the top of nine lists
-  (Report E); its files are not in this folder.
-- Sizes 8 to 12 by computation, beyond command 15. Instances of every size from 7 on follow from this
-  instance by Proposition F of the paper; they are not included here.
+  (Report E); its files are in verification_v21/size6_report/ (added with version 2.1).
+- Sizes 8 to 12. Instances of every size from 7 on follow from this instance by padding (see the paper); the
+  instances of sizes 8 to 12 obtained by padding this one, with formulas and refutations accepted by Lean's
+  checker, are in verification_v21/padding/ (added with version 2.1).
 - How many instances of size 7 without weakly stable matching there are. The search met a second one, not
-  isomorphic to this one; it is mentioned in the paper and is not in this folder.
-- The search itself: its program is not included, and the statement does not depend on it.
+  isomorphic to this one; it is printed in version 2.1 of the paper, and its files and checks are in
+  verification_v21/second_n7/.
+- The search itself: its program is included from version 2.1 (verification_v21/size6_report/t2_engine.py),
+  with the log of the run that found the second instance (verification_v21/second_n7/search/); the log of the
+  run that found this instance is not included. The statement does not depend on either.
 - Novelty beyond a bounded search: see the paper for what was and was not searched on 2 December 2026.
 - Peer review: none yet.
 

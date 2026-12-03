@@ -1,0 +1,18 @@
+pad_n8.txt: size 8; padding of I_7 (published): True; new agents' lists: [[0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 3, 4, 5, 6, 7]]; they rank each other first: False
+pad_n9.txt: size 9; padding of pad_n8.txt: True; new agents' lists: [[0, 1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8], [0, 1, 2, 3, 4, 5, 6, 7, 8]]; they rank each other first: False
+pad_n10.txt: size 10; padding of pad_n9.txt: True; new agents' lists: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]]; they rank each other first: False
+pad_n11.txt: size 11; padding of pad_n10.txt: True; new agents' lists: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]]; they rank each other first: False
+pad_n12.txt: size 12; padding of pad_n11.txt: True; new agents' lists: [[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]]; they rank each other first: False
+pad5_n8.txt: size 8; padding of the second size-7 instance: True; of I_7: False; new agents' lists: [[0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 3, 4, 5, 6, 7], [0, 1, 2, 3, 4, 5, 6, 7]]
+pad_n8.txt (size 8): cadical195 UNSAT; glucose4 UNSAT; minisat22 UNSAT; own formula 192 variables, 2176 clauses; 1 s
+pad_n9.txt (size 9): cadical195 UNSAT; glucose4 UNSAT; minisat22 UNSAT; own formula 243 variables, 3114 clauses; 1 s
+pad_n10.txt (size 10): cadical195 UNSAT; glucose4 UNSAT; minisat22 UNSAT; own formula 300 variables, 4290 clauses; 1 s
+pad_n11.txt (size 11): cadical195 UNSAT; glucose4 UNSAT; minisat22 UNSAT; own formula 363 variables, 5731 clauses; 1 s
+pad_n12.txt (size 12): cadical195 UNSAT; glucose4 UNSAT; minisat22 UNSAT; own formula 432 variables, 7464 clauses; 2 s
+pad5_n8.txt (size 8): cadical195 UNSAT; glucose4 UNSAT; minisat22 UNSAT; own formula 192 variables, 2176 clauses; 1 s
+pad_n8.txt (size 8): backtracking search: no weakly stable matching after 15045709 nodes; 11 s
+pad5_n8.txt (size 8): backtracking search: no weakly stable matching after 15776674 nodes; 10 s
+pad_n9.txt (size 9): backtracking search: no weakly stable matching after 123471294 nodes; 71 s
+pad_n10.txt (size 10): backtracking search: no weakly stable matching after 970523391 nodes; 572 s
+pad_n8.txt plain enumeration (matchings, weakly stable, exactly one blocking triple): (1625702400, 0, 8288) 744 s
+pad5_n8.txt plain enumeration (matchings, weakly stable, exactly one blocking triple): (1625702400, 0, 7025) 775 s

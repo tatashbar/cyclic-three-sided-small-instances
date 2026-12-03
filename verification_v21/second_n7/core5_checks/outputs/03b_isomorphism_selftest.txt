@@ -1,0 +1,1 @@
+selftest: 200 of 200 renamed and rotated copies recognised; 200 of 200 copies with two entries of one list exchanged rejected

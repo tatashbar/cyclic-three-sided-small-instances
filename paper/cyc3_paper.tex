@@ -20,6 +20,12 @@
 \newtheorem*{propositionD}{Proposition D}
 \newtheorem*{propositionE}{Report E}
 \newtheorem*{propositionF}{Proposition F}
+\newtheorem*{propositionG}{Proposition G}
+\newtheorem*{theoremH}{Theorem H}
+\newtheorem*{propositionJ}{Proposition J}
+\newtheorem*{lemmaLone}{Lemma L1}
+\newtheorem*{lemmaLtwo}{Lemma L2}
+\newtheorem*{lemmaP}{Lemma P}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \makeatletter\newcommand{\rawinput}[1]{\@@input #1 }\makeatother
@@ -40,7 +46,7 @@ three-sided matching with cyclic preferences''
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
-\date{Version v2.0, 3 December 2026}
+\date{Version v2.1, 3 December 2026}
 \hypersetup{pdfauthor={Tohid Atashbar},
   pdftitle={An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences}}
 
@@ -63,8 +69,12 @@ stable matching exists whenever $n\le 5$; instances without one were known for s
 1.2 of this note). We give an explicit instance of size $7$ with no weakly stable matching
 (Table~\ref{tab:inst7}). Hence the least size for which such an instance exists is $6$ or $7$. By
 a simple padding argument such instances then exist for every size from $7$ on; size $6$ is the
-only size for which the existence of a weakly stable matching is open. The
-instance was found by a counterexample-guided search over the instances in which nine lists begin
+only size for which the existence of a weakly stable matching is open. For size $6$ we show that
+an instance with no weakly stable matching has no symmetry; the proof has parts proved by hand and
+one computation, and uses the statement for size $5$. That statement, with those for sizes $3$
+and $4$, is proved a second time here, by computation. A second instance of size $7$, not
+isomorphic to the first, is also printed. The
+first instance was found by a counterexample-guided search over the instances in which nine lists begin
 with the lists of the unsolvable instance of size $3$ with incomplete lists that is the core of
 Lerner's construction. That each of its $25{,}401{,}600$ matchings has a blocking triple was
 checked by exhaustive enumeration with four separately written programs, and by Boolean formulas
@@ -74,8 +84,8 @@ the instance of size $7$ is not itself in Lean, and no system of tops is claimed
 deletion of one man, one woman and one dog from the instance gives an instance of size $6$ that
 has a weakly stable matching. The earlier results are kept: an instance of
 size $13$ and one of size $14$ for which the tops of the lists ($141$ of $507$ entries, $171$ of
-$588$) already force the conclusion, both machine-checked in Lean~4. There is no proof that a
-person can follow by hand. The results have not yet been peer reviewed.
+$588$) already force the conclusion, both machine-checked in Lean~4. Apart from the padding proposition, three lemmas and the hand-proved parts of the statement on symmetry, there is no proof that a person can follow by hand. The
+results have not yet been peer reviewed.
 \end{abstract}
 
 \section{The problem and the result}
@@ -123,58 +133,71 @@ simple padding argument (Proposition~F) instances without weakly stable matching
 every size from $7$ on; size $6$ is the only size for which the existence of a weakly stable
 matching is open.
 
+Version 2.1 adds five things, each with its status. (1) A second proof, by computation, that
+every instance of size at most $5$ has a weakly stable matching (Proposition~G,
+Section~\ref{sec:small}): a computer-assisted result, next to the proofs of
+\cite{BGJK,ESS,PP}. (2) An instance of size $6$ with no weakly stable matching has no symmetry
+(Theorem~H, Section~\ref{sec:sym}): parts proved by hand and printed, and one computation. (3)
+In the report on size $6$ (Report~E), a refutation is now checked for all $24$ cases; it remains
+the report of a computation. (4) A second instance of size $7$, printed in
+Table~\ref{tab:inst7b} (Proposition~J): a computer-assisted result. (5) The padding proposition
+in a more general form, with its proof printed (Proposition~F), and explicit instances of sizes
+$8$ to $12$ as files of the package. Whether every instance of size $6$ has a weakly stable
+matching remains open.
+
 \begin{maintheorem}[computer-assisted]
 The instance $I_7$ of size $7$ printed in Table~\ref{tab:inst7} has no weakly stable matching.
 \end{maintheorem}
 
 An instance without weakly stable matching can be enlarged by one agent of each side:
 
-\begin{propositionF}[padding]
+\begin{propositionF}[padding, general form]
 Let $I$ be an instance of size $n$ with no weakly stable matching. Let $I^+$ be an instance of
-size $n+1$ obtained from $I$ by adding a man $m^*$, a woman $w^*$ and a dog $d^*$ such that $m^*$
-ranks $w^*$ first, $w^*$ ranks $d^*$ first and $d^*$ ranks $m^*$ first; every man of $I$ ranks
-$w^*$ last, every woman of $I$ ranks $d^*$ last and every dog of $I$ ranks $m^*$ last; and the
-agents of $I$ rank one another as in $I$. The other entries of the three new lists are arbitrary.
-Then $I^+$ has no weakly stable matching.
+size $n+1$ obtained from $I$ by adding a man $m^*$, a woman $w^*$ and a dog $d^*$ such that every
+man of $I$ ranks $w^*$ last, every woman of $I$ ranks $d^*$ last and every dog of $I$ ranks $m^*$
+last, and the agents of $I$ rank one another as in $I$. The lists of $m^*$, $w^*$ and $d^*$ are
+arbitrary. Then $I^+$ has no weakly stable matching.
 \end{propositionF}
 
 \begin{proof}
-Call the agents of $I$ old and $m^*,w^*,d^*$ new. Let $M$ be a matching of $I^+$; we show that
-some triple blocks it.
-
-(a) The three new agents form a triple of $M$. Then the other triples of $M$ are a matching of
-$I$, which has a blocking triple of old agents. In $M$ these three agents have the same partners,
-and they rank the old agents as in $I$, so the triple blocks $M$.
-
-(b) No two new agents are in a common triple of $M$. Then the woman of $m^*$, the dog of $w^*$ and
-the man of $d^*$ are old, and each new agent strictly prefers its first choice to its partner; so
-$(m^*,w^*,d^*)$ blocks $M$.
-
-(c) Otherwise exactly two new agents share a triple of $M$, and the third is in another triple.
-Suppose first that $m^*$ and $w^*$ share a triple $(m^*,w^*,d)$; then $d$ is old, and $d^*$ is in
-a triple $(m,w,d^*)$ with $m$ and $w$ old. Replace these two triples by the one triple $(m,w,d)$
-and keep the other triples of $M$: this is a matching $M'$ of $I$, so some triple $(a,b,c)$ of old
-agents blocks $M'$. Compare $M$ with $M'$. Every old man has the same woman in both. Every old
-woman has the same dog in both, except $w$, whose dog in $M$ is $d^*$, her last choice. Every old
-dog has the same man in both, except $d$, whose man in $M$ is $m^*$, its last choice. An agent
-whose partner is its last choice strictly prefers every other agent to it. Hence each of $a$, $b$,
-$c$, which strictly prefers the agent offered by the triple to its partner in $M'$, also strictly
-prefers it to its partner in $M$, and $(a,b,c)$ blocks $M$. The two remaining cases are the same
-with the sides rotated. If $w^*$ and $d^*$ share a triple $(m,w^*,d^*)$ and $m^*$ is in
-$(m^*,w,d)$, or if $d^*$ and $m^*$ share a triple $(m^*,w,d^*)$ and $w^*$ is in $(m,w^*,d)$,
-replace the two triples by $(m,w,d)$; again every old agent has in $M$ the partner it has in $M'$
-or a new agent that it ranks last.
+Call the agents of $I$ old. Let $M$ be a matching of $I^+$. (a) If the three new agents form a
+triple of $M$, the other triples are a matching of $I$; a triple of old agents blocks it, and it
+blocks $M$, since its agents have the same partners and rank old agents as in $I$. (b) If the new
+agents lie in three different triples $(m^*,w_1,d_1)$, $(m_2,w^*,d_2)$, $(m_3,w_3,d^*)$, then
+$m_2$, $w_3$ and $d_1$ are old and each has its last choice as partner, so $(m_2,w_3,d_1)$ blocks
+$M$. (c) Otherwise exactly two new agents share a triple: the two triples concerned are
+$(m^*,w^*,d_1)$ and $(m_3,w_3,d^*)$, or $(m,w^*,d^*)$ and $(m^*,w_1,d_1)$, or $(m^*,w,d^*)$ and
+$(m_2,w^*,d_2)$. Replace them by $(m_3,w_3,d_1)$, $(m,w_1,d_1)$ or $(m_2,w,d_2)$. The result is a
+matching $M'$ of $I$, in which every old agent has the partner it has in $M$ or an old agent in
+place of a new one that it ranks last. Some triple of old agents blocks $M'$. Each of its agents
+strictly prefers the agent offered to its partner in $M'$, hence also to its partner in $M$, which
+is the same or is its last choice. So the triple blocks $M$.
 \end{proof}
 
-The argument is elementary. Boros, Gurvich, Jaslar and Krasner extend an instance in the same way, by
-three agents who rank each other first and are ranked last by all others, for lexicographically cyclic
-preferences \cite[Lemma~3]{BGJK}; there the new triple blocks every matching that does not contain it, which
-is not so here, hence case (c). For the model studied here we did not find the statement in the works we
-read; it may well be known.
-It is not machine-checked. As a check by computation, made in the separate reading described in
-Section~\ref{sec:seven}: $I_7$ padded once in this way has no weakly stable matching according to
-a search over all its matchings and to four solvers, and $I_7$ padded twice has none according to
-four solvers.
+Version 2.0 stated the proposition with one more assumption, that $m^*$ ranks $w^*$ first, $w^*$
+ranks $d^*$ first and $d^*$ ranks $m^*$ first; that is a special case of the statement above.
+The argument is elementary. Boros, Gurvich, Jaslar and Krasner extend an instance by three agents
+who rank each other first and are ranked last by all others, for lexicographically cyclic
+preferences \cite[Lemma~3]{BGJK}; there the new triple blocks every matching that does not
+contain it. Here the lists of the new agents are arbitrary, the new triple need not block, and
+the blocking triples of cases (b) and (c) consist of old agents. For the model studied here we did
+not find the statement in the works we read; it may well be known, and we did not search for it
+further. It is not machine-checked.
+
+Applying the Proposition five times to $I_7$, each time with the new agents ranking the earlier
+agents in the order of their numbers and the new agent last, gives the instances of sizes $8$ to
+$12$ in the files \texttt{pad\_n8.txt} to \texttt{pad\_n12.txt}; the same step applied once to the
+second instance of size $7$ gives \texttt{pad5\_n8.txt}. In these files the new agents rank each
+other last. Apart from the Proposition, each of the six was found to have no weakly stable
+matching by formulas given to three solvers, and for each a refutation was accepted by the LRAT
+checker of Lean's standard library, run as a compiled program. These instances are in the
+package and are not printed. For the two of size $8$, in addition, all $1{,}625{,}702{,}400$
+matchings were enumerated and tested against the definition; for sizes $8$, $9$ and $10$ an
+exhaustive search without solver found no weakly stable matching; sizes $11$ and $12$ rest on the
+solvers and on the checked refutations. As tests of the Proposition, made in a separate reading:
+of $150$ paddings of $I_7$ with random lists for the three new agents, and $150$ of the second
+instance of size $7$, none has a weakly stable matching; when the new agent is put at a random
+place in the old lists instead of last, all $60$ instances tried have one. (For version 2.0, $I_7$ padded once and twice with the new agents ranking each other first had been checked in the separate reading described in Section~\ref{sec:seven}: padded once, by a search over all its matchings and by four solvers; padded twice, by four solvers.)
 
 With the results for $n\le5$ quoted above, the Main Theorem and Proposition~F give:
 
@@ -200,15 +223,27 @@ beginnings of their lists, containing only agents of the choice, form an instanc
 lists that has no weakly stable matching.
 \end{propositionD}
 
-For size $6$ we have, beyond Proposition~D(b), only the report of a computation; it is not among
-the claims of this note.
+\begin{propositionJ}[computer-assisted; a second instance of size $7$]
+The instance of size $7$ printed in Table~\ref{tab:inst7b} has no weakly stable matching. It is
+not isomorphic to $I_7$, also when the three sides are rotated. The lists of the men $0,1,2$, the
+women $0,1,2$ and the dogs $0,1,2$ begin with $16$ entries that form an instance of size $3$ with
+incomplete lists and no weakly stable matching. It is minimal, and it is not Lerner's core, also
+after a renaming of the agents and a rotation of the sides; in the list of $24$ of Report~E,
+where three cores have $16$ entries, it is core~$5$. No other choice of three men, three women
+and three dogs has an unsolvable instance at the top of its lists.
+\end{propositionJ}
+
+For size $6$ we have, beyond Proposition~D(b) and Theorem~H of Section~\ref{sec:sym}, only the
+report of a computation; it is not among the claims of this note.
 
 \begin{propositionE}[a computation, not a claim; size $6$]
 Let $I$ be an instance of size $6$ in which, for some three men, three women and three dogs, the
 lists of these nine agents begin with their lists in an instance of size $3$ with incomplete
 lists that has no weakly stable matching. According to a computation with one solver, $I$ has a
 weakly stable matching. A second formulation, given to another version of the same solver, has
-confirmed all $24$ cases; for $23$ of them a refutation was accepted by a checker.
+confirmed all $24$ cases; for each of the $24$ minimal unsolvable instances of size $3$, a
+refutation of the engine's formula, written by CaDiCaL~2.1.2 in the LRAT format, was accepted by
+the LRAT checker of Lean's standard library, run as a compiled program.
 \end{propositionE}
 
 The problem with incomplete lists is recalled in Section~\ref{sec:seven}. Report~E concerns, at
@@ -229,8 +264,12 @@ reading. Proposition~D(b) rests on $343$ explicit matchings, each checked direct
 definition, and on a separate count in the separate reading. Proposition~D(c) is a comparison
 of lists and, for its last sentence, an enumeration made in the separate reading. Report~E
 rests on the answers of one solver; a second formulation confirms all $24$ of its cases and a
-refutation was checked for $23$ of them. None of the new statements is a theorem checked by the Lean
-kernel. All programs were written with the same AI system (see the section on how this work was
+refutation was checked for all $24$ of them; it remains a report. Of the statements added in
+version 2.1: Proposition~G is computer-assisted, with solvers and no proof checker
+(Section~\ref{sec:small}); Theorem~H has parts proved by hand and one computation whose final
+formulas were refuted with a refutation accepted by Lean's LRAT checker, and it depends on the
+statement for size $5$ (Section~\ref{sec:sym}); Proposition~J is computer-assisted: it rests on enumerations of all matchings, on formulas given to solvers and on refutations accepted by Lean's LRAT checker, with fewer programs than the Main Theorem, and no deletion was examined (Section~\ref{sec:seven}).
+None of the new statements is a theorem checked by the Lean kernel. All programs were written with the same AI system (see the section on how this work was
 carried out) and may share blind spots. None of this has been peer reviewed.
 
 
@@ -285,7 +324,7 @@ entries are needed was not computed, and no system of tops is claimed.
 \paragraph{How it was found.} The search was written to examine the instances that have a core at
 the top, first for size $6$ (Report~E) and then for size $7$ with Lerner's core, in the
 expectation that all of them would turn out to have weakly stable matchings. For size $7$ it
-ended instead with $I_7$. It works as follows. One formula describes all instances of size $n$
+ended instead with $I_7$. It works as follows. We call this program the engine. One formula describes all instances of size $n$
 whose nine core lists begin as prescribed (a variable for each agent and each pair of agents of
 the next side says which of the two is ranked higher, with transitivity). A solver proposes such
 an instance; a second formula returns weakly stable
@@ -296,7 +335,7 @@ has no weakly stable matching, the search stops with it. To shorten the search, 
 outside the core were renamed so that the four other women are in the order of their first
 choices and then the four other men in the order of theirs; this loses no instance up to
 renaming. The search is a heuristic and plays no role in the correctness of the Main Theorem,
-which is checked directly on the printed lists. The search program is not part of the package.
+which is checked directly on the printed lists. The search program is in the package since version 2.1, in the form it had after an option for padding was added.
 
 \paragraph{How the Main Theorem is verified.} All checks start from the $21$ printed lists. The
 files and programs named here are in the folder for size $7$ of the accompanying package, whose
@@ -355,6 +394,40 @@ the opposite direction) give instances with weakly stable matchings: the stateme
 reading of Table~\ref{tab:inst7}.
 \end{itemize}
 
+\paragraph{A second instance of size 7 (Proposition~J).} The same search, run with another of
+the $24$ minimal unsolvable instances of size $3$ in place of Lerner's core, ended after $2293$
+rounds and $18{,}344$ recorded matchings with the instance of Table~\ref{tab:inst7b}.
+
+\begin{table}[!htbp]
+\centering
+{\footnotesize\ttfamily
+\input{instance_table_n7b}
+}
+\caption{The second instance of size $7$ (Proposition~J). Agents of each side are numbered from
+$0$; lists are best first. For the agents $0,1,2$ of each side the entries before the bar are the
+$16$ entries of the core named in Proposition~J. As in Table~\ref{tab:inst7}, the bar does not
+mark a system of tops.}\label{tab:inst7b}
+\end{table}
+
+It was checked as follows. With the programs of the package, unchanged: the plain enumeration
+finds that none of its $25{,}401{,}600$ matchings is without blocking triple; the formula $F$ of
+Section~\ref{sec:enc} for it ($294$ variables, $1757$ clauses) is unsatisfiable according to
+CaDiCaL~1.5.3, Glucose~4.1 and MiniSat~2.2; a refutation written by CaDiCaL~2.1.2 in the LRAT
+format ($1132$ steps) is accepted by the LRAT checker of Lean's standard library, run as a
+compiled program, and the same refutation cut to its first $300$ lines is rejected; and the
+isomorphism test finds that none of the $21$ candidate maps to $I_7$ (seven for each rotation of
+the sides, an isomorphism being fixed by the image of one agent) is an isomorphism. In a separate
+reading, with programs of its own: the enumeration of all matchings finds none weakly stable and
+$3282$ with exactly one blocking triple; an exhaustive search without solver finds none; a
+formula of its own ($147$ variables, $1449$ clauses) is unsatisfiable according to four solvers,
+with a refutation accepted by Lean's checker; the $21$ candidate maps are again excluded; and of
+all $42{,}875$ choices of three men, three women and three dogs, with every way of cutting their
+lists to beginnings that contain only chosen agents ($3{,}274{,}345$ instances with incomplete
+lists), exactly one choice gives unsolvable ones, with the $16$ entries of the table and one
+longer cut of the same lists. Not done for this instance: no deletion of agents was examined (for
+$I_7$ all $343$ were), and nothing is stated about near-misses beyond the count of $3282$. The $24$ cases are numbered from $0$ as in the file \texttt{cores3.json} of the package. That core~$0$ of the list of $24$ is Lerner's core is taken from Proposition~D(c); it was not compared
+again with Lerner's figures.
+
 \paragraph{On Report~E.} Given an instance of size $3$ with incomplete lists and no weakly stable
 matching, cut off last entries of its lists for as long as the instance stays unsolvable. The
 result is a minimal one: cutting the last entry of any one of its lists gives an instance with a
@@ -363,11 +436,244 @@ only minimal instances have to be considered. A computation finds $24$ of them u
 rotation of the sides, Lerner's core being one. For each, the search described above ended with
 its first formula unsatisfiable according to one solver (CaDiCaL). A second program, with its own
 formulation, has confirmed this for Lerner's core with another solver (Glucose) and for all
-$24$ cases with another version of CaDiCaL (2.1.2). For $23$ of the $24$ cases a refutation of the
-first formula in the LRAT format was accepted by the checker of Lean's standard library, run as a
-compiled program. The classification into $24$ cases was not compared with any
-published list, and the files of this computation are not in the package. This is why it is
-reported and not claimed.
+$24$ cases with another version of CaDiCaL (2.1.2). For each of the $24$ cases a refutation of the
+first formula, written by CaDiCaL~2.1.2 in the LRAT format, was accepted by the LRAT checker of
+Lean's standard library, run as a compiled program (in version 2.0: for $23$ of the $24$). In a
+separate reading the check of one case was repeated, with the same result; for the other $23$
+that reading rests on the saved log. An acceptance establishes that the formula in the file has
+no satisfying assignment. It does not establish: that the formula says what is meant, which rests
+on the program that wrote it; that every instance of the class can be brought into the normal form that the program uses, which is the renaming argument stated without a written proof in the paragraph on how $I_7$ was found; that the $24$ cases are
+all the minimal unsolvable instances of size $3$, since the classification is a computation
+whose own refutation was never checked and which was not compared with any published list; and
+it says nothing about instances of size $6$ with no core at the top. The refutations are not
+kept; they can be produced again. The files of this computation are in the package since
+version 2.1. For these reasons it is reported and not claimed.
+
+
+\section{Sizes up to 5: a second proof, by computation}\label{sec:small}
+
+That every instance of size at most $5$ has a weakly stable matching is known: \cite{BGJK} for
+$n\le 3$, \cite{ESS} for $n=4$ and \cite{PP} for $n=5$, the last by a computation. This section
+gives a second, computer-assisted proof of the three statements together. It is new only as a
+proof; it is used in Section~\ref{sec:sym}.
+
+\paragraph{The top graph and two lemmas.} In the \emph{top graph} of an instance every agent
+points to its first choice. A \emph{top $3$-cycle} is a man $m$, a woman $w$ and a dog $d$ such
+that $w$ is the first choice of $m$, $d$ of $w$ and $m$ of $d$.
+
+\begin{lemmaLone}[top $3$-cycle]
+If an instance of size $n$ has a top $3$-cycle $(m,w,d)$, and the instance of size $n-1$ obtained
+by deleting $m$, $w$ and $d$ has a weakly stable matching $M'$, then $M'$ together with the triple
+$(m,w,d)$ is a weakly stable matching of the instance.
+\end{lemmaLone}
+
+\begin{proof}
+A blocking triple cannot have $m$ as its man, $w$ as its woman or $d$ as its dog, because each of
+them holds its first choice. So its three agents are agents of the smaller instance; their
+partners are those of $M'$ and their relative orders are unchanged; the triple would block $M'$.
+\end{proof}
+
+\begin{lemmaLtwo}[different first choices]
+If the first choices of the men are all different, or those of the women, or those of the dogs,
+the instance has a weakly stable matching.
+\end{lemmaLtwo}
+
+\begin{proof}
+Say the men's first choices are all different. Give every man his first choice and pair women
+with dogs in any way. A blocking triple needs a man who strictly prefers another woman to his own;
+there is none. The same holds for women, each given her first dog, and for dogs.
+\end{proof}
+
+\paragraph{Classes.} Renaming the agents inside a side and rotating the three sides keep weak
+stability, and the hypotheses of Lemmas~L1 and~L2 are invariant under both. Call a top graph
+\emph{open} if it has no top $3$-cycle and on no side are the first choices all different, and
+call a \emph{class} the set of instances whose top graph is a given one. It is enough to treat one
+top graph from each orbit of open top graphs under renamings and rotations, with all lists free
+except the first choices. For size $2$ there is no open top graph: either some side has two
+different first choices (Lemma~L2), or every side has a common first choice, and then that woman,
+her dog and its man form a top $3$-cycle. The numbers of orbits of open top graphs are $2$ for
+size $3$, $74$ for size $4$ and $2029$ for size $5$.
+
+\begin{propositionG}[computer-assisted; sizes $3$, $4$ and $5$]
+Every instance of size $n\le 5$ has a weakly stable matching.
+\end{propositionG}
+
+\paragraph{Structure of the proof.} By induction on $n$. Size $1$ is trivial, and size $2$ follows
+from Lemmas~L1 and~L2 as just said. For $n=3,4,5$: an instance whose top graph is not open has a
+weakly stable matching by Lemma~L2, or by Lemma~L1 and the statement for size $n-1$. For the open
+classes the statement is the result of a computation: for each of the $2$, $74$ and $2029$
+classes, a list of matchings is recorded such that every instance of the class has one of the
+listed matchings as a weakly stable matching.
+
+\paragraph{The computation.} For one class, a formula says: the lists are strict orders, the
+first choices are those of the class, and every matching of a list $\mathcal L$ has a blocking
+triple. If it is unsatisfiable, every instance of the class has a matching of $\mathcal L$ as a
+weakly stable matching. The list is built as in the search of Section~\ref{sec:seven}: a solver
+proposes an instance of the class, weakly stable matchings of it are added to $\mathcal L$, and
+so on until the formula is unsatisfiable. Hard classes are split: a node of the split tree fixes
+further entries of lists, and a split has one child for each possible next entry of one list, so
+the children cover the node. The certificate of a class is its list of matchings and its split
+tree. For size $5$ the certificates hold $841{,}272$ matchings and $6321$ tree nodes ($1073$
+splits and $5248$ leaves, with at most three further entries fixed in a leaf). A second program,
+with its own formula and another solver, reads each certificate and confirms it, that is, that the split tree covers the class and that every leaf is unsatisfiable with the listed matchings:
+all $2029$ classes of size $5$ were confirmed. The two solvers are CaDiCaL~1.9.5
+and Glucose~4.1.
+
+\paragraph{A separate reading.} In a separate reading, made without the enumeration of classes
+used above, the following was checked with programs of its own.
+\begin{itemize}
+\item \emph{Coverage.} The numbers of open top graphs, counted directly, are $864$ for size $3$,
+$2{,}308{,}608$ for size $4$ and $6{,}307{,}232{,}000$ (of $5^{15}$) for size $5$. The $2$, $74$
+and $2029$ top graphs named in the certificates are open and pairwise not isomorphic, also with
+the sides rotated, and the sizes of their orbits add up exactly to these three numbers. So no
+open top graph is left out.
+\item \emph{The certificates as files.} All $2+74+2029$ have the right top graph, list perfect
+matchings only, and have split trees that cover.
+\item \emph{Sizes $3$ and $4$ in full.} Both classes of size $3$ and all $74$ of size $4$ are
+unsatisfiable with a formula of another kind (every list chosen among explicit permutations).
+For size $3$, in addition, all $6^9=10{,}077{,}696$ instances were tested against all $36$
+matchings from the definition, with no solver: none is without a weakly stable matching.
+\item \emph{Size $5$, a sample.} $205$ of the $2029$ classes, $200$ drawn at random and the $5$
+that had taken longest, are unsatisfiable with a separately written formula, a third solver
+(MapleChrono) and split trees of its own. Controls: with half of the matchings the formula becomes
+satisfiable, and the instances it returns pass a test from the definition.
+\item \emph{Size $5$, the other $1824$ classes.} The same check was then run on the remaining $1824$ classes: all are unsatisfiable. So each of the $2029$ classes of size $5$ is confirmed by three separately written formulas and three solvers.
+\end{itemize}
+
+\paragraph{Limits.} Proposition~G is a computer-assisted result. No proof checker was used: every
+``unsatisfiable'' is the answer of a solver. For each of the $2029$ classes of size $5$ three solvers agree on three separately written formulas. The programs are not verified, and all were written with the same AI system. Lemmas~L1
+and~L2 and the induction are proofs printed here; they are not formalised. The statement itself
+is not new, and for its truth the reader may rely on \cite{BGJK,ESS,PP}.
+
+\section{Size 6: an instance with no weakly stable matching has no symmetry}\label{sec:sym}
+
+Whether some instance of size $6$ has no weakly stable matching is open. This section excludes
+the instances of size $6$ that have a symmetry.
+
+\paragraph{Definitions.} Write $L(a)$ for the list of an agent $a$. An \emph{automorphism} of an
+instance is a renaming $g=(g_M,g_W,g_D)$ of the three sides such that $L(g(a))=g(L(a))$ for every
+agent $a$: the list of $g(a)$ is the image of the list of $a$, entry by entry. A \emph{rotation
+symmetry} is a bijection $t$ that maps men to women, women to dogs and dogs to men, with
+$L(t(a))=t(L(a))$ for every agent $a$.
+
+\begin{theoremH}[no symmetry at size $6$; hand proofs and one computation]
+A size-$6$ instance with no weakly stable matching has no symmetry: its only automorphism is the
+identity, and it has no rotation symmetry. The part on rotation symmetries uses that every
+instance of size $5$ has a weakly stable matching.
+\end{theoremH}
+
+The proof has five parts proved by hand, (S1) to (S4) and the split of one class, and one computation; it uses Lemmas~L1 and~L2 of Section~\ref{sec:small}. Lemma~P below is a general form of Lemma~L1, of which only the case $k=1$ is used. The dependence on size $5$ is through Lemma~L1; it rests on Proposition~G or on
+\cite{PP}.
+
+\begin{lemmaP}[inert partial matchings]
+Let $P$ be a set of $k$ disjoint triples of an instance $I$ of size $n$ ($1\le k\le n$), $A(P)$
+the set of its agents and $P(a)$ the partner of $a$ in $P$. Suppose that (i) for every $a$ in
+$A(P)$, every agent that $a$ strictly prefers to $P(a)$ is in $A(P)$, and (ii) no triple with all
+three agents in $A(P)$ blocks $P$. Then for every weakly stable matching $\nu$ of the restriction
+of $I$ to the agents outside $A(P)$, $P\cup\nu$ is a weakly stable matching of $I$.
+\end{lemmaP}
+
+\begin{proof}
+Let $(m,w,d)$ block $P\cup\nu$. Suppose one of its agents is in $A(P)$. Going round the triple
+$m\to w\to d\to m$, an agent $x$ in $A(P)$ strictly prefers the next agent $y$ of the triple to
+$P(x)$, so $y$ is in $A(P)$ by (i); twice more, and all three agents are in $A(P)$, so the triple
+blocks $P$, against (ii). Otherwise all three are outside $A(P)$; their partners are those of
+$\nu$ and the restriction keeps relative orders, so the triple blocks $\nu$.
+\end{proof}
+
+Lemma~L1 is the case $k=1$: a single triple satisfies (i) exactly when it is a top $3$-cycle, and
+(ii) is then empty.
+
+\paragraph{(S1) Automorphisms act freely.} \emph{If an automorphism $g$ fixes one agent, it is
+the identity. Hence the group of automorphisms acts freely on each side and its order divides
+$n$.} Say $g_M(m)=m$. For every woman $w$, the position of $g_W(w)$ in the list of $g_M(m)=m$
+equals the position of $w$ in that list, so $g_W(w)=w$. The same argument through the list of any
+woman gives $g_D=\mathrm{id}$, and through the list of any dog $g_M=\mathrm{id}$. Starting from a
+fixed woman or dog is the same. So every automorphism other than the identity fixes no agent, all
+orbits on a side have the size of the group, and that size divides $n$.
+
+\paragraph{(S2) A regular group of automorphisms gives a weakly stable matching.} \emph{If a
+group $G$ of automorphisms acts freely and transitively on each side, the instance has a weakly
+stable matching} (any $n$, any group). Fix a man $m_e$, a woman $w_e$ and a dog $d_e$, and write
+$m_g=g(m_e)$, $w_g=g(w_e)$, $d_g=g(d_e)$ for $g$ in $G$. For $a,b$ in $G$ the triples
+$(m_g,w_{ga},d_{gab})$, $g\in G$, form a matching $\mu_{a,b}$. Put $c=(ab)^{-1}$, so that $abc=e$;
+in $\mu_{a,b}$ the partners of $m_g$, $w_h$ and $d_k$ are $w_{ga}$, $d_{hb}$ and $m_{kc}$. Suppose
+$(m_g,w_h,d_k)$ blocks $\mu_{a,b}$. Applying $g^{-1}$, $h^{-1}$ and $k^{-1}$, which preserve
+preferences: $m_e$ prefers $w_{a'}$ to $w_a$, $w_e$ prefers $d_{b'}$ to $d_b$, and $d_e$ prefers
+$m_{c'}$ to $m_c$, where $a'=g^{-1}h$, $b'=h^{-1}k$, $c'=k^{-1}g$, so that $a'b'c'=e$. Among the
+finitely many $(a,b,c)$ with $abc=e$ choose one that no other improves strictly in all three
+coordinates (the rank of $w_a$ for $m_e$, of $d_b$ for $w_e$, of $m_c$ for $d_e$). For this choice
+$\mu_{a,b}$ has no blocking triple. Commutativity of $G$ is not used.
+
+\paragraph{(S3) Three classes.} \emph{Let $I$ be an instance of size $6$ with no weakly stable
+matching that has an automorphism other than the identity or a rotation symmetry. Then, after a
+renaming, $I$ lies in one of three classes: $C_2$, invariant under $i\mapsto i+3$ (mod $6$) on
+every side; $C_3$, invariant under $i\mapsto i+2$ (mod $6$) on every side; $R$, in which man $i$,
+woman $i$ and dog $i$ have the same list, as lists of numbers.} By (S1) the group of automorphisms
+has order $1$, $2$, $3$ or $6$. Order $6$ means a free action with one orbit on each side, and
+(S2) gives a weakly stable matching: excluded. If the order is $2$ or $3$, a generator acts on
+each side without fixed point, with all cycles of length $2$, or $3$; every such permutation of
+six points is conjugate to $i\mapsto i+3$, or $i\mapsto i+2$, and the three sides can be renamed
+independently: class $C_2$ or $C_3$. If the group is trivial and $t$ is a rotation symmetry, $t^3$
+maps each side to itself and is an automorphism, so $t^3=\mathrm{id}$. Rename the women by
+$w_i:=t(m_i)$ and the dogs by $d_i:=t(w_i)$; then $t(d_i)=m_i$, and $L(t(a))=t(L(a))$ says that
+woman $i$ and dog $i$ have the list of man $i$, number for number: class $R$. (A rotation that
+maps men to dogs is the inverse of one that maps men to women.)
+
+\paragraph{(S4) Normal forms.} A renaming of one side that commutes with the symmetry of a class
+maps the class onto itself and keeps weak stability, so some entries can be fixed. In $C_3$ the
+renamings of one side that commute with $i\mapsto i+2$ are the $18$ maps $f$ with $f(i+2)=f(i)+2$.
+Rename the women so that a chosen woman is $0$, the dogs so that the first dog of woman $0$ is dog
+$0$, and the men so that the first man of dog $0$ is man $0$. The maps that fix $0$ then make, in
+the lists of man $0$, woman $0$ and dog $0$, the first of $\{1,3,5\}$ equal to $1$. Each step
+renames one side and leaves the facts already fixed as they are. In $C_2$ the same is done with
+the $48$ maps $f(i+3)=f(i)+3$; the maps that fix $0$ make, in the same three lists, the first of
+$\{1,2,4,5\}$ equal to $1$ and the first of $\{2,5\}$ equal to $2$.
+
+\paragraph{The split of class $R$.} In class $R$ let $t(i)$ be the first entry of the common list
+of man $i$, woman $i$ and dog $i$. In the top graph, $m_i\to w_{t(i)}\to d_{t(t(i))}\to
+m_{t(t(t(i)))}$. If $t(t(t(i)))=i$ for some $i$ there is a top $3$-cycle, and the instance has a
+weakly stable matching by Lemma~L1 and the statement for size $5$. If $t$ is a permutation, the
+men's first choices are all different, and Lemma~L2 applies. A renaming inside class $R$ is one
+permutation $s$ of the numbers on all three sides, and it replaces $t$ by $sts^{-1}$. So it
+suffices to treat one $t$ from each conjugacy class of the remaining functions. Of the $6^6$
+functions, $10{,}440$ remain, in $25$ conjugacy classes.
+
+\paragraph{The computation: the classes are empty.} For $C_3$ and $C_2$ in the normal form of
+(S4), and for class $R$ with each of the $25$ first-choice functions $t$, an engine of the kind
+described in Section~\ref{sec:seven} recorded a list of matchings ($59$ for $C_3$, $3868$ for
+$C_2$, between $124$ and $5069$ for the subclasses of $R$) and ended with its formula
+unsatisfiable. A second, separately written formula takes these lists as input. It has one
+variable for each agent and each position of an entry in its list, the symmetry as equalities
+between such variables, the facts of the normal form or the first choices $t$, and for each
+recorded matching one clause saying that some triple blocks it. If it is unsatisfiable, every
+instance of the class in the normal form (for $R$: with first choices $t$) has a recorded matching
+as a weakly stable matching, and every instance of the class is a renaming of such an instance, by (S4) for $C_2$ and $C_3$ and by the split for $R$. This second formula was found unsatisfiable by another solver for all $27$ classes.
+Finally each of the $27$ second formulas was written to a file, a refutation was produced by
+CaDiCaL~2.1.2 in the LRAT format, and the refutation was given to the LRAT checker of the standard
+library of Lean~4: all $27$ were accepted.
+
+\paragraph{What the acceptance by Lean's checker establishes, and what it does not.} That checker
+is proved sound in Lean, so each of the $27$ formulas as written to its file is unsatisfiable, and
+this does not rest on any solver. It does not establish the following.
+\begin{enumerate}
+\item That a formula says ``the class has an instance in normal form with no weakly stable
+matching''. This rests on the script that writes the formulas, about $100$ lines. In a separate
+AI-assisted reading the script was read clause by clause and tested against a separately written
+definition of the classes and of blocking; no person has read it.
+\item (S1) to (S4), the split and its cover. These are the proofs printed above and, for the count
+of $10{,}440$ functions in $25$ classes, a computation by exhaustive enumeration, repeated in the
+separate reading by another method. They are outside Lean.
+\item That every instance of size $5$ has a weakly stable matching, which the split needs.
+\item The checker was run as a compiled program, with a small unverified reader for the formula
+file. This is not a theorem checked by the Lean kernel.
+\item The formula files and the refutations were deleted after the check. That they can be
+rebuilt bit for bit was confirmed in the separate reading for three of the $27$ classes only.
+\end{enumerate}
+In the separate reading a further formula, written separately, was also found unsatisfiable for
+all $27$ classes; Lean's checker was run again on $3$ of the $27$ and accepted them; the other
+$24$ acceptances were not repeated. No proof checker was applied to the formulas of the separate
+reading, and the main loop of the engine was not read.
 
 
 \section{Earlier results: instances of sizes 13 and 14}\label{sec:earlier}
@@ -919,17 +1225,22 @@ Theorems~A, B, \ref{thm:inst} and \ref{thm:struct} only; all builds of these dev
 one machine with one toolchain, and no independent kernel was run. For $I_7$ three refutations were
 checked: one by each of these two checkers, and one by the LRAT checker of Lean's standard
 library, run as a compiled program (Section~\ref{sec:seven}); drat-trim was not run. For Report~E
-a refutation was checked for $23$ of the $24$ cases only.
+a refutation was checked for each of the $24$ cases, by that same LRAT checker run as a compiled
+program. For Proposition~G no proof checker was used. For Theorem~H the $27$ final formulas have
+refutations accepted by that LRAT checker; what this does and does not establish is listed in
+Section~\ref{sec:sym}. For Proposition~J and for the six instances of sizes $8$ to $12$ a
+refutation was accepted by that checker in the same way as for $I_7$.
 \item \emph{Lean proofs of the other statements.} The chain (Proposition~\ref{prop:chain}),
 local minimality (Proposition~\ref{prop:min}) and Proposition~C are not formalised; they rest on
 the computations of Section~\ref{sec:ver}. The two further instances of size $13$ are not in Lean.
 The Main Theorem and Proposition~D are not in Lean: there is no Lean proof for size $7$
-yet. The check of one refutation by a checker that is proved sound in Lean
+yet. Propositions~F, G and~J, Lemmas~L1, L2 and~P and Theorem~H are not in Lean either. The check of one refutation by a checker that is proved sound in Lean
 (Section~\ref{sec:seven}) is a run of a program, not a theorem about $I_7$ checked by the
 kernel.
 \item \emph{Size $6$.} Whether some instance of size $6$ has no weakly stable matching is open;
 by the Main Theorem this is now the only size for which the question of the least size is
-undecided. Proposition~D(b) is a statement about deletions from $I_7$ only. Report~E, on the
+undecided. Theorem~H excludes only the instances of size $6$ that have a symmetry, and it depends
+on the statement for size $5$ and on one computation (Section~\ref{sec:sym}). Proposition~D(b) is a statement about deletions from $I_7$ only. Report~E, on the
 instances of size $6$ with an unsolvable instance of size $3$ at the top of nine lists, is the
 report of a computation with one solver, confirmed by a second formulation for all $24$ of its
 cases; it is not claimed. Outside the class of Report~E nothing is shown: an instance of size $6$ in which no three agents of each side have
@@ -943,20 +1254,25 @@ one natural way of combining the known small unsolvable instances at these sizes
 decide whether an instance of size $6$ or $7$ without a weakly stable matching exists. The proof
 is his and is not reproduced or checked here.
 The instance $I_7$ contains one such gadget, not two (Proposition~D(c)), so it is not in the
-class to which his result applies.
+class to which his result applies. The same holds for the second instance of size $7$
+(Proposition~J).
 \item \emph{Sizes $8$ to $12$.} Instances of these sizes without weakly stable matching follow
-from $I_7$ by Proposition~F. They are not printed, and only the instances obtained by padding
-$I_7$ once and twice were checked by computation. The search of Step~5 of
+from $I_7$ by Proposition~F. Five of them, and one of size $8$ obtained from the second instance
+of size $7$, are files of the package; they are not printed. For sizes $11$ and $12$ the check by
+computation rests on solvers and on a refutation accepted by Lean's LRAT checker; no enumeration
+or exhaustive search reaches them. The search of Step~5 of
 Section~\ref{sec:found}, aimed at size $12$ before $I_7$ was known, was stopped at a limit in
 $1218$ of its $1241$ attempts and established nothing. These sizes do not matter for the least
 size.
+\item \emph{Sizes up to $5$.} Proposition~G is a second proof by computation of known results, with solvers and no proof checker; the recheck of all classes of size $5$ in the separate reading is complete, with every class unsatisfiable (Section~\ref{sec:small}).
 \item \emph{A system of tops for size $7$.} No statement of the kind of Theorems~B
 and~\ref{thm:struct} is made for $I_7$. The $16$ core entries do not suffice
 (Section~\ref{sec:seven}); which of the other entries can be left free was not computed.
-\item \emph{Other instances of size $7$.} $I_7$ is the first instance at which the search stopped. The same search, run afterwards with
-another unsolvable instance of size $3$ in place of Lerner's core, ended with a second instance of
-size $7$ without weakly stable matching, not isomorphic to $I_7$; it is not printed, is not in the
-package and is not among the claims of this note. We do not know how many instances of size $7$
+\item \emph{Other instances of size $7$.} Two are given: $I_7$, the first instance at which
+the search stopped, and the instance of Proposition~J, found by the same search with another
+unsolvable instance of size $3$ in place of Lerner's core. For the second, no deletion of agents
+was examined and no statement like Proposition~D(a) or~(b) is made beyond the count in
+Section~\ref{sec:seven}. We do not know how many instances of size $7$
 without weakly stable matching there are, or whether some have no core at the top.
 \item \emph{The smallest system of tops.} The $141$ and the $171$ entries are locally minimal for
 the order used.
@@ -1026,6 +1342,23 @@ $12$, the paragraph on E.~Lerner's unpublished result is kept word for word with
 added after it, and items on size $7$ are new. The acknowledgement now names the version that
 E.~Lerner read. No statement, proof, number, certificate or program for sizes $13$ to $19$ has
 changed. The section ``How this work was carried out'' is unchanged.
+
+\paragraph{Changes in version 2.1 (3 December 2026).} New: Proposition~G and
+Section~\ref{sec:small} (a second proof by computation for sizes up to $5$); Theorem~H, Lemma~P
+and Section~\ref{sec:sym} (no symmetry at size $6$); Proposition~J, Table~\ref{tab:inst7b} and a
+paragraph of Section~\ref{sec:seven} (a second instance of size $7$, which version 2.0 mentioned
+without printing or claiming it). Changed: Proposition~F is stated in a more general form, with
+a new proof, and the remark after it is rewritten; the form of version 2.0 is a special case.
+Report~E and the three passages that describe it now say that a refutation was checked for all
+$24$ cases, where version 2.0 said $23$; its files and the search program are now in the package.
+The explicit instances of sizes $8$ to $12$ are new files of the package. In the list of what is
+not established, the items on sizes $8$ to $12$ and on other instances of size $7$ are
+rewritten, an item on sizes up to $5$ is new, and sentences are added to three other items; the
+paragraph on E.~Lerner's unpublished result is unchanged, with one sentence added after it. The
+abstract and Section~1 are updated. The sections after Section~\ref{sec:seven} have new numbers.
+No statement, proof, number, certificate or program for $I_7$ or for sizes $13$ to $19$ has
+changed. The title, the acknowledgement and the section ``How this work was carried out'' are
+unchanged.
 
 % Bibliographic data of Lerner24, of the journal version of Lerner20 and of the journal version of LL are from
 % Crossref; those of BGJK, ESS, PP, Knuth, NH, BM as given in the reference list of CEGQ; the pages of LP as given

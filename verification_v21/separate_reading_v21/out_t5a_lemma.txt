@@ -1,0 +1,8 @@
+Part 1. padded instances of sizes 2 to 5 with random lists everywhere: 536 ; of them solvable: 536
+        weakly stable matchings of the padded instances by case: {'A': 5140, 'B': 0, 'C': 10214} ; failures of the proof's construction: 0
+Part 2. size 8, random lists for the three new agents (the first three are: new agent last, first, lists reversed):
+        from I_7: 150 paddings, 0 with a weakly stable matching (CaDiCaL 1.9.5 and Glucose 4 agree on each; the backtracking search was also run on the first 12 and agrees)
+        from second: 150 paddings, 0 with a weakly stable matching (CaDiCaL 1.9.5 and Glucose 4 agree on each; the backtracking search was also run on the first 12 and agrees)
+        random paddings repeated (sizes 9 and 10): 40 instances, 0 with a weakly stable matching (CaDiCaL 1.9.5 and MiniSat 2.2 agree)
+Part 3. control, hypothesis dropped: {'all three sides not last': (60, 60), "only the old men's lists not last": (60, 60), "only one old man's list not last": (60, 41)}
+time 718 s

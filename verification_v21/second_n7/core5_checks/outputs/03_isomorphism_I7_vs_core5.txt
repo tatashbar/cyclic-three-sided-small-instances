@@ -1,0 +1,3 @@
+instance_n7.txt and instance_n7_core5.txt: NOT isomorphic: none of the 21 candidate maps works
+instance_n7.txt onto itself: 1 isomorphism(s) (the identity is one)
+instance_n7_core5.txt onto itself: 1 isomorphism(s) (the identity is one)

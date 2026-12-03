@@ -1,0 +1,5 @@
+n=8: 3 solvers UNSAT; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) ; lrat 134215 bytes
+n=9: 3 solvers UNSAT; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) ; lrat 147908 bytes
+n=10: 3 solvers UNSAT; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) ; lrat 185882 bytes
+n=11: 3 solvers UNSAT; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) ; lrat 156079 bytes
+n=12: 3 solvers UNSAT; Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) ; lrat 223638 bytes

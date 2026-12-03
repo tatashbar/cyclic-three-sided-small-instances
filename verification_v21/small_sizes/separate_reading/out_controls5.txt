@@ -1,0 +1,3 @@
+c1500.cert.json: 224 matchings; first half only -> SAT; one matching dropped (12 tries): satisfiable in 1, and in 1 of these the dropped matching is weakly stable in the instance found
+c700.cert.json: 376 matchings; first half only -> SAT; one matching dropped (12 tries): satisfiable in 0, and in 0 of these the dropped matching is weakly stable in the instance found
+c1999.cert.json: 24 matchings; first half only -> SAT; one matching dropped (12 tries): satisfiable in 0, and in 0 of these the dropped matching is weakly stable in the instance found

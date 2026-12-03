@@ -1,0 +1,21 @@
+second instance: enumeration (matchings, weakly stable, exactly one blocking triple): (25401600, 0, 3282) 16 s
+second instance: backtracking search (found, nodes): (0, 1727567)
+second instance: own formula, cadical195 : UNSAT
+second instance: own formula, glucose4 : UNSAT
+second instance: own formula, minisat22 : UNSAT
+second instance: own formula, lingeling : UNSAT
+own formula: variables 147 clauses 1449
+isomorphisms I_7 -> second instance (rotation, image of man 0): []
+control, I_7 -> I_7: [(0, 0)] ; second -> second: [(0, 0)]
+control, I_7 -> renamed and rotated copy of I_7: [(1, 2)] ; second -> that copy: []
+numbers of first-place votes received, per side, sorted (I_7): [(0, 0, 0, 0, 2, 2, 3), (0, 0, 0, 1, 2, 2, 2), (0, 0, 0, 1, 2, 2, 2)]  (second): [(0, 0, 0, 0, 2, 2, 3), (0, 0, 0, 1, 2, 2, 2), (0, 0, 1, 1, 1, 2, 2)]
+cores3.json: 24 cores; all unsolvable by my test: True ; all minimal: True ; entries: [16, 17, 17, 17, 17, 16, 17, 17, 18, 17, 17, 18, 17, 18, 16, 17, 18, 18, 17, 17, 18, 18, 18, 18]
+cores with 16 entries: [0, 5, 14]
+pairs of isomorphic cores among the 24: []
+I_7 : choices 42875 ; instances with incomplete lists tested 3172396 ; unsolvable 2 44 s
+   men [0, 1, 2] women [0, 1, 2] dogs [0, 1, 2] cut lengths [[1, 2, 2], [2, 2, 1], [1, 3, 2]] entries 16 minimal: True ; isomorphic to cores [0] ; number of isomorphisms to it: [1]
+   men [0, 1, 2] women [0, 1, 2] dogs [0, 1, 2] cut lengths [[1, 2, 2], [2, 2, 2], [1, 3, 2]] entries 17 minimal: False ; isomorphic to cores [] ; number of isomorphisms to it: []
+second : choices 42875 ; instances with incomplete lists tested 3274345 ; unsolvable 2 54 s
+   men [0, 1, 2] women [0, 1, 2] dogs [0, 1, 2] cut lengths [[2, 1, 3], [2, 1, 2], [1, 2, 2]] entries 16 minimal: True ; isomorphic to cores [5] ; number of isomorphisms to it: [1]
+   men [0, 1, 2] women [0, 1, 2] dogs [0, 1, 2] cut lengths [[2, 1, 3], [2, 1, 2], [2, 2, 2]] entries 17 minimal: False ; isomorphic to cores [] ; number of isomorphisms to it: []
+core 0 and core 5 isomorphic: False ; core 5 and core 14: False ; core 0 and core 14: False

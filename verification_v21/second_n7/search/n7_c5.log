@@ -1,0 +1,23 @@
+  it=100 matchings=800 t=16s vars=34304
+  it=200 matchings=1600 t=36s vars=45177
+  it=300 matchings=2400 t=60s vars=51363
+  it=400 matchings=3200 t=93s vars=54973
+  it=500 matchings=4000 t=127s vars=57891
+  it=600 matchings=4800 t=170s vars=59663
+  it=700 matchings=5600 t=221s vars=60890
+  it=800 matchings=6400 t=274s vars=61917
+  it=900 matchings=7200 t=338s vars=62718
+  it=1000 matchings=8000 t=405s vars=63393
+  it=1100 matchings=8800 t=484s vars=64006
+  it=1200 matchings=9600 t=568s vars=64400
+  it=1300 matchings=10400 t=656s vars=64713
+  it=1400 matchings=11200 t=757s vars=64984
+  it=1500 matchings=12000 t=867s vars=65209
+  it=1600 matchings=12800 t=973s vars=65401
+  it=1700 matchings=13600 t=1073s vars=65546
+  it=1800 matchings=14400 t=1179s vars=65681
+  it=1900 matchings=15200 t=1310s vars=65863
+  it=2000 matchings=16000 t=1428s vars=65961
+  it=2100 matchings=16800 t=1567s vars=66040
+  it=2200 matchings=17600 t=1719s vars=66133
+n=7 core=5 FOUND rounds=2293 matchings=18344 time=1862.2s

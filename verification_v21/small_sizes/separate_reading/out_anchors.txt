@@ -1,0 +1,20 @@
+1. size 3, all 10077696 instances, all 36 matchings: instances with no weakly stable matching: 0 (19 s)
+2. the open classes of size 3
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+   c0.cert.json: T=[[0, 0, 1], [0, 1, 0], [2, 0, 0]], 512 instances, 8 matchings listed; instances with none of them stable: 0; dropping one matching: enumeration and both encoders agree in 8 of 8 cases (0 matchings are needed)
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+c found falsified original clause
+   c1.cert.json: T=[[0, 0, 1], [0, 1, 1], [2, 0, 2]], 512 instances, 8 matchings listed; instances with none of them stable: 0; dropping one matching: enumeration and both encoders agree in 8 of 8 cases (0 matchings are needed)

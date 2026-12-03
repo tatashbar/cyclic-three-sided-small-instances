@@ -1,0 +1,105 @@
+c --- [ banner ] -------------------------------------------------------------
+c 
+c CaDiCaL SAT Solver
+c Copyright (c) 2016-2024
+c A. Biere, M. Fleury, N. Froleyks, K. Fazekas, F. Pollitt, T. Faller
+c JKU Linz, University of Freiburg, TU Wien
+c 
+c Version 2.1.2
+c clang++-Clang 22.1.7 (https://github.com/msys2/MINGW-packages b8f306ad57e0c8f3f15aed0dc809d7e3e8e2eee9)
+c Aug 21 2026 03:29:59
+c 
+c --- [ proof tracing ] ------------------------------------------------------
+c 
+c opening file to write 'refutations/core5.lrat'
+c writing non-binary proof trace to 'refutations/core5.lrat'
+c 
+c --- [ parsing input ] ------------------------------------------------------
+c 
+c reading DIMACS file from 'formulas/F_n7_core5.cnf'
+c opening file to read 'formulas/F_n7_core5.cnf'
+c found 'p cnf 294 1757' header
+c parsed 1757 clauses in 0.00 seconds process time
+c 
+c --- [ options ] ------------------------------------------------------------
+c 
+c   --binary=false                 (different from default 'true')
+c   --lrat=true                    (different from default 'false')
+c 
+c --- [ solving ] ------------------------------------------------------------
+c 
+c time measured in process time since initialization
+c 
+c  seconds  reductions  redundant irredundant
+c         MB    restarts       trail    variables
+c          level   conflicts       glue     remaining
+c 
+c *  0.02  7  0 0   0    0    0  0% 0 1757 294 100%
+c {  0.02  7  0 0   0    0    0  0% 0 1757 294 100%
+c -  0.03  7 18 1  15  301  218 53% 5 1757 294 100%
+c i  0.06  7 11 1  23  758  523 52% 4 1757 279 95%
+c i  0.06  7 10 1  23  800  539 52% 4 1757 277 94%
+c i  0.08  7 10 1  23  830  560 52% 4 1757 275 94%
+c i  0.08  7 10 1  23  843  565 52% 4 1757 272 93%
+c i  0.08  7 10 1  23  845  566 52% 4 1757 271 92%
+c i  0.08  7 10 1  23  852  570 52% 4 1757 267 91%
+c i  0.08  7 10 1  23  853  570 52% 4 1757 206 70%
+c i  0.08  7 10 1  23  854  570 52% 4 1757 205 70%
+c }  0.08  7 10 1  23  856  570 52% 4 1757 148 50%
+c 0  0.08  7 10 1  23  856  570 52% 4 1757 148 50%
+c 
+c --- [ closing proof ] ------------------------------------------------------
+c 
+c LRAT proof file 'refutations/core5.lrat' closed
+c LRAT 985 added clauses 78.61%
+c LRAT 268 deleted clauses 21.39%
+c LRAT 124325 bytes (0.12 MB)
+c 
+c --- [ result ] -------------------------------------------------------------
+c 
+s UNSATISFIABLE
+c 
+c --- [ run-time profiling ] -------------------------------------------------
+c 
+c process time taken by individual solving procedures
+c (percentage relative to process time for solving)
+c 
+c         0.06  100.00% search
+c         0.06  100.00% unstable
+c         0.00    0.00% simplify
+c         0.00    0.00% parse
+c   =================================
+c         0.06   80.00% solve
+c 
+c last line shows process time for solving
+c (percentage relative to total process time)
+c 
+c --- [ statistics ] ---------------------------------------------------------
+c 
+c chronological:               223        26.05 %  of conflicts
+c conflicts:                   856     13696.00    per second
+c decisions:                  1141     18256.00    per second
+c fixed:                       146        49.66 %  of all variables
+c learned:                     843        98.48 %  per conflict
+c learned_lits:               9932       100.00 %  learned literals
+c minimized:                     0         0.00 %  learned literals
+c shrunken:                   3546        35.70 %  learned literals
+c minishrunken:                481         4.84 %  learned literals
+c otfs:                          4         0.47 %  of conflict
+c propagations:              45375         0.73 M  per second
+c restarts:                     23        37.22    interval
+c subsumed:                    264        10.19 %  of all clauses
+c strengthened:                  4         0.15 %  of all clauses
+c 
+c seconds are measured in process time for solving
+c 
+c --- [ resources ] ----------------------------------------------------------
+c 
+c total process time since initialization:         0.08    seconds
+c total real time since initialization:            0.10    seconds
+c maximum resident set size of process:            7.16    MB
+c 
+c --- [ shutting down ] ------------------------------------------------------
+c 
+c exit 20
+cadical exit 20

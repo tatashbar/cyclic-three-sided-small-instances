@@ -1,0 +1,3 @@
+C3 (C3 runs/n6_C3.matchings.json): cadical exit 20 (20 = UNSAT, 0 s, LRAT 191636 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (6 s)
+R24 (R runs/rsplit6_24.matchings.json tops=[1,2,3,4,0,0]): cadical exit 20 (20 = UNSAT, 1 s, LRAT 509815 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (7 s)
+R18 (R runs/rsplit6_18.matchings.json tops=[1,0,0,2,5,4]): cadical exit 20 (20 = UNSAT, 3 s, LRAT 3518571 bytes); Lean: Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable) (8 s)

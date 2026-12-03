@@ -1,0 +1,16 @@
+rerun of the LRAT check of core 22 (separate reading for version 2.1)
+formula n6_c22.cnf sha256 153ce9517a3578727085146425ce6b3d7c9a26d01d58daf60aa752f19a6dae86
+CaDiCaL 2.1.2
+cadical exit 20 (20 = unsatisfiable; 246 s), LRAT 161049352 bytes, 583096 lines, sha256 5df5d4c69863ef6aa42b0c18b979d596adae96f5334005acd619016692d85b88
+formula.cnf: 22712 variables, 94403 clauses; proof proof.lrat: 583096 LRAT actions
+Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)
+lean exit 0 (51 s)
+control 1: proof cut to its first 300000 lines (a well-formed file without its end)
+formula.cnf: 22712 variables, 94403 clauses; proof cut.lrat: 300000 LRAT actions
+Lean verified LRAT checker: REJECTED
+lean exit 1
+control 2: the full proof against the formula without its last clause
+minus1.cnf: 22712 variables, 94402 clauses; proof proof.lrat: 583096 LRAT actions
+Lean verified LRAT checker: REJECTED
+lean exit 1
+FINISHED
