@@ -1,0 +1,16 @@
+self-test of the size-3 routine against a plain version: 3000 random cases, disagreements = 0 (unsolvable among them: 0)
+choices of 3 men, 3 women, 3 dogs: 42875; truncated top structures tested: 3172396
+unsolvable ones: 2
+  men (0, 1, 2), women (0, 1, 2), dogs (0, 1, 2): 2 unsolvable truncations
+    minimal: list lengths men (1, 2, 2) women (2, 2, 1) dogs (1, 3, 2), edges = 16
+      man 0: [1]
+      man 1: [0, 1]
+      man 2: [0, 2]
+      woman 0: [2, 0]
+      woman 1: [1, 2]
+      woman 2: [1]
+      dog 0: [2]
+      dog 1: [1, 2, 0]
+      dog 2: [0, 1]
+pairs of unsolvable cores on disjoint agent sets: 0
+distinct agent sets carrying an unsolvable core: 1

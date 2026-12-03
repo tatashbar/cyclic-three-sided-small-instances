@@ -1,0 +1,28 @@
+1. Random instances of size 7 (seed 20261202): the counters must agree and find matchings
+   60 instances: disagreements = 0; fewest weakly stable = 2532, median = 4454, most = 8447; instances with none = 0 (481 s)
+   (methods A from three sides on all 60; method B on the first 20; method C on the first 10)
+
+2. The instance with one adjacent swap in one list (21 lists x 6 positions = 126 variants)
+   variants that now have a weakly stable matching: 91 of 126; still none: 35
+   swaps that keep it unsolvable (side agent: positions swapped): man 0: 5-6, man 2: 3-4, man 2: 5-6, man 5: 2-3, man 5: 4-5, man 5: 5-6, man 6: 0-1, man 6: 1-2, man 6: 4-5, man 6: 5-6, woman 0: 5-6, woman 1: 5-6, woman 2: 5-6, woman 3: 4-5, woman 3: 5-6, woman 5: 1-2, woman 5: 2-3, woman 6: 0-1, woman 6: 1-2, woman 6: 2-3, woman 6: 3-4, woman 6: 4-5, woman 6: 5-6, dog 0: 5-6, dog 1: 5-6, dog 2: 4-5, dog 2: 5-6, dog 4: 5-6, dog 5: 5-6, dog 6: 0-1, dog 6: 1-2, dog 6: 2-3, dog 6: 3-4, dog 6: 4-5, dog 6: 5-6
+   among the solvable variants: fewest stable matchings 1, most 1150
+   one of them (man 0, first two entries swapped): A = 187, B = 187, C = 187
+
+3. Other readings of the same numbers (none of these is the claim)
+   lists read as rank vectors (entry j = rank given to agent j): weakly stable = 6404
+   lists read worst first: weakly stable = 4032
+   opposite direction (men rank dogs, dogs rank women, women rank men, same numbers): weakly stable = 594
+
+4. Deleting one man, one woman and one dog (343 instances of size 6)
+   deletions with NO weakly stable matching: 0 of 343
+   fewest weakly stable matchings: 138, deleting man 1, woman 0, dog 2; most: 1206 (47 s)
+   five of them recounted by methods B and C: agree = True
+
+5. Symmetries
+   agents of one side with identical lists: [('man', 3, 4)]
+   automorphisms that keep the sides (including the identity): 1
+   isomorphisms onto the instance with the sides rotated once / twice: 0 / 0
+   exchanging men 3 and 4 (identical lists) changes the dogs' lists in 7 of 7 dogs
+   first choices: men -> women [1, 0, 0, 2, 2, 4, 4]; women -> dogs [2, 1, 1, 0, 0, 4, 4]; dogs -> men [2, 1, 0, 0, 1, 2, 2]
+   nobody's first choice: women [3, 5, 6], dogs [3, 5, 6], men [3, 4, 5, 6]
+   last choices: men -> women [6, 2, 6, 0, 0, 2, 2]; women -> dogs [6, 6, 0, 2, 2, 2, 0]; dogs -> men [6, 3, 2, 6, 2, 1, 0]

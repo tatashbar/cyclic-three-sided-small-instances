@@ -1,0 +1,1 @@
+witnesses.txt: all 343 deletions of one man, one woman and one dog have the weakly stable matching given (checked from the definition)

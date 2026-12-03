@@ -1,0 +1,4 @@
+size 8 (padded): clause encoding 192 variables, 23921 clauses; cadical153 UNSAT, glucose4 UNSAT, minisat22 UNSAT, lingeling UNSAT
+size 8: family-by-family search over all (8!)^2 matchings: weakly stable = 0, nodes = 15045709 (26 s)
+size 9 (padded): clause encoding 243 variables, 49960 clauses; cadical153 UNSAT, glucose4 UNSAT, minisat22 UNSAT, lingeling UNSAT
+control: solvable variant has 187 weakly stable matchings; padded to size 8: 415

@@ -1,0 +1,4 @@
+instance_n7.txt: size 7, 294 variables, 1757 clauses
+  cadical153: NO weakly stable matching (formula unsatisfiable)
+  glucose4: NO weakly stable matching (formula unsatisfiable)
+  minisat22: NO weakly stable matching (formula unsatisfiable)

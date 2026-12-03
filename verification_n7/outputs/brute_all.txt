@@ -1,0 +1,1 @@
+instance_n7.txt, size 7: 25401600 matchings enumerated, 0 with no blocking triple (4 s)

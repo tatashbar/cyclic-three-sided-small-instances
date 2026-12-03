@@ -1,0 +1,1 @@
+formulas/F_n7.cnf (1757 clauses), refutations/F_n7_glucose4.drat (1196 lemmas): REFUTATION ACCEPTED, the formula is unsatisfiable (6 s)

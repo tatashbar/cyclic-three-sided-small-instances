@@ -1,0 +1,6 @@
+core edges: 16 | Lerner H edges: 16
+renamings (within sides, with rotation of the sides) that carry the core onto Lerner's H with equal ranks: 1
+core unsolvable: compiled routine True, plain routine True
+after cutting the last entry of one list (9 cases): solvable (compiled, plain): [(True, True), (True, True), (True, True), (True, True), (True, True), (True, True), (True, True), (True, True), (True, True)]
+families inside the core: 7 [(0, 1, 1), (0, 1, 2), (1, 0, 2), (1, 1, 1), (1, 1, 2), (2, 0, 0), (2, 2, 1)]
+triples in which each member is the first choice of the previous one: []

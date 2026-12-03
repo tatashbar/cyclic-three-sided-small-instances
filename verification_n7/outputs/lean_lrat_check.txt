@@ -1,0 +1,3 @@
+
+formulas/F_n7.cnf: 294 variables, 1757 clauses; proof refutations/F_n7_cadical.lrat: 1011 LRAT actions
+Lean verified LRAT checker: ACCEPTED (the formula is unsatisfiable)

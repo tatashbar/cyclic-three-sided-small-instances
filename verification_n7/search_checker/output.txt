@@ -1,0 +1,1 @@
+instance_n7_search_output.json: n=7 matchings=25401600 weakly_stable=0 least_blocking_triples=1 30s

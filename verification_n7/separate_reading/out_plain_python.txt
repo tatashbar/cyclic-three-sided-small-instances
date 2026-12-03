@@ -1,0 +1,1 @@
+plain Python, men first: weakly stable = 0, nodes = 1658607 (29 s)

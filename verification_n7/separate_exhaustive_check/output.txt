@@ -1,0 +1,2 @@
+instance: matchings 25401600 weakly stable 0 time 12s
+control (man 0 first two swapped): matchings 25401600 weakly stable 187 time 12s
