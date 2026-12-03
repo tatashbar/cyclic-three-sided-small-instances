@@ -4,7 +4,7 @@ Tohid Atashbar. Version 2.1, December 2026. Preliminary draft; not yet peer revi
 
 Versions 1.0 to 1.2 had the title "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences".
 
-Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 2.0: https://doi.org/10.5281/zenodo.24765462 . Version 1.2: https://doi.org/10.5281/zenodo.24728072 . Version 1.1: https://doi.org/10.5281/zenodo.24671959 . Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
+Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 2.1: https://doi.org/10.5281/zenodo.24798973 . Version 2.0: https://doi.org/10.5281/zenodo.24765462 . Version 1.2: https://doi.org/10.5281/zenodo.24728072 . Version 1.1: https://doi.org/10.5281/zenodo.24671959 . Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
 
 ## What is new in version 2.1
 
@@ -134,4 +134,4 @@ The paper, the instances, formulas, refutations and the other data and text are 
 
 ## How to cite
 
-Tohid Atashbar, "An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences", version 2.1, December 2026. https://doi.org/10.5281/zenodo.24654696 (all versions). Versions 1.0 to 1.2 had the title "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences".
+Tohid Atashbar, "An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences", version 2.1, December 2026. https://doi.org/10.5281/zenodo.24654696 (all versions); https://doi.org/10.5281/zenodo.24798973 (this version). Versions 1.0 to 1.2 had the title "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences".
