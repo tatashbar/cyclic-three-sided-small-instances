@@ -6,6 +6,8 @@ Versions 1.0 to 1.2 had the title "An instance of size 13 with no weakly stable 
 
 Archived on Zenodo: https://doi.org/10.5281/zenodo.24654696 (all versions). Version 2.1: https://doi.org/10.5281/zenodo.24798973 . Version 2.0: https://doi.org/10.5281/zenodo.24765462 . Version 1.2: https://doi.org/10.5281/zenodo.24728072 . Version 1.1: https://doi.org/10.5281/zenodo.24671959 . Version 1.0: https://doi.org/10.5281/zenodo.24654697 .
 
+On arXiv: https://arxiv.org/abs/2612.06382 (arXiv:2612.06382, econ.TH and math.CO). The arXiv text is version 2.0; this repository has version 2.1.
+
 ## What is new in version 2.1
 
 Each item is labelled as the paper labels it. Size 6 in general remains open.
