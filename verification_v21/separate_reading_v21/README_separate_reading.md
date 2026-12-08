@@ -1,6 +1,6 @@
-# Separate reading for version 2.1: programs and outputs
+# Separate verification for version 2.1: programs and outputs
 
-These files come from a separate reading of the statements new in version 2.1: the general padding proposition, the instances of sizes 8 to 12, the second instance of size 7, and the size-6 report. The reader's programs were written from the definitions in Section 1 of the paper, without reading the checking programs of the verification package. They share nothing with those programs except the instance files they read.
+These files come from a separate verification of the statements new in version 2.1: the general padding proposition, the instances of sizes 8 to 12, the second instance of size 7, and the size-6 report. Its programs were written from the definitions in Section 1 of the paper, without use of the checking programs of the verification package. They share nothing with those programs except the instance files they read.
 
 Like all programs of this work they were written with the same AI system, and they are not verified. The outputs are evidence, not proof.
 
@@ -61,17 +61,17 @@ A single instance can also be tested directly: `python own_cyc3.py INSTANCE`.
 
 ## What each output shows
 
-- `out_t0_controls.txt`: the reader's three methods agree with each other and with a count made directly from the definition on random instances, and they reproduce the published numbers for I_7 (25,401,600 matchings, none weakly stable, 4,334 with exactly one blocking triple).
+- `out_t0_controls.txt`: its three methods agree with each other and with a count made directly from the definition on random instances, and they reproduce the published numbers for I_7 (25,401,600 matchings, none weakly stable, 4,334 with exactly one blocking triple).
 - `out_t4_core5.txt`: the second instance of size 7 has no weakly stable matching (all matchings enumerated; exhaustive search; four solvers). It is not isomorphic to I_7, also with the sides rotated. Exactly one choice of three men, three women and three dogs has an unsolvable instance of size 3 at the top of its lists; with 16 entries it is minimal and is core 5 of the list.
 - `out_found_file.txt`: the instance recorded by the search is the instance of the file.
 - `out_t5a_lemma.txt`: tests of the padding proposition. Part 1 follows the proof on small instances; Part 2 pads the two instances of size 7 with random lists for the three new agents; Part 3 is a control in which the hypothesis is dropped.
 - `out_t5b_padded.txt`: each padded file is a padding of the instance before it, and none has a weakly stable matching (three solvers for all; exhaustive search for sizes 8 to 10; all 1,625,702,400 matchings enumerated for the two files of size 8).
-- `out_lrat_own_formulas.txt` and `own_formulas`: for the second instance of size 7 and the six padded files, the reader's own formula, a refutation in the LRAT format, and its acceptance by the LRAT checker of Lean's standard library.
+- `out_lrat_own_formulas.txt` and `own_formulas`: for the second instance of size 7 and the six padded files, its own formula, a refutation in the LRAT format, and its acceptance by the LRAT checker of Lean's standard library.
 - `out_lrat_core22.txt`: the LRAT check of the size-6 formula of core 22, rerun, with two controls.
 
 ## Limits
 
 - The programs are not verified, and no proof assistant checked them. Lean's LRAT checker was run as a compiled program through `CheckLRAT.lean`, whose reader of the formula file is not verified.
 - Sizes 11 and 12 are decided by solvers and by the LRAT check only.
-- For size 6 only the formula of core 22 was rechecked here. That the formula says what it is meant to say rests on the program that wrote it, which this reading did not examine.
+- For size 6 only the formula of core 22 was rechecked here. That the formula says what it is meant to say rests on the program that wrote it, which was not examined here.
 - The random tests use fixed seeds; another seed gives other instances.

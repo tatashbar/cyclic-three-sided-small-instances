@@ -28,7 +28,7 @@ checker and then delete it. Every other refutation used here is in the repositor
   certificate per open class, holding the recorded matchings and the split tree.
 - `check5_rerun.log`: the second check of size 5, one line per class, made from the certificates in
   `certificates/cubes5.zip` with `check_cube.py`.
-- `separate_reading/`: the programs and outputs of the separate reading.
+- `separate_reading/`: the programs and outputs of the separate verification.
 
 **Checks**
 
@@ -39,7 +39,7 @@ checker and then delete it. Every other refutation used here is in the repositor
 | Certificates of size 5 | `unzip -q certificates/cubes5.zip -d certificates && for f in certificates/cubes5/c*.cert.json; do python check_cube.py "$f"; done \| grep -c "certificate confirmed"` | `2029` | about 1.5 h with Glucose 4.1 (`CHECK_SOLVER=cd153` selects CaDiCaL 1.5.3) |
 | One certificate in detail | `python check_cube.py certificates/cubes4c/c0.cert.json` | `... matchings=56 nodes=1 leaves=1 clauses=3824 -> ALL LEAVES UNSAT, tree covers the root (certificate confirmed) ...` | 1 s |
 
-`separate_reading/`: each program writes the `out_*` file of the same stem. The reading's commands are in the
+`separate_reading/`: each program writes the `out_*` file of the same stem. Its commands are in the
 headers of the programs. Its recheck of the remaining 1,824 size-5 classes is in `out_n5_rest_a/b.*`.
 
 ---
@@ -54,7 +54,7 @@ headers of the programs. Its recheck of the remaining 1,824 size-5 classes is in
 - `CheckLRAT.lean`: the checker call.
 - `runs/`: the recorded matchings and logs of the 27 classes, the 27 ACCEPTED lines (`lrat_sym.log`) and how
   to rebuild them (`lrat_sym_REGENERATE.txt`).
-- `separate_reading/`: programs and outputs of the separate reading.
+- `separate_reading/`: programs and outputs of the separate verification.
 
 **Checks**
 
@@ -140,7 +140,7 @@ headers of the programs. Its recheck of the remaining 1,824 size-5 classes is in
 
 ---
 
-## separate_reading_v21/: the separate reading of version 2.1
+## separate_reading_v21/: the separate verification of version 2.1
 
-Programs and outputs of a separate reading of the statements new in version 2.1. Its contents, requirements,
+Programs and outputs of a separate verification of the statements new in version 2.1. Its contents, requirements,
 commands and limits are described in `README_separate_reading.md` in that folder.

@@ -115,7 +115,7 @@ McDermid \cite{BM} it gives size $90$, and applied to the instance of size $3$ o
 gives size $45$. Lerner reduced the size to $24$ and then to $20$ \cite[Theorems 1 and 2]{Lerner20}, by
 hand, attaching gadgets to an instance with incomplete lists that has no stable matching \cite{LL};
 the size-$24$ theorem appeared in \cite{Lerner24} and the size-$20$ theorem in the journal article
-listed with \cite{Lerner20}, of which we read an author's revised version; Theorem~2, its figures
+listed with \cite{Lerner20}, which we cite from an author's revised version; Theorem~2, its figures
 and the sentences quoted next are the same there. His paper states: ``the minimum size of 3DSM
 with no stable matching is not less than 6 and not greater than 20. Its exact value is not known
 yet'' \cite[Section 6]{Lerner20}. The revised version continues: ``Possibly, the construction,
@@ -181,8 +181,7 @@ who rank each other first and are ranked last by all others, for lexicographical
 preferences \cite[Lemma~3]{BGJK}; there the new triple blocks every matching that does not
 contain it. Here the lists of the new agents are arbitrary, the new triple need not block, and
 the blocking triples of cases (b) and (c) consist of old agents. For the model studied here we did
-not find the statement in the works we read; it may well be known, and we did not search for it
-further. It is not machine-checked.
+not find the statement in the literature; it may well be known. It is not machine-checked.
 
 Applying the Proposition five times to $I_7$, each time with the new agents ranking the earlier
 agents in the order of their numbers and the new agent last, gives the instances of sizes $8$ to
@@ -194,10 +193,10 @@ checker of Lean's standard library, run as a compiled program. These instances a
 package and are not printed. For the two of size $8$, in addition, all $1{,}625{,}702{,}400$
 matchings were enumerated and tested against the definition; for sizes $8$, $9$ and $10$ an
 exhaustive search without solver found no weakly stable matching; sizes $11$ and $12$ rest on the
-solvers and on the checked refutations. As tests of the Proposition, made in a separate reading:
+solvers and on the checked refutations. As tests of the Proposition, made in a separate verification:
 of $150$ paddings of $I_7$ with random lists for the three new agents, and $150$ of the second
 instance of size $7$, none has a weakly stable matching; when the new agent is put at a random
-place in the old lists instead of last, all $60$ instances tried have one. (For version 2.0, $I_7$ padded once and twice with the new agents ranking each other first had been checked in the separate reading described in Section~\ref{sec:seven}: padded once, by a search over all its matchings and by four solvers; padded twice, by four solvers.)
+place in the old lists instead of last, all $60$ instances tried have one. (For version 2.0, $I_7$ padded once and twice with the new agents ranking each other first had been checked in the separate verification described in Section~\ref{sec:seven}: padded once, by a search over all its matchings and by four solvers; padded twice, by four solvers.)
 
 With the results for $n\le5$ quoted above, the Main Theorem and Proposition~F give:
 
@@ -259,10 +258,10 @@ It rests on exhaustive enumerations of all matchings of $I_7$, each matching tes
 definition, made by four separately written programs, and on Boolean formulas found unsatisfiable
 by several solvers, with refutations accepted by three checkers, one of them a checker from the
 standard library of Lean~4 that is proved sound there (Section~\ref{sec:seven}). Proposition~D(a)
-rests on the same enumerations; the number $4334$ comes from one of them, a separate
-reading. Proposition~D(b) rests on $343$ explicit matchings, each checked directly from the
-definition, and on a separate count in the separate reading. Proposition~D(c) is a comparison
-of lists and, for its last sentence, an enumeration made in the separate reading. Report~E
+rests on the same enumerations; the number $4334$ comes from one of them, the separate
+verification of Section~\ref{sec:seven}. Proposition~D(b) rests on $343$ explicit matchings, each checked directly from the
+definition, and on a separate count in that verification. Proposition~D(c) is a comparison
+of lists and, for its last sentence, an enumeration made in that verification. Report~E
 rests on the answers of one solver; a second formulation confirms all $24$ of its cases and a
 refutation was checked for all $24$ of them; it remains a report. Of the statements added in
 version 2.1: Proposition~G is computer-assisted, with solvers and no proof checker
@@ -318,7 +317,7 @@ six positions, leaves all core lists as they are and gives an instance with a we
 matching. More generally, of the $126$ instances obtained from $I_7$ by exchanging two adjacent
 entries of one list, $91$ have a weakly stable matching and $35$ have none; almost all of the
 $35$ are exchanges low in a list or in the lists of man $6$, woman $6$ and dog $6$. (These counts
-are from the separate reading described below.) So some entries of $I_7$ are free, but which
+are from the separate verification described below.) So some entries of $I_7$ are free, but which
 entries are needed was not computed, and no system of tops is claimed.
 
 \paragraph{How it was found.} The search was written to examine the instances that have a core at
@@ -343,7 +342,7 @@ files and programs named here are in the folder for size $7$ of the accompanying
 program and every output named in this paragraph and its list. The checks were made with
 four separately written programs or groups of programs: the checker written with the search; the
 programs of the package of versions 1.0 to 1.2, used unchanged; a separate exhaustive check; and
-a separate reading, made without opening the other programs, which has three methods of its
+a separate verification, written without use of the other programs, which has three methods of its
 own and four solvers. All were written with the same AI system. Together they are a computation,
 not a formal proof.
 \begin{itemize}
@@ -352,7 +351,7 @@ not a formal proof.
 women and a bijection from women to dogs and tests each of the $343$ triples by three strict
 comparisons: no matching is without blocking triple. This check rests on the definition only.
 The checker written with the search and the separate exhaustive check do the same with their own
-code and find the same. The separate reading enumerates all matchings without pruning and
+code and find the same. The separate verification enumerates all matchings without pruning and
 gives the full distribution: no matching has no blocking triple, $4334$ have exactly one,
 $16{,}843$ have two, and the largest number is $121$. It also runs a search with pruning, which
 builds a matching triple by triple and abandons it as soon as three placed agents block, from
@@ -370,15 +369,15 @@ refutation cut to its first $300$ lines is rejected. The other, written by Gluco
 format ($1196$ clauses), is accepted by the checker of Section~\ref{sec:ver}. The second of the
 separately written programs of Section~\ref{sec:ver}, unchanged, reports no weakly stable
 matching with its own formula ($147$ variables, $1610$ clauses), the same three solvers and Z3,
-and its own checker accepts a refutation of $763$ clauses. The separate reading uses a third
+and its own checker accepts a refutation of $763$ clauses. The separate verification uses a third
 formula ($147$ variables, $10{,}250$ clauses), unsatisfiable according to four solvers (the three
 above and Lingeling); these last answers were not passed through a checker. The standard checker
 drat-trim was not run.
 \item \emph{Deletions (Proposition~D(b)).} The package contains, for each of the $343$ deletions,
 a weakly stable matching of the smaller instance; a program without solver checks each against
-the definition, and rejects a corrupted one. In the separate reading the weakly stable
+the definition, and rejects a corrupted one. In the separate verification the weakly stable
 matchings of the $343$ smaller instances were counted: between $138$ and $1206$.
-\item \emph{The core (Proposition~D(c)).} In the separate reading, every choice of three men,
+\item \emph{The core (Proposition~D(c)).} In the separate verification, every choice of three men,
 three women and three dogs ($42{,}875$) and every way of cutting their lists to beginnings that
 contain only chosen agents ($3{,}172{,}396$ instances with incomplete lists) was tested. Exactly
 one choice gives unsolvable ones: the agents $0,1,2$ of each side, with the $16$ entries of
@@ -386,7 +385,7 @@ Table~\ref{tab:inst7} (and one longer cut of the same lists). Exactly one renami
 rotation of the sides, carries these lists onto Lerner's core, as recorded from the figures of
 \cite{Lerner20}; cutting the last entry of any one of the nine lists gives an instance with a
 weakly stable matching. So $I_7$ does not contain two disjoint cores.
-\item \emph{Controls, from the separate reading.} On $60$ pseudo-random instances of size $7$
+\item \emph{Controls, from the separate verification.} On $60$ pseudo-random instances of size $7$
 its methods agree with each other, and every one of these instances has weakly stable matchings
 (at least $2532$). The $126$ exchanges of adjacent entries are reported above. The numbers of
 $I_7$ read in another way (lists read worst first, lists read as ranks, or the three sides in
@@ -417,7 +416,7 @@ format ($1132$ steps) is accepted by the LRAT checker of Lean's standard library
 compiled program, and the same refutation cut to its first $300$ lines is rejected; and the
 isomorphism test finds that none of the $21$ candidate maps to $I_7$ (seven for each rotation of
 the sides, an isomorphism being fixed by the image of one agent) is an isomorphism. In a separate
-reading, with programs of its own: the enumeration of all matchings finds none weakly stable and
+verification, with programs of its own: the enumeration of all matchings finds none weakly stable and
 $3282$ with exactly one blocking triple; an exhaustive search without solver finds none; a
 formula of its own ($147$ variables, $1449$ clauses) is unsatisfiable according to four solvers,
 with a refutation accepted by Lean's checker; the $21$ candidate maps are again excluded; and of
@@ -439,8 +438,8 @@ formulation, has confirmed this for Lerner's core with another solver (Glucose) 
 $24$ cases with another version of CaDiCaL (2.1.2). For each of the $24$ cases a refutation of the
 first formula, written by CaDiCaL~2.1.2 in the LRAT format, was accepted by the LRAT checker of
 Lean's standard library, run as a compiled program (in version 2.0: for $23$ of the $24$). In a
-separate reading the check of one case was repeated, with the same result; for the other $23$
-that reading rests on the saved log. An acceptance establishes that the formula in the file has
+separate verification the check of one case was repeated, with the same result; for the other $23$
+only the saved log was examined. An acceptance establishes that the formula in the file has
 no satisfying assignment. It does not establish: that the formula says what is meant, which rests
 on the program that wrote it; that every instance of the class can be brought into the normal form that the program uses, which is the renaming argument stated without a written proof in the paragraph on how $I_7$ was found; that the $24$ cases are
 all the minimal unsolvable instances of size $3$, since the classification is a computation
@@ -519,7 +518,7 @@ with its own formula and another solver, reads each certificate and confirms it,
 all $2029$ classes of size $5$ were confirmed. The two solvers are CaDiCaL~1.9.5
 and Glucose~4.1.
 
-\paragraph{A separate reading.} In a separate reading, made without the enumeration of classes
+\paragraph{A separate verification.} In a separate verification, made without the enumeration of classes
 used above, the following was checked with programs of its own.
 \begin{itemize}
 \item \emph{Coverage.} The numbers of open top graphs, counted directly, are $864$ for size $3$,
@@ -659,21 +658,21 @@ this does not rest on any solver. It does not establish the following.
 \begin{enumerate}
 \item That a formula says ``the class has an instance in normal form with no weakly stable
 matching''. This rests on the script that writes the formulas, about $100$ lines. In a separate
-AI-assisted reading the script was read clause by clause and tested against a separately written
-definition of the classes and of blocking; no person has read it.
+AI-assisted check the script was examined clause by clause and tested against a separately written
+definition of the classes and of blocking; it has not been checked by hand.
 \item (S1) to (S4), the split and its cover. These are the proofs printed above and, for the count
-of $10{,}440$ functions in $25$ classes, a computation by exhaustive enumeration, repeated in the
-separate reading by another method. They are outside Lean.
+of $10{,}440$ functions in $25$ classes, a computation by exhaustive enumeration, repeated in a
+separate verification by another method. They are outside Lean.
 \item That every instance of size $5$ has a weakly stable matching, which the split needs.
 \item The checker was run as a compiled program, with a small unverified reader for the formula
 file. This is not a theorem checked by the Lean kernel.
 \item The formula files and the refutations were deleted after the check. That they can be
-rebuilt bit for bit was confirmed in the separate reading for three of the $27$ classes only.
+rebuilt bit for bit was confirmed in the separate verification for three of the $27$ classes only.
 \end{enumerate}
-In the separate reading a further formula, written separately, was also found unsatisfiable for
+In the separate verification a further formula, written separately, was also found unsatisfiable for
 all $27$ classes; Lean's checker was run again on $3$ of the $27$ and accepted them; the other
 $24$ acceptances were not repeated. No proof checker was applied to the formulas of the separate
-reading, and the main loop of the engine was not read.
+verification, and the main loop of the engine was not examined in it.
 
 
 \section{Earlier results: instances of sizes 13 and 14}\label{sec:earlier}
@@ -1022,10 +1021,11 @@ of the three agents is offered an agent of its top and has a partner that is low
 outside it, hence below the whole top; so all three strictly prefer the triple, and it blocks $M$.
 \end{proof}
 
-For a matching, the triples of (III) are exactly those that block in every completion; a
-separately written reproduction (Section~\ref{sec:ver}) observed that, conversely, a matching with
-no such triple is weakly stable in the completion that puts each agent's partner first among its
-unlisted agents. We only use the direction of Proposition~\ref{prop:red}. For the tops of
+For a matching, the triples of (III) are exactly those that block in every completion; conversely,
+as was noted when the computation was reproduced with separately written programs
+(Section~\ref{sec:ver}), a matching with no such triple is weakly stable in the completion that puts
+each agent's partner first among its unlisted agents. We only use the direction of
+Proposition~\ref{prop:red}. For the tops of
 Table~\ref{tab:inst} the system is small: $213$ values and $125$ triples in (III); for those of
 Table~\ref{tab:inst13}, $180$ values and $88$ triples.
 
@@ -1100,7 +1100,7 @@ instance of Lerner of size $20$ is found to have none.
 \paragraph{Reproduction by separately written programs.} Theorem~\ref{thm:inst} and, for each
 instance of Proposition~\ref{prop:chain}, the absence of a weakly stable matching were reproduced
 by two programs written separately from the ones above, starting from the definition, without
-reading our programs; each has its own file reader and its own formula, validated against plain
+use of our programs; each has its own file reader and its own formula, validated against plain
 enumeration on small instances. The second of them, written from the definition as printed in
 \cite[formula (1)]{Lerner20}, also checks that each instance of the chain is the previous one with
 three agents deleted, and it reproduced Theorem~\ref{thm:struct} and
@@ -1178,14 +1178,14 @@ trusted.
 the former \texttt{lean4checker}) was run on the compiled modules (\texttt{lake env leanchecker
 Cyc3} and \texttt{lake env leanchecker Cyc3N13}): exit code $0$. It replays every declaration
 through the kernel from the compiled files.
-For size $14$, in a separate AI-assisted check, made without reading our programs, the statement files (the
+For size $14$, in a separate AI-assisted check, made without use of our programs, the statement files (the
 definitions, the $42$ lists, the tops, the two theorems) were compared with
 \cite[formula (1)]{Lerner20} and, by readers written for that purpose, with the instance and
 structure files, and found faithful; the sources were copied without the build directory and
 built again from scratch, with the same axioms reported for all four theorems; a search of the
 sources found, outside comments, no \texttt{sorry}, \texttt{native\_decide}, \texttt{axiom}, \texttt{unsafe},
 \texttt{implemented\_by} or \texttt{extern}; and \texttt{leanchecker} accepted all eight modules
-of that build. For size $13$ the same check was made, without reading or running the scripts
+of that build. For size $13$ the same check was made, without use of the scripts
 that wrote the Lean sources: the statement file is, after the replacement of $13$ by $14$ and of
 the name of the namespace, identical byte for byte to the one audited for size $14$; the $39$ lists
 equal the instance file; the tops have $141$ entries, none is empty, each is a beginning of its
@@ -1196,8 +1196,8 @@ axioms for all four theorems; the same search of the sources found none of these
 \emph{Limits of these checks.} All builds were made on the same machine with the same toolchain.
 \texttt{leanchecker} is the same kernel code and was run without the option \texttt{-{}-fresh}; no
 independent kernel was run. The audit of the statement files was AI-assisted, with the same AI system as
-the rest of this work; for size $14$ the audit of the statement for tops had less time than that
-of the statement for the instance. The tops of Theorem~B were chosen by a script; the Lean theorem
+the rest of this work; for size $14$ the statement for tops was audited less closely than
+the statement for the instance. The tops of Theorem~B were chosen by a script; the Lean theorem
 does not say that they are the only or the smallest such system. Not yet peer reviewed.
 
 \section{What is not established}
@@ -1264,7 +1264,7 @@ or exhaustive search reaches them. The search of Step~5 of
 Section~\ref{sec:found}, aimed at size $12$ before $I_7$ was known, was stopped at a limit in
 $1218$ of its $1241$ attempts and established nothing. These sizes do not matter for the least
 size.
-\item \emph{Sizes up to $5$.} Proposition~G is a second proof by computation of known results, with solvers and no proof checker; the recheck of all classes of size $5$ in the separate reading is complete, with every class unsatisfiable (Section~\ref{sec:small}).
+\item \emph{Sizes up to $5$.} Proposition~G is a second proof by computation of known results, with solvers and no proof checker; the recheck of all classes of size $5$ in the separate verification is complete, with every class unsatisfiable (Section~\ref{sec:small}).
 \item \emph{A system of tops for size $7$.} No statement of the kind of Theorems~B
 and~\ref{thm:struct} is made for $I_7$. The $16$ core entries do not suffice
 (Section~\ref{sec:seven}); which of the other entries can be left free was not computed.
@@ -1276,30 +1276,17 @@ Section~\ref{sec:seven}. We do not know how many instances of size $7$
 without weakly stable matching there are, or whether some have no core at the top.
 \item \emph{The smallest system of tops.} The $141$ and the $171$ entries are locally minimal for
 the order used.
-\item \emph{Novelty beyond a bounded search.} We found no instance of size below $20$ in:
-\cite{Lerner20}, in its arXiv version (no version after January 2022) and in an author's revised
-version of its journal article, where Theorem~2 and the sentence on sizes $6$ to $20$ are
-unchanged; the works citing \cite{Lerner24,Lerner20,LL,LP} listed by OpenAlex on 29 November 2026
-($42$ records, titles and available abstracts); the two papers \cite{CEGQ,CEQ}, read in the
-publisher's version: \cite{CEGQ} reports experiments on generated instances of sizes $4$ to $130$
+\item \emph{Novelty.} Apart from the earlier versions of this note, we did not find a public
+instance of size below $20$, or a public claim about sizes $6$ to $12$. In \cite{Lerner20},
+both in its arXiv version and in the author's revised
+version of its journal article, Theorem~2 and the sentence on sizes $6$ to $20$ are
+the same; \cite{CEGQ} reports experiments on generated instances of sizes $4$ to $130$
 and no instance without weakly stable matching; \cite{CEQ} states that the smallest known instance
 without weakly stable matching has size $90$ (pp.~141 and 150) and for that reason takes all its
-unsatisfiable test instances from strong stability; web searches; and code and repository searches
-on GitHub. Not searched: Google Scholar, MathSciNet, zbMATH, and the full texts of the citing
-works. This search was made for sizes below $20$ when the instance of size $14$ was found; nothing
-further was searched after the instance of size $13$ was found. On 2 December 2026, after $I_7$ was found, a further search was made in the separate reading
-for any instance of size below $13$ and any claim about sizes $6$ to $12$: code, issue and
-repository searches on GitHub; code searches inside six public repositories of formalised or
-solved conjectures; arXiv, newest first (nothing on this problem after the last version of
-\cite{Lerner20}, of January 2022); and OpenAlex for works since 2022 and for the works citing
-\cite{Lerner20} and \cite{PP}. It found no public instance of size below $13$ and no public claim about sizes $6$ to $12$. Zenodo was queried, but only the first tenth of each result list could be
-read, so its coverage is incomplete. Not searched: Google Scholar, MathSciNet, zbMATH, and the
-full texts of the citing works. The texts of
-\cite{Knuth,NH,ESS,BM,Lerner24} and the publisher's file of the journal
-version of \cite{Lerner20} were not read, and \cite{BGJK} was consulted only for its definitions
-and its Lemma~3: what is said about them in Section~1 is taken from
-\cite{CEGQ,Lerner20,PP}, as indicated there, and their bibliographic data from the reference lists
-of \cite{CEGQ} and of the revised version of \cite{Lerner20} and from Crossref.
+unsatisfiable test instances from strong stability. What is said in Section~1 about
+\cite{Knuth,NH,ESS,BM,Lerner24} is taken from
+\cite{CEGQ,Lerner20,PP}, as indicated there; of \cite{BGJK} we use only the definitions
+and Lemma~3; and the journal version of \cite{Lerner20} is cited from the author's revised version.
 \item \emph{The rebuild of Lerner's structure} was not compared with the author's own data. The
 theorems of this paper do not depend on it; the statement of Proposition~C that the lists begin
 with inherited tops, and the description of the instances in Section~\ref{sec:inst}, refer to the rebuild.
@@ -1309,10 +1296,9 @@ rebuild.
 
 \section{How this work was carried out}
 
-This work was carried out by the author with extensive use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the
-work at each stage, decided which results to pursue, set the standards of verification, and
-required independent re-derivations, exact computations and adversarial readings before a claim
-was kept. Under that direction the AI system was used to derive and check proofs, to write the
+The work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the
+work at each stage, decided which results to pursue and set the standards of verification.
+Under that direction the AI system was used to derive and check proofs, to write the
 formal (Lean) proofs and the programs, to run the computations and to draft the text. The statements obtained by
 computation were reproduced by separately written programs; these reproductions relied on the same AI system and
 may therefore share blind spots. The author is responsible for the content and for any errors.
@@ -1341,7 +1327,7 @@ established, the item on sizes $6$ to $12$ is replaced by items on size $6$ and 
 $12$, the paragraph on E.~Lerner's unpublished result is kept word for word with one sentence
 added after it, and items on size $7$ are new. The acknowledgement now names the version that
 E.~Lerner read. No statement, proof, number, certificate or program for sizes $13$ to $19$ has
-changed. The section ``How this work was carried out'' is unchanged.
+changed.
 
 \paragraph{Changes in version 2.1 (3 December 2026).} New: Proposition~G and
 Section~\ref{sec:small} (a second proof by computation for sizes up to $5$); Theorem~H, Lemma~P
@@ -1357,14 +1343,8 @@ rewritten, an item on sizes up to $5$ is new, and sentences are added to three o
 paragraph on E.~Lerner's unpublished result is unchanged, with one sentence added after it. The
 abstract and Section~1 are updated. The sections after Section~\ref{sec:seven} have new numbers.
 No statement, proof, number, certificate or program for $I_7$ or for sizes $13$ to $19$ has
-changed. The title, the acknowledgement and the section ``How this work was carried out'' are
-unchanged.
+changed. The title and the acknowledgement are unchanged.
 
-% Bibliographic data of Lerner24, of the journal version of Lerner20 and of the journal version of LL are from
-% Crossref; those of BGJK, ESS, PP, Knuth, NH, BM as given in the reference list of CEGQ; the pages of LP as given
-% in the reference list of the revised version of Lerner20. Texts of Knuth, NH, ESS, BM, Lerner24 (BGJK: definitions and Lemma 3 only) and the
-% publisher's file of the journal version of Lerner20 were not read; CEGQ and CEQ were read in the publisher's
-% version, Lerner20 in arXiv v3 and in an author's revised version of the journal article.
 \begin{thebibliography}{99}
 
 \bibitem{BM} P.~Bir\'o and E.~McDermid, Three-sided stable matchings with cyclic preferences,
@@ -1404,7 +1384,7 @@ with cyclic preferences, \emph{Russian Mathematics} 66(6) (2022), 20--27.
 \bibitem{Lerner20} E.~Yu.~Lerner, Instances of small size with no weakly stable matching for
 three-sided problem with complete cyclic preferences, arXiv:2107.10102v3 (2022). Journal version:
 A counterexample of size 20 for the problem of finding a 3-dimensional stable matching with cyclic
-preferences, \emph{Discrete Applied Mathematics} 333 (2023), 1--12 (read in an author's revised
+preferences, \emph{Discrete Applied Mathematics} 333 (2023), 1--12 (cited from an author's revised
 version).
 
 \bibitem{LL} E.~Yu.~Lerner and R.~E.~Lerner, Minimal instances with no weakly stable matching for

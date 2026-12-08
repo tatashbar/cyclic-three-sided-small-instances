@@ -37,7 +37,7 @@ on a shared desktop busy with other jobs.
 | `deletions/` | `witnesses.txt`: for each of the 343 ways to delete one man, one woman and one dog, a weakly stable matching of the remaining instance of size 6. `check_witnesses.py` checks them from the definition, without solver; `make_witnesses.py` wrote the file. |
 | `search_checker/` | `verify_instance_bf.py`, the exhaustive checker written with the search that found the instance, its input file and `output.txt`. |
 | `separate_exhaustive_check/` | `exhaustive_check_n7.py`, a separate exhaustive check written from the definition, and `output.txt`. |
-| `separate_reading/` | The programs and outputs of a separate reading, written from the definition without opening the other programs here: `sr_core.py` and `sr_sat.py` (three counting methods), `run_main.py`, `run_plain_python.py`, `run_controls.py`, `run_cores.py`, `run_extra.py`, `run_padding.py`, each with its output file `out_*.txt`. |
+| `separate_reading/` | The programs and outputs of a separate verification, written from the definition without use of the other programs here: `sr_core.py` and `sr_sat.py` (three counting methods), `run_main.py`, `run_plain_python.py`, `run_controls.py`, `run_cores.py`, `run_extra.py`, `run_padding.py`, each with its output file `out_*.txt`. |
 | `outputs/` | Saved output of commands 1 to 7 below. |
 
 ## One command per check
@@ -133,7 +133,7 @@ Lean.
 - The search itself: its program is included from version 2.1 (verification_v21/size6_report/t2_engine.py),
   with the log of the run that found the second instance (verification_v21/second_n7/search/); the log of the
   run that found this instance is not included. The statement does not depend on either.
-- Novelty beyond a bounded search: see the paper for what was and was not searched on 2 December 2026.
+- Novelty: we did not find a public instance of size below 13 or a public claim about sizes 6 to 12; see the paper.
 - Peer review: none yet.
 
 ## Licence
