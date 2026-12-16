@@ -1,0 +1,7 @@
+I_7 (Table 1) - minimal systems of tops: 2
+  total 105 lengths [5, 6, 5, 6, 6, 5, 5, 5, 5, 5, 4, 6, 6, 3, 5, 5, 4, 6, 6, 5, 2]
+  total 105 lengths [6, 6, 5, 6, 6, 5, 5, 5, 5, 5, 4, 6, 6, 3, 5, 5, 4, 6, 5, 5, 2]
+  shorter choices with a weakly stable matching: 22 -> witnesses_I7.txt
+second instance (Table 2) - minimal systems of tops: 1
+  total 105 lengths [6, 5, 5, 5, 6, 5, 4, 5, 5, 6, 5, 6, 3, 5, 5, 5, 5, 6, 5, 5, 3]
+  shorter choices with a weakly stable matching: 21 -> witnesses_second.txt

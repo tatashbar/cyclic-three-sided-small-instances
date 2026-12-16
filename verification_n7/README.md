@@ -114,12 +114,13 @@ Lean.
 - A Lean proof of the statement. The check of command 3 is a Lean program run with `lean --run` on the files
   (compiled standard-library code, proved sound); it is not a theorem about this instance checked by the Lean
   kernel. The Lean developments of the repository are for sizes 13 and 14 only.
-- A check that is independent of this work. All programs were written with the same AI system. The statement
-  is small enough to be checked by anyone from the 21 lists with a program of a few lines; no such outside
-  check has been made yet. The standard proof checker drat-trim was not run; the DRAT file is in the standard
+- A check in this folder that is independent of this work. All programs here were written with the same AI
+  system. One check made outside this work, with four published constraint models, agrees (paper, version 2.2;
+  its files are not here). The standard proof checker drat-trim was not run; the DRAT file is in the standard
   text format so that anyone can do so.
-- A system of tops for this instance (a part of the lists that forces the conclusion whatever the rest). The
-  16 core entries do not suffice; which other entries can be left free was not computed.
+- Which comparisons inside the tops of Proposition K are needed. Which beginnings of the lists force the
+  conclusion is settled since version 2.2 (Proposition K, `verification_v22/tops_n7/`); the 16 core entries alone
+  do not suffice.
 - Size 6. Whether some instance of size 6 has no weakly stable matching is open; it is the only open size. The
   343 deletions of command 7 are deletions from this one instance. The paper reports, without claiming it, a
   computation on the instances of size 6 that have an unsolvable instance of size 3 at the top of nine lists

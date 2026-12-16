@@ -1,0 +1,7 @@
+I_7 (Table 1)
+  tops (5, 6, 5, 6, 6, 5, 5) (5, 5, 5, 4, 6, 6, 3) (5, 5, 4, 6, 6, 5, 2): 105 of 147 entries; matchings without a certainly blocking triple: 0; instances beginning with these tops: 106168320
+  tops (6, 6, 5, 6, 6, 5, 5) (5, 5, 5, 4, 6, 6, 3) (5, 5, 4, 6, 5, 5, 2): 105 of 147 entries; matchings without a certainly blocking triple: 0; instances beginning with these tops: 106168320
+  22 shorter choices, each with an instance that has a weakly stable matching: all correct; the 2 system(s) above are exactly the minimal ones
+second instance (Table 2)
+  tops (6, 5, 5, 5, 6, 5, 4) (5, 5, 6, 5, 6, 3, 5) (5, 5, 5, 6, 5, 5, 3): 105 of 147 entries; matchings without a certainly blocking triple: 0; instances beginning with these tops: 28311552
+  21 shorter choices, each with an instance that has a weakly stable matching: all correct; the 1 system(s) above are exactly the minimal ones

@@ -18,7 +18,8 @@ Summary: https://creativecommons.org/licenses/by/4.0/
 
 2. CODE
 
-The programs in verification/, lean/ and lean_n13/ (files ending in .py, .lean
+The programs in verification/, verification_n7/, verification_v21/,
+verification_v22/, lean/ and lean_n13/ (files ending in .py, .lean
 and .lean.in) are licensed under
 the MIT License:
 

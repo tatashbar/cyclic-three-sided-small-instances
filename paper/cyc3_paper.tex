@@ -23,6 +23,7 @@
 \newtheorem*{propositionG}{Proposition G}
 \newtheorem*{theoremH}{Theorem H}
 \newtheorem*{propositionJ}{Proposition J}
+\newtheorem*{propositionK}{Proposition K}
 \newtheorem*{lemmaLone}{Lemma L1}
 \newtheorem*{lemmaLtwo}{Lemma L2}
 \newtheorem*{lemmaP}{Lemma P}
@@ -46,7 +47,7 @@ three-sided matching with cyclic preferences''
 \author{Tohid Atashbar\thanks{International Monetary Fund. The views expressed in this paper are
 those of the author and do not necessarily represent the views of the IMF, its Executive Board, or
 IMF management.}}
-\date{Version v2.1, 3 December 2026}
+\date{Version v2.2, 16 December 2026}
 \hypersetup{pdfauthor={Tohid Atashbar},
   pdftitle={An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences}}
 
@@ -79,9 +80,12 @@ with the lists of the unsolvable instance of size $3$ with incomplete lists that
 Lerner's construction. That each of its $25{,}401{,}600$ matchings has a blocking triple was
 checked by exhaustive enumeration with four separately written programs, and by Boolean formulas
 that several solvers find unsatisfiable, with refutations accepted by three checkers, one of
-which is proved sound in Lean~4. This is a computation, not a formal proof: the statement about
-the instance of size $7$ is not itself in Lean, and no system of tops is claimed for it. Every
-deletion of one man, one woman and one dog from the instance gives an instance of size $6$ that
+which is proved sound in Lean~4. A check made outside this work, by G.~Escamocher with the four
+constraint models of Cseh, Escamocher, Gen\c{c} and Quesada, also finds that neither instance of size
+$7$ has a weakly stable matching. This is a computation, not a formal proof: the statement about
+the instance of size $7$ is not itself in Lean. In each of the two instances, $105$ of the $147$ list
+entries, at the tops of the lists, already force the conclusion, and no choice of shorter tops with
+fewer entries does. Every deletion of one man, one woman and one dog from the first instance gives an instance of size $6$ that
 has a weakly stable matching. The earlier results are kept: an instance of
 size $13$ and one of size $14$ for which the tops of the lists ($141$ of $507$ entries, $171$ of
 $588$) already force the conclusion, both machine-checked in Lean~4. Apart from the padding proposition, three lemmas and the hand-proved parts of the statement on symmetry, there is no proof that a person can follow by hand. The
@@ -144,6 +148,10 @@ Table~\ref{tab:inst7b} (Proposition~J): a computer-assisted result. (5) The padd
 in a more general form, with its proof printed (Proposition~F), and explicit instances of sizes
 $8$ to $12$ as files of the package. Whether every instance of size $6$ has a weakly stable
 matching remains open.
+
+Version 2.2 adds two things. (1) The report of a check of both instances of size $7$ made outside this
+work, with constraint models written independently of it (Section~\ref{sec:seven}). (2) The entries of
+the two instances that matter (Proposition~K): a computer-assisted result.
 
 \begin{maintheorem}[computer-assisted]
 The instance $I_7$ of size $7$ printed in Table~\ref{tab:inst7} has no weakly stable matching.
@@ -232,6 +240,27 @@ where three cores have $16$ entries, it is core~$5$. No other choice of three me
 and three dogs has an unsolvable instance at the top of its lists.
 \end{propositionJ}
 
+Not all entries of the two instances are needed. Give every agent a \emph{top}, the first entries of its
+list; a top of six entries fixes the whole list.
+
+\begin{propositionK}[computer-assisted; the entries that matter at size $7$]
+(a) Give the agents $0,\dots,6$ of Table~\ref{tab:inst7} tops of the following lengths: men $5,6,5,6,6,5,5$; women $5,5,5,4,6,6,3$; dogs $5,5,4,6,6,5,2$. These tops contain $105$ of the $147$ entries. Every instance of size
+$7$ in which each list begins with its top, the remaining agents of the next side following in any
+order, has no weakly stable matching. The same holds for the lengths men $6,6,5,6,6,5,5$; women $5,5,5,4,6,6,3$; dogs $5,5,4,6,5,5,2$, again $105$ entries.
+(b) The same holds for the instance of Table~\ref{tab:inst7b} with the lengths men $6,5,5,5,6,5,4$; women $5,5,6,5,6,3,5$; dogs $5,5,5,6,5,5,3$, again
+$105$ entries.
+(c) There are no others: if tops of the lists of Table~\ref{tab:inst7} force the conclusion in this
+way, then agent by agent they are at least as long as those of one of the two systems in~(a); and tops
+of the lists of Table~\ref{tab:inst7b} that force it are at least as long as those in~(b). So $105$ is
+the least number of entries for both instances.
+\end{propositionK}
+
+The first system of~(a) leaves $42$ entries free; $106{,}168{,}320$ instances begin with its tops,
+$I_7$ among them, and none has a weakly stable matching (renamings of the agents are not identified in
+this count). At sizes $13$ and $14$ the tops of Theorems~B and~\ref{thm:struct} contain $28$ and $29$
+percent of the entries; here $71$ percent are needed. Proposition~K concerns beginnings of
+lists only: of two entries inside a top, the order may still be immaterial.
+
 For size $6$ we have, beyond Proposition~D(b) and Theorem~H of Section~\ref{sec:sym}, only the
 report of a computation; it is not among the claims of this note.
 
@@ -268,8 +297,12 @@ version 2.1: Proposition~G is computer-assisted, with solvers and no proof check
 (Section~\ref{sec:small}); Theorem~H has parts proved by hand and one computation whose final
 formulas were refuted with a refutation accepted by Lean's LRAT checker, and it depends on the
 statement for size $5$ (Section~\ref{sec:sym}); Proposition~J is computer-assisted: it rests on enumerations of all matchings, on formulas given to solvers and on refutations accepted by Lean's LRAT checker, with fewer programs than the Main Theorem, and no deletion was examined (Section~\ref{sec:seven}).
-None of the new statements is a theorem checked by the Lean kernel. All programs were written with the same AI system (see the section on how this work was
-carried out) and may share blind spots. None of this has been peer reviewed.
+Proposition~K, added in version 2.2, is computer-assisted: parts~(a) and~(b) rest on an enumeration of
+all matchings and on the answers of three solvers, part~(c) on $43$ explicit instances and matchings
+checked from the definition (Section~\ref{sec:seven}).
+None of the new statements is a theorem checked by the Lean kernel. All programs of this work were written with the same AI system (see the section on how this work was
+carried out) and may share blind spots; the constraint models of the check made outside this work
+(Section~\ref{sec:seven}) are not among them. None of this has been peer reviewed.
 
 
 \section{The instance of size 7}\label{sec:seven}
@@ -285,8 +318,7 @@ the second column gives the name of the agent in the core of Lerner's constructi
 \cite{Lerner20}, whose agents are numbered $0,\dots,8$ (under this renaming the sides are
 rotated: the men of the table are the agents $2,5,8$ of the core, the women $0,3,6$ and the dogs
 $7,4,1$); $f3,\dots,f6$ are the agents outside the core. The bar does not mark
-a system of tops in the sense of Theorems~B and~\ref{thm:struct}: no such statement is made for
-$I_7$.}\label{tab:inst7}
+a system of tops in the sense of Theorems~B and~\ref{thm:struct}; for such tops see Proposition~K.}\label{tab:inst7}
 \end{table}
 
 \paragraph{The core.} In the problem with incomplete lists an agent lists only some agents of the
@@ -317,8 +349,8 @@ six positions, leaves all core lists as they are and gives an instance with a we
 matching. More generally, of the $126$ instances obtained from $I_7$ by exchanging two adjacent
 entries of one list, $91$ have a weakly stable matching and $35$ have none; almost all of the
 $35$ are exchanges low in a list or in the lists of man $6$, woman $6$ and dog $6$. (These counts
-are from the separate verification described below.) So some entries of $I_7$ are free, but which
-entries are needed was not computed, and no system of tops is claimed.
+are from the separate verification described below.) So some entries of $I_7$ are free; which tops
+are needed is stated in Proposition~K.
 
 \paragraph{How it was found.} The search was written to examine the instances that have a core at
 the top, first for size $6$ (Report~E) and then for size $7$ with Lerner's core, in the
@@ -344,7 +376,8 @@ four separately written programs or groups of programs: the checker written with
 programs of the package of versions 1.0 to 1.2, used unchanged; a separate exhaustive check; and
 a separate verification, written without use of the other programs, which has three methods of its
 own and four solvers. All were written with the same AI system. Together they are a computation,
-not a formal proof.
+not a formal proof. A check with programs that are not from this work is reported below, after
+Table~\ref{tab:inst7b}.
 \begin{itemize}
 \item \emph{Enumeration.} The plain program of the package of versions 1.0 to 1.2
 (\texttt{brute.py}, unchanged) goes through all $25{,}401{,}600$ pairs of a bijection from men to
@@ -405,7 +438,7 @@ rounds and $18{,}344$ recorded matchings with the instance of Table~\ref{tab:ins
 \caption{The second instance of size $7$ (Proposition~J). Agents of each side are numbered from
 $0$; lists are best first. For the agents $0,1,2$ of each side the entries before the bar are the
 $16$ entries of the core named in Proposition~J. As in Table~\ref{tab:inst7}, the bar does not
-mark a system of tops.}\label{tab:inst7b}
+mark the tops of Proposition~K.}\label{tab:inst7b}
 \end{table}
 
 It was checked as follows. With the programs of the package, unchanged: the plain enumeration
@@ -426,6 +459,30 @@ lists), exactly one choice gives unsolvable ones, with the $16$ entries of the t
 longer cut of the same lists. Not done for this instance: no deletion of agents was examined (for
 $I_7$ all $343$ were), and nothing is stated about near-misses beyond the count of $3282$. The $24$ cases are numbered from $0$ as in the file \texttt{cores3.json} of the package. That core~$0$ of the list of $24$ is Lerner's core is taken from Proposition~D(c); it was not compared
 again with Lerner's figures.
+
+\paragraph{A check made outside this work.} Cseh, Escamocher, Gen\c{c} and Quesada \cite{CEGQ} wrote
+four constraint programming models for the problem, named DIV-agents, DIV-ranks, UNI-agents and
+UNI-ranks. Guillaume Escamocher applied all four to the instances of
+Tables~\ref{tab:inst7} and~\ref{tab:inst7b} and informed us (personal communication, December 2026)
+that each model finds both instances unsatisfiable, that is, without weakly stable matching. The
+solver was Chuffed~0.14.0, run through the MiniZinc IDE~2.11.0. The reported run times, in
+the order in which the models are named above, are $0.7$, $0.3$, $3.9$ and $6.7$ seconds for the
+instance of Table~\ref{tab:inst7}, and $0.7$, $0.3$, $3.9$ and $5.2$ seconds for that of
+Table~\ref{tab:inst7b}. The models were published before these instances were found and share no
+program with this work. These are answers of one solver; no refutation was checked.
+
+\paragraph{The entries that matter (Proposition~K).} For parts~(a) and~(b), all $25{,}401{,}600$
+matchings were enumerated for each of the three systems of tops. For every matching there is a triple
+each of whose agents is offered an agent of its top and has a partner lower in the top or outside it;
+such a triple blocks in every instance that begins with these tops. The corresponding formula, the
+clauses (P), (C) and (B) of Section~\ref{sec:enc} with (G) kept only for $g^s_{ij}$ with $j$ in the top of $i$, is
+unsatisfiable according to CaDiCaL~1.5.3, Glucose~4.1 and MiniSat~2.2. For part~(c) the package
+lists shorter choices of tops, $22$ for $I_7$ and $21$ for the second instance, each with an instance
+that begins with the shorter tops and has the printed lists for all other agents, and with a weakly
+stable matching of it. In $21$ of the $22$, and in all of the $21$, the top of a single agent is shortened.
+For $I_7$ they show that each top must be at least as long as the shorter of its two lengths in~(a); the remaining one
+shortens the tops of man $0$ and dog $4$ to five entries together, which is why one of the two must have six. These instances and matchings are checked from the
+definition by a program without solver.
 
 \paragraph{On Report~E.} Given an instance of size $3$ with incomplete lists and no weakly stable
 matching, cut off last entries of its lists for as long as the instance stays unsolvable. The
@@ -1212,12 +1269,12 @@ tops of either table (program
 \texttt{case\_count.py} of the package); we did not find a short one. For $I_7$ the statement is a
 finite check of $25{,}401{,}600$ matchings; we have no argument shorter than that check, and
 no explanation of why the instance has no weakly stable matching.
-\item \emph{A check of size $7$ that is independent of this work.} The Main Theorem rests on
-programs written with the same AI system as the rest of this work: four separately written
-enumerations, and formulas given to solvers with refutations given to checkers. They share no
-code, but they may share blind spots. It is a computation, not a formal proof. The
-statement is small enough to be checked by anyone from the $21$ printed lists with a program of a
-few lines; no such outside check has been made yet.
+\item \emph{A formal proof for size $7$.} The enumerations and refutations behind the Main Theorem
+come from programs written with the same AI system as the rest of this work; they share no code, but
+they may share blind spots. One check made outside this work agrees (Section~\ref{sec:seven}): four
+published constraint models with one solver, without a checked refutation. All of this is
+computation, not a formal proof. The statement is small enough to be checked by anyone from the $21$
+printed lists with a program of a few lines.
 \item \emph{A standard proof checker.} Outside Lean, the refutations were checked by our own
 checker and by a second, separately written one, not by drat-trim. Inside Lean
 (Section~\ref{sec:lean}) the checker is proved sound and run by the kernel, for
@@ -1234,7 +1291,7 @@ refutation was accepted by that checker in the same way as for $I_7$.
 local minimality (Proposition~\ref{prop:min}) and Proposition~C are not formalised; they rest on
 the computations of Section~\ref{sec:ver}. The two further instances of size $13$ are not in Lean.
 The Main Theorem and Proposition~D are not in Lean: there is no Lean proof for size $7$
-yet. Propositions~F, G and~J, Lemmas~L1, L2 and~P and Theorem~H are not in Lean either. The check of one refutation by a checker that is proved sound in Lean
+yet. Propositions~F, G, J and~K, Lemmas~L1, L2 and~P and Theorem~H are not in Lean either. The check of one refutation by a checker that is proved sound in Lean
 (Section~\ref{sec:seven}) is a run of a program, not a theorem about $I_7$ checked by the
 kernel.
 \item \emph{Size $6$.} Whether some instance of size $6$ has no weakly stable matching is open;
@@ -1265,14 +1322,16 @@ Section~\ref{sec:found}, aimed at size $12$ before $I_7$ was known, was stopped 
 $1218$ of its $1241$ attempts and established nothing. These sizes do not matter for the least
 size.
 \item \emph{Sizes up to $5$.} Proposition~G is a second proof by computation of known results, with solvers and no proof checker; the recheck of all classes of size $5$ in the separate verification is complete, with every class unsatisfiable (Section~\ref{sec:small}).
-\item \emph{A system of tops for size $7$.} No statement of the kind of Theorems~B
-and~\ref{thm:struct} is made for $I_7$. The $16$ core entries do not suffice
-(Section~\ref{sec:seven}); which of the other entries can be left free was not computed.
+\item \emph{Tops for size $7$.} Proposition~K settles which beginnings of the printed lists force the
+conclusion. It does not say which comparisons inside a top are needed, it gives no explanation of the
+instances, and no refutation for it was given to a proof checker. Every agent has a nonempty top in each
+of its systems, and by Proposition~D(b) deleting agents from $I_7$ does not lead to size $6$; we do not
+know how to use these tops for an instance of size $6$.
 \item \emph{Other instances of size $7$.} Two are given: $I_7$, the first instance at which
 the search stopped, and the instance of Proposition~J, found by the same search with another
 unsolvable instance of size $3$ in place of Lerner's core. For the second, no deletion of agents
 was examined and no statement like Proposition~D(a) or~(b) is made beyond the count in
-Section~\ref{sec:seven}. We do not know how many instances of size $7$
+Section~\ref{sec:seven}. Proposition~K gives many more that begin with the same tops. We do not know how many instances of size $7$
 without weakly stable matching there are, or whether some have no core at the top.
 \item \emph{The smallest system of tops.} The $141$ and the $171$ entries are locally minimal for
 the order used.
@@ -1296,7 +1355,7 @@ rebuild.
 
 \section{How this work was carried out}
 
-The work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the
+The modeling work in this paper was carried out by the author with the use of the AI system Claude (Anthropic) and his own tool, Economic Modeling Studio (``The Studio''), \url{https://github.com/tatashbar/Economic-Modeling-Studio}, under the author's direction and step-by-step guidance. The author chose the problem, directed the
 work at each stage, decided which results to pursue and set the standards of verification.
 Under that direction the AI system was used to derive and check proofs, to write the
 formal (Lean) proofs and the programs, to run the computations and to draft the text. The statements obtained by
@@ -1307,7 +1366,10 @@ The results have not yet been peer reviewed.
 \paragraph{Acknowledgement.} The author thanks Eduard Lerner for reading version~1.2 of the
 note, for confirming that its Sections~1 and~2 describe his construction accurately (Section~2
 of that version is Section~\ref{sec:inst} here), and for communicating the unpublished result
-quoted in the list of what is not established.
+quoted in the list of what is not established. The author thanks Guillaume Escamocher for applying the
+constraint models of \cite{CEGQ} to the two instances of size $7$, for the permission to report the
+result, and for the suggestion to look at minimal unsatisfiable subsets of these instances, which led
+to Proposition~K.
 
 \paragraph{Changes in version 1.2 (1 December 2026).} The item on sizes $6$ to $12$ in the list
 of what is not established reports an unpublished result of E.~Lerner, and the acknowledgement is
@@ -1344,6 +1406,17 @@ paragraph on E.~Lerner's unpublished result is unchanged, with one sentence adde
 abstract and Section~1 are updated. The sections after Section~\ref{sec:seven} have new numbers.
 No statement, proof, number, certificate or program for $I_7$ or for sizes $13$ to $19$ has
 changed. The title and the acknowledgement are unchanged.
+
+\paragraph{Changes in version 2.2 (16 December 2026).} New: the report of a check of both instances
+of size $7$ made by G.~Escamocher with the models of \cite{CEGQ}, and Proposition~K on the entries that
+matter, each with a paragraph in Section~\ref{sec:seven}. In the list of what is not established, the
+item on an independent check of size $7$ and the item on tops for size $7$ are rewritten, a sentence
+is added to the item on other instances of size $7$, and Proposition~K is named in the item on Lean.
+Sentences on the new results are added to the status of the new statements and to the paragraphs of
+Section~\ref{sec:seven} on what can be said about $I_7$ and on its verification. The first words of the
+section on how this work was carried out are changed. The abstract, Section~1, the captions of
+Tables~\ref{tab:inst7} and~\ref{tab:inst7b} and the acknowledgement are updated. No earlier statement,
+proof, number, certificate or program has changed.
 
 \begin{thebibliography}{99}
 
