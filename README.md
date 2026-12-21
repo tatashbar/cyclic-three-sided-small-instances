@@ -149,6 +149,8 @@ The paper, the instances, formulas, refutations and the other data and text are 
 
 ## How to cite
 
-Tohid Atashbar, "An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences", version 2.2, December 2026. https://doi.org/10.5281/zenodo.24654696 (all versions); https://doi.org/10.5281/zenodo.25295451 (this version). Versions 1.0 to 1.2 had the title "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences".
+Atashbar, T. (2026). *An instance of size 7 with no weakly stable matching for three-sided matching with cyclic preferences.* Version 2.2, 16 December 2026. https://doi.org/10.5281/zenodo.24654696 (all versions); https://github.com/tatashbar/cyclic-three-sided-small-instances.
+
+Versions 1.0 to 1.2 had the title "An instance of size 13 with no weakly stable matching for three-sided matching with cyclic preferences".
 
 > This repository is part of the **experiments** I run in [my AI Studio](https://github.com/tatashbar/Economic-Modeling-Studio) using different AI models. I choose each problem, propose an approach, and guide the work step by step. I follow the main reasoning and decide whether to accept it, reject it, or suggest an alternative. I generally review the text and code at a high level, looking more closely when needed. So if you ask me about a specific detail later, I'll probably need to revisit it to refresh my memory. Any errors are mine. The results have not yet been peer reviewed.
